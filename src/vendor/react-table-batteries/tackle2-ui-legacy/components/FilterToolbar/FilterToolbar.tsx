@@ -8,7 +8,6 @@ import {
   ToolbarToggleGroup,
   ToolbarItem
 } from '@patternfly/react-core';
-import { SelectOptionProps } from '@patternfly/react-core/deprecated';
 import FilterIcon from '@patternfly/react-icons/dist/esm/icons/filter-icon';
 import { FilterControl } from './FilterControl';
 
@@ -21,8 +20,10 @@ export enum FilterType {
 
 export type FilterValue = string[] | undefined | null;
 
-export interface OptionPropsWithKey extends SelectOptionProps {
+export interface OptionPropsWithKey {
   key: string;
+  value: string;
+  label?: string;
 }
 
 export interface BasicFilterCategory<
@@ -133,15 +134,19 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
         </DropdownGroup>
       ));
     } else {
-      return filterCategories.map(category => (
-        <DropdownItem
-          id={`filter-category-${category.key}`}
-          key={category.key}
-          onClick={() => onCategorySelect(category)}
-        >
-          {category.title}
-        </DropdownItem>
-      ));
+      return (
+        <DropdownList>
+          {filterCategories.map(category => (
+            <DropdownItem
+              id={`filter-category-${category.key}`}
+              key={category.key}
+              onClick={() => onCategorySelect(category)}
+            >
+              {category.title}
+            </DropdownItem>
+          ))}
+        </DropdownList>
+      );
     }
   };
 

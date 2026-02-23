@@ -1,4 +1,4 @@
-.pf-v6-c-select.isScrollable .pf-v6-c-select__menu {
+.isScrollable .pf-v6-c-menu__content {
   max-height: 60vh;
   overflow-y: auto;
 }
