@@ -13,14 +13,14 @@ import {
 	FormContextProvider,
 	FormGroup,
 	HelperText,
+	Modal,
+	ModalBody,
+	ModalHeader,
+	ModalVariant,
 	NumberInput,
 	TextArea,
 	TextInput
 } from '@patternfly/react-core';
-import {
-	Modal,
-	ModalVariant
-} from '@patternfly/react-core/deprecated';
 import { helpers } from '../../helpers';
 import { type Scan, type SourceType } from '../../types/types';
 
@@ -72,7 +72,9 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
   };
 
   return (
-    <Modal variant={ModalVariant.small} title="Scan" isOpen={isOpen} onClose={() => onCloseModal()}>
+    <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onCloseModal()}>
+      <ModalHeader title="Scan" />
+      <ModalBody>
       <FormContextProvider
         initialValues={{
           'scan-sources': sources?.map(s => s.name).join(', ') || '',
@@ -165,6 +167,7 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
           </Form>
         )}
       </FormContextProvider>
+      </ModalBody>
     </Modal>
   );
 };

@@ -4,12 +4,13 @@ import {
 	Bullseye,
 	Button,
 	EmptyState,
+	Modal,
+	ModalBody,
+	ModalFooter,
+	ModalHeader,
+	ModalVariant,
 	Spinner
 } from '@patternfly/react-core';
-import {
-	Modal,
-	ModalVariant
-} from '@patternfly/react-core/deprecated';
 import { DownloadIcon } from '@patternfly/react-icons';
 import { Table, Thead, Tr, Th, Tbody, Td, type ThProps } from '@patternfly/react-table';
 import { helpers } from '../../helpers';
@@ -106,11 +107,11 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.medium}
-      title={t('view.label', { context: 'scans-names', name: scan?.name })}
       isOpen={isOpen}
       onClose={() => onClose()}
-      {...(actions && { actions })}
     >
+      <ModalHeader title={t('view.label', { context: 'scans-names', name: scan?.name })} />
+      <ModalBody>
       {sortedScanJobs.length ? (
         <React.Fragment>
           <div>
@@ -152,6 +153,8 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
             </EmptyState>
         </Bullseye>
       )}
+      </ModalBody>
+      {actions && <ModalFooter>{actions}</ModalFooter>}
     </Modal>
   );
 };
