@@ -16,7 +16,8 @@ import {
   MastheadLogo,
   MastheadContent,
   MastheadMain,
-  MastheadToggle, MastheadBrand,
+  MastheadToggle,
+  MastheadBrand,
   Nav,
   NavItem,
   NavList,
@@ -46,20 +47,23 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 
   const Header = (
     <Masthead>
-      
-      <MastheadMain><MastheadToggle>
-        <Button icon={<BarsIcon />}
-          variant="plain"
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          aria-label="Global navigation"
-          ouiaId="global-navigation"
-         />
-      </MastheadToggle>
-        <MastheadBrand><MastheadLogo>
-          <Brand alt={t('view.alt-logo', { name: uiName })} heights={{ default: '36px' }}>
-            <source srcSet={titleImg} />
-          </Brand>
-        </MastheadLogo></MastheadBrand>
+      <MastheadMain>
+        <MastheadToggle>
+          <Button
+            icon={<BarsIcon />}
+            variant="plain"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Global navigation"
+            ouiaId="global-navigation"
+          />
+        </MastheadToggle>
+        <MastheadBrand>
+          <MastheadLogo>
+            <Brand alt={t('view.alt-logo', { name: uiName })} heights={{ default: '36px' }}>
+              <source srcSet={titleImg} />
+            </Brand>
+          </MastheadLogo>
+        </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
         <AppToolbar />
@@ -77,7 +81,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 
   // FixMe: PF spelling bug in attr "forwardScrollAriaLabel"
   const Navigation = (
-    <Nav id="nav-primary-simple" >
+    <Nav id="nav-primary-simple">
       <NavList id="nav-list-simple" forwardScrollAriaLabel="Scroll forward">
         {routes.map((route, idx) => route.label && renderNavItem(route, idx))}
       </NavList>
@@ -85,7 +89,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   );
 
   const Sidebar = (
-    <PageSidebar >
+    <PageSidebar>
       <PageSidebarBody>{Navigation}</PageSidebarBody>
     </PageSidebar>
   );

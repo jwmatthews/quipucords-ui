@@ -9,27 +9,27 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	Alert,
-	AlertActionCloseButton,
-	AlertGroup,
-	AlertVariant,
-	Button,
-	ButtonVariant,
-	EmptyState,
-	EmptyStateActions,
-	EmptyStateBody,
-	EmptyStateFooter,
-	List,
-	ListItem,
-	Modal,
-	ModalBody,
-	ModalFooter,
-	ModalHeader,
-	ModalVariant,
-	PageSection,
-	ToolbarContent,
-	ToolbarItem,
-	getUniqueId
+  Alert,
+  AlertActionCloseButton,
+  AlertGroup,
+  AlertVariant,
+  Button,
+  ButtonVariant,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateBody,
+  EmptyStateFooter,
+  List,
+  ListItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
+  PageSection,
+  ToolbarContent,
+  ToolbarItem,
+  getUniqueId
 } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import ActionMenu from '../../components/actionMenu/actionMenu';
@@ -64,7 +64,11 @@ const SourcesListView: React.FunctionComponent = () => {
   const [sourceBeingEdited, setSourceBeingEdited] = React.useState<SourceType>();
   const [addSourceModal, setAddSourceModal] = React.useState<string>();
   const [connectionsSelected, setConnectionsSelected] = React.useState<SourceType>();
-  const emptyConnectionData: Connections = { successful: [], failed: [], unreachable: [] };
+  const emptyConnectionData: Connections = {
+    successful: [],
+    failed: [],
+    unreachable: []
+  };
   const [connectionsData, setConnectionsData] = React.useState<Connections>(emptyConnectionData);
   const { queryClient } = useQueryClientConfig();
   const { alerts, addAlert, removeAlert } = useAlerts();
@@ -162,19 +166,27 @@ const SourcesListView: React.FunctionComponent = () => {
           key: API_QUERY_TYPES.SEARCH_NAME,
           title: t('toolbar.label', { context: 'option_name' }),
           type: FilterType.search,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_search_by_name' })
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_search_by_name'
+          })
         },
         {
           key: API_QUERY_TYPES.SEARCH_CREDENTIALS_NAME,
-          title: t('toolbar.label', { context: 'option_search_credentials_by_name' }),
+          title: t('toolbar.label', {
+            context: 'option_search_credentials_by_name'
+          }),
           type: FilterType.search,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_search_credentials_by_name' })
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_search_credentials_by_name'
+          })
         },
         {
           key: API_QUERY_TYPES.SOURCE_TYPE,
           title: t('toolbar.label', { context: 'option_source_type' }),
           type: FilterType.select,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_source_type' }),
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_source_type'
+          }),
           selectOptions: [
             {
               key: API_DATA_SOURCE_TYPES.ANSIBLE,
@@ -219,7 +231,10 @@ const SourcesListView: React.FunctionComponent = () => {
     selection: { isEnabled: true }
   });
 
-  const { isError, isLoading, data } = useSourcesQuery({ tableState, setRefreshTime });
+  const { isError, isLoading, data } = useSourcesQuery({
+    tableState,
+    setRefreshTime
+  });
 
   /**
    * Configures 'batteries' table with `useTablePropHelpers` by extending `tableState` for:
@@ -316,7 +331,9 @@ const SourcesListView: React.FunctionComponent = () => {
       source.connection.status === 'running';
     const scanTime = (isPending && source.connection.start_time) || source.connection.end_time;
 
-    const statusString = t(`table.label_status_${source.connection.status}`, { context: 'sources' });
+    const statusString = t(`table.label_status_${source.connection.status}`, {
+      context: 'sources'
+    });
     return (
       <Button
         variant={ButtonVariant.link}
@@ -338,7 +355,7 @@ const SourcesListView: React.FunctionComponent = () => {
   };
 
   return (
-    <PageSection hasBodyWrapper={false} >
+    <PageSection hasBodyWrapper={false}>
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -357,7 +374,11 @@ const SourcesListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'sources' })} />}
           noDataEmptyState={
-            <EmptyState  headingLevel="h4" icon={PlusCircleIcon}  titleText={t('view.empty-state', { context: 'sources_title' })}>
+            <EmptyState
+              headingLevel="h4"
+              icon={PlusCircleIcon}
+              titleText={t('view.empty-state', { context: 'sources_title' })}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'sources_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddSourceButton()}</EmptyStateActions>
@@ -397,14 +418,22 @@ const SourcesListView: React.FunctionComponent = () => {
                     popperProps={{ position: 'right' }}
                     item={source}
                     actions={[
-                      { label: t('table.label', { context: 'edit' }), onClick: onEditSource, ouiaId: 'edit-source' },
+                      {
+                        label: t('table.label', { context: 'edit' }),
+                        onClick: onEditSource,
+                        ouiaId: 'edit-source'
+                      },
                       {
                         label: t('table.label', { context: 'delete' }),
                         disabled: sourceHasConnection(source),
                         onClick: setPendingDeleteSource,
                         ouiaId: 'delete-source',
                         ...(sourceHasConnection(source) && {
-                          tooltipProps: { content: t('table.label', { context: 'edit-disabled-source' }) }
+                          tooltipProps: {
+                            content: t('table.label', {
+                              context: 'edit-disabled-source'
+                            })
+                          }
                         })
                       }
                     ]}
@@ -423,14 +452,14 @@ const SourcesListView: React.FunctionComponent = () => {
       >
         <ModalHeader title={t('view.label', { context: 'credentials' })} />
         <ModalBody>
-        <List isPlain isBordered>
-          {credentialsSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+          <List isPlain isBordered>
+            {credentialsSelected
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(c => (
+                <ListItem key={c.name}>{c.name}</ListItem>
+              ))}
+          </List>
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
         </ModalBody>
         <ModalFooter>
           <Button
@@ -455,12 +484,16 @@ const SourcesListView: React.FunctionComponent = () => {
         isOpen={pendingDeleteSource !== undefined}
         onClose={() => setPendingDeleteSource(undefined)}
       >
-        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-source' })} />
+        <ModalHeader
+          title={t('form-dialog.confirmation', {
+            context: 'title_delete-source'
+          })}
+        />
         <ModalBody>
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-source',
-          name: pendingDeleteSource?.name
-        })}
+          {t('form-dialog.confirmation_heading', {
+            context: 'delete-source',
+            name: pendingDeleteSource?.name
+          })}
         </ModalBody>
         <ModalFooter>
           <Button

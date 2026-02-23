@@ -93,10 +93,20 @@ export const useTrWithBatteries = <
               ) : item ? (
                 <React.Fragment>
                   {expansion.isEnabled && expansion.variant === 'single' && rowIndex !== undefined && (
-                    <Td {...propHelpers.getSingleExpandButtonTdProps({ item, rowIndex })} />
+                    <Td
+                      {...propHelpers.getSingleExpandButtonTdProps({
+                        item,
+                        rowIndex
+                      })}
+                    />
                   )}
                   {selection.isEnabled && rowIndex !== undefined && (
-                    <Td {...propHelpers.getSelectCheckboxTdProps({ item, rowIndex })} />
+                    <Td
+                      {...propHelpers.getSelectCheckboxTdProps({
+                        item,
+                        rowIndex
+                      })}
+                    />
                   )}
                   {children}
                 </React.Fragment>

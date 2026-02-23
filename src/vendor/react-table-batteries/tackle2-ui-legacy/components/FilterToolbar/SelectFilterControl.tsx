@@ -1,12 +1,5 @@
 import * as React from 'react';
-import {
-  ToolbarFilter,
-  Select,
-  SelectOption,
-  SelectList,
-  MenuToggle,
-  MenuToggleElement
-} from '@patternfly/react-core';
+import { ToolbarFilter, Select, SelectOption, SelectList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { FilterControlProps } from './FilterControl';
 import { SelectFilterCategory } from './FilterToolbar';
@@ -31,8 +24,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   const getOptionKeyFromOptionValue = (optionValue: string) =>
     category.selectOptions.find(optionProps => optionProps.value === optionValue)?.key;
 
-  const getChipFromOptionValue = (optionValue: string | undefined) =>
-    optionValue ? optionValue.toString() : '';
+  const getChipFromOptionValue = (optionValue: string | undefined) => (optionValue ? optionValue.toString() : '');
 
   const getOptionKeyFromChip = (chip: string) =>
     category.selectOptions.find(optionProps => optionProps.value.toString() === chip)?.key;
@@ -40,7 +32,10 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   const getOptionValueFromOptionKey = (optionKey: string) =>
     category.selectOptions.find(optionProps => optionProps.key === optionKey)?.value;
 
-  const onFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: string | number | undefined) => {
+  const onFilterSelect = (
+    _event: React.MouseEvent<Element, MouseEvent> | undefined,
+    value: string | number | undefined
+  ) => {
     const optionKey = getOptionKeyFromOptionValue(String(value));
     setFilterValue(optionKey ? [optionKey] : null);
     setIsFilterDropdownOpen(false);

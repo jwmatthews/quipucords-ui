@@ -152,12 +152,7 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
 
   return (
     <React.Fragment>
-      <ToolbarToggleGroup
-        variant="filter-group"
-        toggleIcon={<FilterIcon />}
-        breakpoint="2xl"
-        
-      >
+      <ToolbarToggleGroup variant="filter-group" toggleIcon={<FilterIcon />} breakpoint="2xl">
         {!showFiltersSideBySide && (
           <ToolbarItem>
             <Dropdown

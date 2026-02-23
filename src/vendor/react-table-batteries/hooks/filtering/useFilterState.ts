@@ -54,7 +54,9 @@ export interface FilterState<TFilterCategoryKey extends string> {
  * @see PersistTarget
  */
 export const useFilterState = <TItem, TFilterCategoryKey extends string, TPersistenceKeyPrefix extends string = string>(
-  args: { filter?: FilterStateArgs<TItem, TFilterCategoryKey> } & TablePersistenceArgs<TPersistenceKeyPrefix>
+  args: {
+    filter?: FilterStateArgs<TItem, TFilterCategoryKey>;
+  } & TablePersistenceArgs<TPersistenceKeyPrefix>
 ): FilterState<TFilterCategoryKey> => {
   const { persistenceKeyPrefix } = args;
   const persistTo = args.filter?.persistTo || args.persistTo || 'state';

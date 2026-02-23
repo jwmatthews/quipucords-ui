@@ -12,7 +12,12 @@ interface ErrorMessageProps {
 const ErrorMessage: React.FC<ErrorMessageProps> = ({ description, title }) => {
   const { t } = useTranslation();
   return (
-    <EmptyState headingLevel="h2" titleText={title || t('view.error', { context: 'title', appName: helpers.UI_NAME })} icon={ExclamationCircleIcon} variant={EmptyStateVariant.full}>
+    <EmptyState
+      headingLevel="h2"
+      titleText={title || t('view.error', { context: 'title', appName: helpers.UI_NAME })}
+      icon={ExclamationCircleIcon}
+      variant={EmptyStateVariant.full}
+    >
       <EmptyStateBody>{description || t('view.error', { context: 'description' })}</EmptyStateBody>
     </EmptyState>
   );

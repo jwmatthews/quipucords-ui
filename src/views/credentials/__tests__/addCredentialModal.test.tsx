@@ -153,7 +153,10 @@ describe('CredentialForm', () => {
     const networkSshKey = await shallowComponent(<CredentialForm {...props} />);
     expect(networkSshKey).toMatchSnapshot('network, SSH Key');
 
-    mockUseForm.mockReturnValue({ authType: 'Username and Password', typeValue: 'network' });
+    mockUseForm.mockReturnValue({
+      authType: 'Username and Password',
+      typeValue: 'network'
+    });
     props.useForm = mockUseForm;
     const networkUsernamePassword = await shallowComponent(<CredentialForm {...props} />);
     expect(networkUsernamePassword).toMatchSnapshot('network, Username and Password');
@@ -161,7 +164,10 @@ describe('CredentialForm', () => {
 
   it('should render specific to authType for type openshift', async () => {
     const mockUseForm = jest.fn();
-    mockUseForm.mockReturnValue({ authType: 'Username and Password', typeValue: 'openshift' });
+    mockUseForm.mockReturnValue({
+      authType: 'Username and Password',
+      typeValue: 'openshift'
+    });
     const props = {
       credentialType: 'openshift',
       useForm: mockUseForm

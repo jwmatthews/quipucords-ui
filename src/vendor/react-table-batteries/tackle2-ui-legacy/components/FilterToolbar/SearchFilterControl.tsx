@@ -55,15 +55,14 @@ export const SearchFilterControl = <TItem, TFilterCategoryKey extends string>({
           }}
           isDisabled={isDisabled}
         />
-        <Button icon={<SearchIcon />}
+        <Button
+          icon={<SearchIcon />}
           variant={ButtonVariant.control}
           id={`${id}-search-button`}
           aria-label="search button for search input"
           onClick={onFilterSubmit}
           isDisabled={isDisabled}
-        >
-          
-        </Button>
+        ></Button>
       </InputGroup>
     </ToolbarFilter>
   );

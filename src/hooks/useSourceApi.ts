@@ -23,7 +23,9 @@ const useDeleteSourceApi = (onAddAlert: (alert: AlertProps) => void) => {
 
   const apiCall = useCallback(
     (ids: SourceType['id'][]): Promise<AxiosResponse<ApiDeleteSourceSuccessType>> =>
-      axios.post(`${process.env.REACT_APP_SOURCES_SERVICE_BULK_DELETE}`, { ids }),
+      axios.post(`${process.env.REACT_APP_SOURCES_SERVICE_BULK_DELETE}`, {
+        ids
+      }),
     []
   );
 

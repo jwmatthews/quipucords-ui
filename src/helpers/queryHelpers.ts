@@ -71,7 +71,11 @@ export const useServiceQuery = <TItem, TColumnKey extends string, TSortableColum
     refetchInterval: pollInterval,
     queryFn: async () => {
       try {
-        const query = getServiceQueryUrl({ tableState, baseUrl, columnOrderMap });
+        const query = getServiceQueryUrl({
+          tableState,
+          baseUrl,
+          columnOrderMap
+        });
         console.log(`Query: `, query);
         const response = await axios.get<ServiceQueryResult<TItem>>(query);
         setRefreshTime?.(new Date());

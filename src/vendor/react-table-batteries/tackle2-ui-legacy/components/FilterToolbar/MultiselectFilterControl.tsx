@@ -37,8 +37,7 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
   const getOptionKeyFromOptionValue = (optionValue: string) =>
     category.selectOptions.find(optionProps => optionProps.value === optionValue)?.key;
 
-  const getChipFromOptionValue = (optionValue: string | undefined) =>
-    optionValue ? optionValue.toString() : '';
+  const getChipFromOptionValue = (optionValue: string | undefined) => (optionValue ? optionValue.toString() : '');
 
   const getOptionKeyFromChip = (chip: string) =>
     category.selectOptions.find(optionProps => optionProps.value.toString() === chip)?.key;
@@ -46,7 +45,10 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
   const getOptionValueFromOptionKey = (optionKey: string) =>
     category.selectOptions.find(optionProps => optionProps.key === optionKey)?.value;
 
-  const onFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: string | number | undefined) => {
+  const onFilterSelect = (
+    _event: React.MouseEvent<Element, MouseEvent> | undefined,
+    value: string | number | undefined
+  ) => {
     const optionKey = getOptionKeyFromOptionValue(String(value));
     if (optionKey && filterValue?.includes(optionKey)) {
       const updatedValues = filterValue.filter((item: string) => item !== optionKey);

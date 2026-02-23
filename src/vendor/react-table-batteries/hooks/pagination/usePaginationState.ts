@@ -59,7 +59,9 @@ export interface PaginationState extends ActivePagination {
  * @see PersistTarget
  */
 export const usePaginationState = <TPersistenceKeyPrefix extends string = string>(
-  args: { pagination?: PaginationStateArgs } & TablePersistenceArgs<TPersistenceKeyPrefix>
+  args: {
+    pagination?: PaginationStateArgs;
+  } & TablePersistenceArgs<TPersistenceKeyPrefix>
 ): PaginationState => {
   const { persistenceKeyPrefix } = args;
   const persistTo = args.pagination?.persistTo || args.persistTo || 'state';

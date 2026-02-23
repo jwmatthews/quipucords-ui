@@ -39,7 +39,13 @@ describe('ActionMenu', () => {
 
     const props = {
       item: { foo: 'bar' },
-      actions: [{ label: 'Lorem ipsum', onClick: onMockClick, tooltipProps: tooltipProps }]
+      actions: [
+        {
+          label: 'Lorem ipsum',
+          onClick: onMockClick,
+          tooltipProps: tooltipProps
+        }
+      ]
     };
 
     render(<ActionMenu {...props} />);

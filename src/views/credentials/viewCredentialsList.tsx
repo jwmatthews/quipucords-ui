@@ -9,27 +9,27 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	Alert,
-	AlertActionCloseButton,
-	AlertGroup,
-	AlertVariant,
-	Button,
-	ButtonVariant,
-	EmptyState,
-	EmptyStateActions,
-	EmptyStateBody,
-	EmptyStateFooter,
-	List,
-	ListItem,
-	Modal,
-	ModalBody,
-	ModalFooter,
-	ModalHeader,
-	ModalVariant,
-	PageSection,
-	ToolbarContent,
-	ToolbarItem,
-	getUniqueId
+  Alert,
+  AlertActionCloseButton,
+  AlertGroup,
+  AlertVariant,
+  Button,
+  ButtonVariant,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateBody,
+  EmptyStateFooter,
+  List,
+  ListItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
+  PageSection,
+  ToolbarContent,
+  ToolbarItem,
+  getUniqueId
 } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import ActionMenu from '../../components/actionMenu/actionMenu';
@@ -128,13 +128,17 @@ const CredentialsListView: React.FunctionComponent = () => {
           key: API_QUERY_TYPES.SEARCH_NAME,
           title: t('toolbar.label', { context: 'option_name' }),
           type: FilterType.search,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_search_by_name' })
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_search_by_name'
+          })
         },
         {
           key: API_QUERY_TYPES.CREDENTIAL_TYPE,
           title: t('toolbar.label', { context: 'option_cred_type' }),
           type: FilterType.select,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_cred_type' }),
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_cred_type'
+          }),
           selectOptions: [
             {
               key: API_DATA_SOURCE_TYPES.ANSIBLE,
@@ -179,7 +183,10 @@ const CredentialsListView: React.FunctionComponent = () => {
     selection: { isEnabled: true }
   });
 
-  const { isError, isLoading, data } = useCredentialsQuery({ tableState, setRefreshTime });
+  const { isError, isLoading, data } = useCredentialsQuery({
+    tableState,
+    setRefreshTime
+  });
 
   const tableBatteries = useTablePropHelpers({
     ...tableState,
@@ -247,7 +254,7 @@ const CredentialsListView: React.FunctionComponent = () => {
   );
 
   return (
-    <PageSection hasBodyWrapper={false} >
+    <PageSection hasBodyWrapper={false}>
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -266,7 +273,13 @@ const CredentialsListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'credentials' })} />}
           noDataEmptyState={
-            <EmptyState  headingLevel="h4" icon={PlusCircleIcon}  titleText={t('view.empty-state', { context: 'credentials_title' })}>
+            <EmptyState
+              headingLevel="h4"
+              icon={PlusCircleIcon}
+              titleText={t('view.empty-state', {
+                context: 'credentials_title'
+              })}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'credentials_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddCredsButton()}</EmptyStateActions>
@@ -312,7 +325,11 @@ const CredentialsListView: React.FunctionComponent = () => {
                         onClick: setPendingDeleteCredential,
                         ouiaId: 'delete-credential',
                         ...(credentialHasSources(credential) && {
-                          tooltipProps: { content: t('table.label', { context: 'edit-disabled-credential' }) }
+                          tooltipProps: {
+                            content: t('table.label', {
+                              context: 'edit-disabled-credential'
+                            })
+                          }
                         })
                       }
                     ]}
@@ -324,21 +341,17 @@ const CredentialsListView: React.FunctionComponent = () => {
         </ConditionalTableBody>
       </Table>
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
-      <Modal
-        variant={ModalVariant.small}
-        isOpen={sourcesSelected.length > 0}
-        onClose={() => setSourcesSelected([])}
-      >
+      <Modal variant={ModalVariant.small} isOpen={sourcesSelected.length > 0} onClose={() => setSourcesSelected([])}>
         <ModalHeader title={t('form-dialog.label', { context: 'sources' })} />
         <ModalBody>
-        <List isPlain isBordered>
-          {sourcesSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+          <List isPlain isBordered>
+            {sourcesSelected
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(c => (
+                <ListItem key={c.name}>{c.name}</ListItem>
+              ))}
+          </List>
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
         </ModalBody>
         <ModalFooter>
           <Button
@@ -357,12 +370,16 @@ const CredentialsListView: React.FunctionComponent = () => {
         isOpen={pendingDeleteCredential !== undefined}
         onClose={() => setPendingDeleteCredential(undefined)}
       >
-        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-credential' })} />
+        <ModalHeader
+          title={t('form-dialog.confirmation', {
+            context: 'title_delete-credential'
+          })}
+        />
         <ModalBody>
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-credential',
-          name: pendingDeleteCredential?.name
-        })}
+          {t('form-dialog.confirmation_heading', {
+            context: 'delete-credential',
+            name: pendingDeleteCredential?.name
+          })}
         </ModalBody>
         <ModalFooter>
           <Button
@@ -391,7 +408,9 @@ const CredentialsListView: React.FunctionComponent = () => {
         onSubmit={(payload: CredentialType) =>
           editCredentials(payload)
             .then(() => {
-              queryClient.invalidateQueries({ queryKey: [API_CREDS_LIST_QUERY] });
+              queryClient.invalidateQueries({
+                queryKey: [API_CREDS_LIST_QUERY]
+              });
               setCredentialBeingEdited(undefined);
             })
             .catch(err => {
@@ -408,7 +427,9 @@ const CredentialsListView: React.FunctionComponent = () => {
         onSubmit={(payload: CredentialType) =>
           addCredentials(payload)
             .then(() => {
-              queryClient.invalidateQueries({ queryKey: [API_CREDS_LIST_QUERY] });
+              queryClient.invalidateQueries({
+                queryKey: [API_CREDS_LIST_QUERY]
+              });
               setAddCredentialModal(undefined);
             })
             .catch(err => {

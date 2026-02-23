@@ -20,7 +20,9 @@ import { UseSelectionEffectsArgs, useSelectionEffects } from './useSelectionEffe
  */
 export type UseSelectionPropHelpersExternalArgs<TItem> = MergedArgs<
   UseSelectionDerivedStateArgs<TItem>,
-  { selection: Omit<UseSelectionEffectsArgs<TItem>['selection'], keyof SelectionDerivedState<TItem>> },
+  {
+    selection: Omit<UseSelectionEffectsArgs<TItem>['selection'], keyof SelectionDerivedState<TItem>>;
+  },
   'selection'
 >;
 
@@ -118,5 +120,9 @@ export const useSelectionPropHelpers = <TItem>(
     }
   });
 
-  return { selectionDerivedState, toolbarBulkSelectorProps, getSelectCheckboxTdProps };
+  return {
+    selectionDerivedState,
+    toolbarBulkSelectorProps,
+    getSelectCheckboxTdProps
+  };
 };

@@ -41,6 +41,11 @@ export const useTableState = <
     sort: { activeSort },
     pagination: { pageNumber, itemsPerPage }
   } = state;
-  const cacheKey = JSON.stringify({ filterValues, activeSort, pageNumber, itemsPerPage });
+  const cacheKey = JSON.stringify({
+    filterValues,
+    activeSort,
+    pageNumber,
+    itemsPerPage
+  });
   return { ...mergeArgs(args, state), cacheKey };
 };

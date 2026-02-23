@@ -83,8 +83,8 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
         <ToolbarContent>
           <ToolbarGroup
             variant="action-group-plain"
-            align={{ default: "alignEnd" }}
-            gap={{ default: "gapNone", md: "gapMd" }}
+            align={{ default: 'alignEnd' }}
+            gap={{ default: 'gapNone', md: 'gapMd' }}
           >
             <ToolbarGroup variant="action-group-plain" visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>

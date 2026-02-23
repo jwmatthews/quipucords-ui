@@ -6,20 +6,20 @@
  */
 import React, { useState } from 'react';
 import {
-	ActionGroup,
-	Button,
-	Checkbox,
-	Form,
-	FormContextProvider,
-	FormGroup,
-	HelperText,
-	Modal,
-	ModalBody,
-	ModalHeader,
-	ModalVariant,
-	NumberInput,
-	TextArea,
-	TextInput
+  ActionGroup,
+  Button,
+  Checkbox,
+  Form,
+  FormContextProvider,
+  FormGroup,
+  HelperText,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalVariant,
+  NumberInput,
+  TextArea,
+  TextInput
 } from '@patternfly/react-core';
 import { helpers } from '../../helpers';
 import { type Scan, type SourceType } from '../../types/types';
@@ -75,98 +75,104 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
     <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onCloseModal()}>
       <ModalHeader title="Scan" />
       <ModalBody>
-      <FormContextProvider
-        initialValues={{
-          'scan-sources': sources?.map(s => s.name).join(', ') || '',
-          'scan-max-concurrent': '25'
-        }}
-      >
-        {({ setValue, getValue, values }) => (
-          <Form>
-            <FormGroup label="Name" isRequired fieldId="scan-name">
-              <TextInput
-                value={getValue('scan-name')}
-                placeholder="Enter a name for the scan."
-                isRequired
-                type="text"
-                id="scan-name"
-                name="scan-name"
-                onChange={ev => {
-                  setValue('scan-name', (ev.target as HTMLInputElement).value);
-                }}
-                ouiaId="name"
-              />
-            </FormGroup>
-            <FormGroup label="Sources" isRequired fieldId="scan-sources">
-              <TextArea value={getValue('scan-sources')} isDisabled isRequired id="scan-sources" name="scan-sources" />
-            </FormGroup>
-            <FormGroup label="Maximum concurrent scans" fieldId="scan-max-concurrent">
-              <NumberInput
-                value={Number(getValue('scan-max-concurrent'))}
-                onMinus={() =>
-                  setValue('scan-max-concurrent', '' + Math.max(1, Number(getValue('scan-max-concurrent')) - 1))
-                }
-                onChange={ev =>
-                  setValue(
-                    'scan-max-concurrent',
-                    '' + Math.max(1, Math.min(200, Number((ev.target as HTMLInputElement).value)))
-                  )
-                }
-                onPlus={() =>
-                  setValue('scan-max-concurrent', '' + Math.min(200, Number(getValue('scan-max-concurrent')) + 1))
-                }
-                inputName="input"
-                inputAriaLabel="number input"
-                minusBtnAriaLabel="minus"
-                plusBtnAriaLabel="plus"
-                data-ouia-component-id="scan_concurrency"
-              />
-            </FormGroup>
-            <FormGroup
-              label="Deep scan for these products"
-              isStack
-              fieldId="scan-deep-scan"
-              hasNoPaddingTop
-              role="group"
-            >
-              {[
-                { label: 'JBoss EAP', value: 'jboss_eap' },
-                { label: 'Fuse', value: 'jboss_fuse' },
-                { label: 'JBoss web server', value: 'jboss_ws' }
-              ].map(o => (
-                <Checkbox
-                  key={`deep-scan-${o.value}`}
-                  label={o.label}
-                  id={`deep-scan-${o.value}`}
-                  isChecked={deepScans.includes(o.value)}
-                  onChange={(_ev, ch) => onDeepScanChange(o.value, ch)}
-                  ouiaId={`options_${o.value}`}
+        <FormContextProvider
+          initialValues={{
+            'scan-sources': sources?.map(s => s.name).join(', ') || '',
+            'scan-max-concurrent': '25'
+          }}
+        >
+          {({ setValue, getValue, values }) => (
+            <Form>
+              <FormGroup label="Name" isRequired fieldId="scan-name">
+                <TextInput
+                  value={getValue('scan-name')}
+                  placeholder="Enter a name for the scan."
+                  isRequired
+                  type="text"
+                  id="scan-name"
+                  name="scan-name"
+                  onChange={ev => {
+                    setValue('scan-name', (ev.target as HTMLInputElement).value);
+                  }}
+                  ouiaId="name"
                 />
-              ))}
-            </FormGroup>
-            {!!deepScans.length && (
-              <FormGroup label="Scan alternate directories" fieldId="scan-alt-scan">
-                <TextArea
-                  value={getValue('scan-alt-scan')}
-                  onChange={(_ev, val) => setValue('scan-alt-scan', val)}
-                  id="scan-alt-scan"
-                  name="scan-alt-scan"
-                  data-ouia-component-id="scan_alt_dirs"
-                />
-                <HelperText>Default: directories are /./opt./app./home/usr</HelperText>
               </FormGroup>
-            )}
-            <ActionGroup>
-              <Button variant="primary" onClick={() => onScan({ ...values, deepScans })}>
-                Save
-              </Button>
-              <Button variant="link" onClick={() => onCloseModal()}>
-                Cancel
-              </Button>
-            </ActionGroup>
-          </Form>
-        )}
-      </FormContextProvider>
+              <FormGroup label="Sources" isRequired fieldId="scan-sources">
+                <TextArea
+                  value={getValue('scan-sources')}
+                  isDisabled
+                  isRequired
+                  id="scan-sources"
+                  name="scan-sources"
+                />
+              </FormGroup>
+              <FormGroup label="Maximum concurrent scans" fieldId="scan-max-concurrent">
+                <NumberInput
+                  value={Number(getValue('scan-max-concurrent'))}
+                  onMinus={() =>
+                    setValue('scan-max-concurrent', '' + Math.max(1, Number(getValue('scan-max-concurrent')) - 1))
+                  }
+                  onChange={ev =>
+                    setValue(
+                      'scan-max-concurrent',
+                      '' + Math.max(1, Math.min(200, Number((ev.target as HTMLInputElement).value)))
+                    )
+                  }
+                  onPlus={() =>
+                    setValue('scan-max-concurrent', '' + Math.min(200, Number(getValue('scan-max-concurrent')) + 1))
+                  }
+                  inputName="input"
+                  inputAriaLabel="number input"
+                  minusBtnAriaLabel="minus"
+                  plusBtnAriaLabel="plus"
+                  data-ouia-component-id="scan_concurrency"
+                />
+              </FormGroup>
+              <FormGroup
+                label="Deep scan for these products"
+                isStack
+                fieldId="scan-deep-scan"
+                hasNoPaddingTop
+                role="group"
+              >
+                {[
+                  { label: 'JBoss EAP', value: 'jboss_eap' },
+                  { label: 'Fuse', value: 'jboss_fuse' },
+                  { label: 'JBoss web server', value: 'jboss_ws' }
+                ].map(o => (
+                  <Checkbox
+                    key={`deep-scan-${o.value}`}
+                    label={o.label}
+                    id={`deep-scan-${o.value}`}
+                    isChecked={deepScans.includes(o.value)}
+                    onChange={(_ev, ch) => onDeepScanChange(o.value, ch)}
+                    ouiaId={`options_${o.value}`}
+                  />
+                ))}
+              </FormGroup>
+              {!!deepScans.length && (
+                <FormGroup label="Scan alternate directories" fieldId="scan-alt-scan">
+                  <TextArea
+                    value={getValue('scan-alt-scan')}
+                    onChange={(_ev, val) => setValue('scan-alt-scan', val)}
+                    id="scan-alt-scan"
+                    name="scan-alt-scan"
+                    data-ouia-component-id="scan_alt_dirs"
+                  />
+                  <HelperText>Default: directories are /./opt./app./home/usr</HelperText>
+                </FormGroup>
+              )}
+              <ActionGroup>
+                <Button variant="primary" onClick={() => onScan({ ...values, deepScans })}>
+                  Save
+                </Button>
+                <Button variant="link" onClick={() => onCloseModal()}>
+                  Cancel
+                </Button>
+              </ActionGroup>
+            </Form>
+          )}
+        </FormContextProvider>
       </ModalBody>
     </Modal>
   );

@@ -38,7 +38,9 @@ test('Renders as a secondary button once it has been clicked once', () => {
   userEvent.click(screen.getByRole('button'));
 
   waitFor(() => {
-    expect(button).toHaveClass('pf-v6-c-button pf-m-secondary', { exact: true });
+    expect(button).toHaveClass('pf-v6-c-button pf-m-secondary', {
+      exact: true
+    });
   });
 });
 

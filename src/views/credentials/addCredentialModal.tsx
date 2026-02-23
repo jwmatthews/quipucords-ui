@@ -5,17 +5,17 @@
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-	ActionGroup,
-	Button,
-	Form,
-	FormGroup,
-	FormHelperText,
-	Modal,
-	ModalBody,
-	ModalHeader,
-	ModalVariant,
-	TextArea,
-	TextInput
+  ActionGroup,
+  Button,
+  Form,
+  FormGroup,
+  FormHelperText,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalVariant,
+  TextArea,
+  TextInput
 } from '@patternfly/react-core';
 import { SimpleDropdown } from '../../components/simpleDropdown/simpleDropdown';
 import { helpers } from '../../helpers';
@@ -361,12 +361,10 @@ const AddCredentialModal: React.FC<AddCredentialModalProps> = ({
   onClose = () => {},
   onSubmit = () => {}
 }) => (
-  <Modal
-    variant={ModalVariant.small}
-    isOpen={isOpen}
-    onClose={() => onClose()}
-  >
-    <ModalHeader title={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`} />
+  <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
+    <ModalHeader
+      title={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`}
+    />
     <ModalBody>
       <CredentialForm credential={credential} credentialType={credentialType} onClose={onClose} onSubmit={onSubmit} />
     </ModalBody>
