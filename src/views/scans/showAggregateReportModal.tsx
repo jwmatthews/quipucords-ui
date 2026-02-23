@@ -1,14 +1,16 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  DescriptionList,
-  DescriptionListTerm,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  Modal,
-  ModalVariant,
-  Title
+	DescriptionList,
+	DescriptionListTerm,
+	DescriptionListDescription,
+	DescriptionListGroup,
+	Title
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { helpers } from '../../helpers';
 import { type ReportAggregateDiagnosticsType, type ReportAggregateResultsType } from '../../types/types';
 
@@ -92,7 +94,7 @@ const ShowAggregateReportModal: React.FC<ShowAggregateReportModalProps> = ({
       onClose={() => onClose()}
       {...(actions && { actions })}
     >
-      <Title className="pf-v5-u-mb-lg" headingLevel="h2" size="md">
+      <Title className="pf-v6-u-mb-lg" headingLevel="h2" size="md">
         {t('modal.subtitle', { context: 'scan-id', value: report?.id })}
       </Title>
       <DescriptionList isHorizontal isFluid isCompact>
