@@ -39,9 +39,11 @@ describe('useStatusApi', () => {
   it('should process an API success response', async () => {
     const { callbackSuccess } = hookResult;
 
-    expect(callbackSuccess({ data: { api_version: 'lorem ipsum', server_version: 'dolor sit' } })).toMatchSnapshot(
-      'callbackSuccess'
-    );
+    expect(
+      callbackSuccess({
+        data: { api_version: 'lorem ipsum', server_version: 'dolor sit' }
+      })
+    ).toMatchSnapshot('callbackSuccess');
   });
 
   it('should process an API error response', async () => {

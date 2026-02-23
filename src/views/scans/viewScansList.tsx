@@ -20,11 +20,12 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   List,
   ListItem,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   PageSection,
   ToolbarContent,
@@ -66,7 +67,10 @@ const ScansListView: React.FunctionComponent = () => {
   const [scanSelected, setScanSelected] = React.useState<Scan>();
   const [scanJobs, setScanJobs] = React.useState<ScanJobType[]>();
   const [pendingDeleteScan, setPendingDeleteScan] = React.useState<Scan>();
-  const [aggregateReport, setAggregateReport] = React.useState<{ id: number; report: ReportsAggregateResponse }>();
+  const [aggregateReport, setAggregateReport] = React.useState<{
+    id: number;
+    report: ReportsAggregateResponse;
+  }>();
   const { queryClient } = useQueryClientConfig();
   const { alerts, addAlert, removeAlert } = useAlerts();
   const { deleteScans } = useDeleteScanApi(addAlert);
@@ -103,13 +107,19 @@ const ScansListView: React.FunctionComponent = () => {
           key: API_QUERY_TYPES.SEARCH_NAME,
           title: t('toolbar.label', { context: 'option_name' }),
           type: FilterType.search,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_search_by_name' })
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_search_by_name'
+          })
         },
         {
           key: API_QUERY_TYPES.SEARCH_SOURCES_NAME,
-          title: t('toolbar.label', { context: 'option_search_sources_by_name' }),
+          title: t('toolbar.label', {
+            context: 'option_search_sources_by_name'
+          }),
           type: FilterType.search,
-          placeholderText: t('toolbar.label', { context: 'placeholder_filter_search_sources_by_name' })
+          placeholderText: t('toolbar.label', {
+            context: 'placeholder_filter_search_sources_by_name'
+          })
         }
       ]
     },
@@ -122,7 +132,10 @@ const ScansListView: React.FunctionComponent = () => {
     selection: { isEnabled: true }
   });
 
-  const { isError, isLoading, data } = useScansQuery({ tableState, setRefreshTime });
+  const { isError, isLoading, data } = useScansQuery({
+    tableState,
+    setRefreshTime
+  });
 
   const tableBatteries = useTablePropHelpers({
     ...tableState,
@@ -194,7 +207,7 @@ const ScansListView: React.FunctionComponent = () => {
   );
 
   return (
-    <PageSection variant="light">
+    <PageSection hasBodyWrapper={false}>
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -211,12 +224,11 @@ const ScansListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'scans' })} />}
           noDataEmptyState={
-            <EmptyState>
-              <EmptyStateHeader
-                headingLevel="h4"
-                titleText={t('view.empty-state', { context: 'scans_title' })}
-                icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-              />
+            <EmptyState
+              headingLevel="h4"
+              icon={PlusCircleIcon}
+              titleText={t('view.empty-state', { context: 'scans_title' })}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'scans_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>
@@ -275,7 +287,9 @@ const ScansListView: React.FunctionComponent = () => {
                           label: t('table.label', { context: 'rescan' }),
                           onClick: () => {
                             runScans(scan, true).finally(() => {
-                              queryClient.invalidateQueries({ queryKey: [API_SCANS_LIST_QUERY] });
+                              queryClient.invalidateQueries({
+                                queryKey: [API_SCANS_LIST_QUERY]
+                              });
                               setScanSelected(undefined);
                             });
                           },
@@ -303,10 +317,18 @@ const ScansListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        title={t('view.label', { context: 'sources' })}
         isOpen={scanSelectedForSources !== undefined}
         onClose={() => setScanSelectedForSources(undefined)}
-        actions={[
+      >
+        <ModalHeader title={t('view.label', { context: 'sources' })} />
+        <ModalBody>
+          <List isPlain isBordered>
+            {scanSelectedForSources?.sources
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(s => <ListItem key={s.id}>{s.name}</ListItem>)}
+          </List>
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="secondary"
@@ -316,13 +338,7 @@ const ScansListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        ]}
-      >
-        <List isPlain isBordered>
-          {scanSelectedForSources?.sources
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(s => <ListItem key={s.id}>{s.name}</ListItem>)}
-        </List>
+        </ModalFooter>
       </Modal>
       <ShowScansModal
         scan={scanSelected}
@@ -366,10 +382,22 @@ const ScansListView: React.FunctionComponent = () => {
       />
       <Modal
         variant={ModalVariant.small}
-        title={t('form-dialog.confirmation', { context: 'title_delete-scan' })}
         isOpen={pendingDeleteScan !== undefined}
         onClose={() => setPendingDeleteScan(undefined)}
-        actions={[
+      >
+        <ModalHeader
+          title={t('form-dialog.confirmation', {
+            context: 'title_delete-scan'
+          })}
+        />
+        <ModalBody>
+          {t('form-dialog.confirmation_heading', {
+            context: 'delete-scan',
+            name: pendingDeleteScan?.name
+          })}
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="danger"
@@ -383,17 +411,11 @@ const ScansListView: React.FunctionComponent = () => {
             }}
           >
             {t('table.label', { context: 'delete' })}
-          </Button>,
+          </Button>
           <Button key="cancel" variant="link" onClick={() => setPendingDeleteScan(undefined)}>
             {t('form-dialog.label', { context: 'cancel' })}
           </Button>
-        ]}
-      >
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-scan',
-          name: pendingDeleteScan?.name
-        })}
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalFooter>
       </Modal>
       <AlertGroup isToast isLiveRegion>
         {alerts.map(({ id, variant, title }) => (

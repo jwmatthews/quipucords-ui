@@ -34,7 +34,10 @@ describe('useShowConnectionsApi', () => {
     const { showConnections } = hookResult;
     jest.spyOn(axios, 'get').mockResolvedValue({});
 
-    const response = await showConnections({ id: 123, connection: { id: 456 } });
+    const response = await showConnections({
+      id: 123,
+      connection: { id: 456 }
+    });
     expect(response).toMatchSnapshot('showConnections success');
   });
 

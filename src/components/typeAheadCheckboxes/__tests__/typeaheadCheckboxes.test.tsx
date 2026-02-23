@@ -26,7 +26,9 @@ describe('TypeaheadCheckboxes', () => {
       />
     );
 
-    const clearButton = await screen.findByRole('button', { name: /clear input value/i });
+    const clearButton = await screen.findByRole('button', {
+      name: /clear input value/i
+    });
     await userEvent.click(clearButton);
 
     expect(mockOnChange).toHaveBeenCalledWith([]);

@@ -41,7 +41,9 @@ export interface ActiveItemState {
  * @see PersistTarget
  */
 export const useActiveItemState = <TPersistenceKeyPrefix extends string = string>(
-  args: { activeItem?: ActiveItemStateArgs } & TablePersistenceArgs<TPersistenceKeyPrefix> = {}
+  args: {
+    activeItem?: ActiveItemStateArgs;
+  } & TablePersistenceArgs<TPersistenceKeyPrefix> = {}
 ): ActiveItemState => {
   const { persistenceKeyPrefix } = args;
   const persistTo = args?.activeItem?.persistTo || args.persistTo || 'state';

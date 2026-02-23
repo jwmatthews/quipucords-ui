@@ -41,7 +41,9 @@ const useDeleteCredentialApi = (onAddAlert: (alert: AlertProps) => void) => {
 
   const apiCall = useCallback(
     (ids: CredentialType['id'][]): Promise<AxiosResponse<ApiDeleteCredentialSuccessType>> =>
-      axios.post(`${process.env.REACT_APP_CREDENTIALS_SERVICE_BULK_DELETE}`, { ids }),
+      axios.post(`${process.env.REACT_APP_CREDENTIALS_SERVICE_BULK_DELETE}`, {
+        ids
+      }),
     []
   );
 

@@ -214,7 +214,10 @@ describe('useGetSetAuthApi', () => {
     expect(mockConfig).toMatchSnapshot('interceptorRequestSuccess');
 
     jest.spyOn(cookies, 'get').mockReturnValueOnce('');
-    const mockConfigTokenService = { headers: {}, url: `${process.env.REACT_APP_USER_SERVICE_AUTH_TOKEN}` };
+    const mockConfigTokenService = {
+      headers: {},
+      url: `${process.env.REACT_APP_USER_SERVICE_AUTH_TOKEN}`
+    };
     act(() => interceptorRequestSuccess(mockConfigTokenService));
     expect(mockConfigTokenService).toMatchSnapshot('interceptorRequestSuccess, token service');
   });

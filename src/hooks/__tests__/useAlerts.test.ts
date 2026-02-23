@@ -7,7 +7,11 @@ describe('useAlerts', () => {
     const { result } = renderHook(() => useAlerts());
 
     act(() => {
-      result.current.addAlert({ title: 'Test Alert', variant: 'success', id: 'alert-1' });
+      result.current.addAlert({
+        title: 'Test Alert',
+        variant: 'success',
+        id: 'alert-1'
+      });
     });
 
     expect(result.current.alerts).toMatchSnapshot('single alert list');

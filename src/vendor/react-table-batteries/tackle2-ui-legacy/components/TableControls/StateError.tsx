@@ -1,14 +1,14 @@
 import React from 'react';
-import { EmptyState, EmptyStateIcon, EmptyStateVariant, Title, EmptyStateBody } from '@patternfly/react-core';
+import { EmptyState, EmptyStateVariant, EmptyStateBody } from '@patternfly/react-core';
 import ExclamationCircleIcon from '@patternfly/react-icons/dist/esm/icons/exclamation-circle-icon';
-import { global_danger_color_200 as globalDangerColor200 } from '@patternfly/react-tokens';
 
 export const StateError: React.FC = () => (
-  <EmptyState variant={EmptyStateVariant.sm}>
-    <EmptyStateIcon icon={ExclamationCircleIcon} color={globalDangerColor200.value} />
-    <Title headingLevel="h2" size="lg">
-      Unable to connect
-    </Title>
+  <EmptyState
+    headingLevel="h2"
+    titleText="Unable to connect"
+    icon={ExclamationCircleIcon}
+    variant={EmptyStateVariant.sm}
+  >
     <EmptyStateBody>There was an error retrieving data. Check your connection and try again.</EmptyStateBody>
   </EmptyState>
 );

@@ -75,7 +75,9 @@ export interface SortState<TSortableColumnKey extends string> {
  * @see PersistTarget
  */
 export const useSortState = <TItem, TSortableColumnKey extends string, TPersistenceKeyPrefix extends string = string>(
-  args: { sort?: SortStateArgs<TItem, TSortableColumnKey> } & TablePersistenceArgs<TPersistenceKeyPrefix>
+  args: {
+    sort?: SortStateArgs<TItem, TSortableColumnKey>;
+  } & TablePersistenceArgs<TPersistenceKeyPrefix>
 ): SortState<TSortableColumnKey> => {
   const { persistenceKeyPrefix } = args;
   const persistTo = args.sort?.persistTo || args.persistTo || 'state';

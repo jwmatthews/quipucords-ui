@@ -190,7 +190,7 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
       innerRef={toggleRef}
       isExpanded={isOpen}
       isFullWidth
-      data-ouia-component-id={menuToggleOuiaId}
+      ouiaId={menuToggleOuiaId}
     >
       <TextInputGroup isPlain>
         <TextInputGroupMain
@@ -211,6 +211,7 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
         <TextInputGroupUtilities>
           {selectedOptions.length > 0 && (
             <Button
+              icon={<TimesIcon aria-hidden />}
               variant="plain"
               onClick={() => {
                 setInputValue('');
@@ -219,9 +220,7 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
               }}
               aria-label="Clear input value"
               ouiaId="credentials_list_clear_button"
-            >
-              <TimesIcon aria-hidden />
-            </Button>
+            />
           )}
         </TextInputGroupUtilities>
       </TextInputGroup>

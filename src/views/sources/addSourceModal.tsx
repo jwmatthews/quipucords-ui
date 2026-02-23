@@ -16,6 +16,8 @@ import {
   HelperText,
   HelperTextItem,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   TextArea,
   TextInput
@@ -69,7 +71,11 @@ const useSourceForm = ({
   sourceType,
   source,
   useGetCredentials = useGetCredentialsApi
-}: { sourceType?: string; source?: Partial<SourceType>; useGetCredentials?: typeof useGetCredentialsApi } = {}) => {
+}: {
+  sourceType?: string;
+  source?: Partial<SourceType>;
+  useGetCredentials?: typeof useGetCredentialsApi;
+} = {}) => {
   const initialFormState: SourceFormType = {
     credentials: [],
     useParamiko: false,
@@ -131,7 +137,10 @@ const useSourceForm = ({
       }
     })
       .then(response => {
-        const updatedOptions = response?.data?.results?.map(({ name, id }) => ({ label: name, value: `${id}` }));
+        const updatedOptions = response?.data?.results?.map(({ name, id }) => ({
+          label: name,
+          value: `${id}`
+        }));
         setCredOptions(updatedOptions || []);
       })
       .catch(err => {
@@ -369,13 +378,11 @@ const AddSourceModal: React.FC<AddSourceModalProps> = ({
   onClose = () => {},
   onSubmit = () => {}
 }) => (
-  <Modal
-    variant={ModalVariant.small}
-    title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`}
-    isOpen={isOpen}
-    onClose={() => onClose()}
-  >
-    <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />
+  <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
+    <ModalHeader title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`} />
+    <ModalBody>
+      <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />
+    </ModalBody>
   </Modal>
 );
 

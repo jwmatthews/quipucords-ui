@@ -61,7 +61,9 @@ export interface ExpansionState<TColumnKey extends string> {
  * @see PersistTarget
  */
 export const useExpansionState = <TColumnKey extends string, TPersistenceKeyPrefix extends string = string>(
-  args: { expansion?: ExpansionStateArgs } & TablePersistenceArgs<TPersistenceKeyPrefix> = {}
+  args: {
+    expansion?: ExpansionStateArgs;
+  } & TablePersistenceArgs<TPersistenceKeyPrefix> = {}
 ): ExpansionState<TColumnKey> => {
   const { persistenceKeyPrefix } = args;
   const persistTo = args.expansion?.persistTo || args.persistTo || 'state';

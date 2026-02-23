@@ -262,7 +262,9 @@ const useGetScanJobsApi = (onAddAlert: (alert: AlertProps) => void) => {
 
   const apiCall = useCallback(
     (scanId: number): Promise<AxiosResponse<ScanJobsResponse>> =>
-      axios.get(`${process.env.REACT_APP_SCANS_SERVICE}${scanId}/jobs/`, { params: { page_size: 1000 } }),
+      axios.get(`${process.env.REACT_APP_SCANS_SERVICE}${scanId}/jobs/`, {
+        params: { page_size: 1000 }
+      }),
     []
   );
 
@@ -375,7 +377,9 @@ const useDownloadReportApi = (onAddAlert: (alert: AlertProps) => void) => {
 
   const apiCall = useCallback(
     (reportId: number, { responseType = 'blob' }: AxiosRequestConfig = {}): Promise<AxiosResponse<Blob>> =>
-      axios.get(`${process.env.REACT_APP_REPORTS_SERVICE}${reportId}/`, { responseType }),
+      axios.get(`${process.env.REACT_APP_REPORTS_SERVICE}${reportId}/`, {
+        responseType
+      }),
     []
   );
 
@@ -446,7 +450,12 @@ const useDownloadReportApi = (onAddAlert: (alert: AlertProps) => void) => {
 const useShowConnectionsApi = () => {
   const apiCall = useCallback((source: SourceType): Promise<AxiosResponse> => {
     return axios.get(`${process.env.REACT_APP_SCAN_JOBS_SERVICE}${source.connection.id}/connection/`, {
-      params: { page: 1, page_size: 1000, ordering: 'name', source_type: source.id }
+      params: {
+        page: 1,
+        page_size: 1000,
+        ordering: 'name',
+        source_type: source.id
+      }
     });
   }, []);
 
