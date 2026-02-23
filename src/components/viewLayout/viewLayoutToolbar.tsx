@@ -9,6 +9,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Dropdown,
   DropdownItem,
+  DropdownList,
   Icon,
   MenuToggle,
   ToggleGroup,
@@ -50,9 +51,9 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDark) {
-        htmlElement.classList.add('pf-v5-theme-dark');
+        htmlElement.classList.add('pf-v6-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v5-theme-dark');
+        htmlElement.classList.remove('pf-v6-theme-dark');
       }
     }
   };
@@ -129,21 +130,22 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       variant="plain"
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
-                      data-ouia-component-id="help_menu_toggle"
+                      ouiaId="help_menu_toggle"
                     >
                       <QuestionCircleIcon />
                     </MenuToggle>
                   )}
                 >
-                  <DropdownItem onClick={onAbout} value="about">
-                    About
-                  </DropdownItem>
+                  <DropdownList>
+                    <DropdownItem onClick={onAbout} value="about">
+                      About
+                    </DropdownItem>
+                  </DropdownList>
                 </Dropdown>
               </ToolbarItem>
             </ToolbarGroup>
             <ToolbarItem visibility={{ default: 'visible', lg: 'hidden' }}>
               <Dropdown
-                isPlain
                 popperProps={{ position: 'right' }}
                 onSelect={onUserDropdownSelect}
                 onOpenChange={(isOpen: boolean) => setKebabDropdownOpen(isOpen)}
@@ -156,15 +158,17 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     onClick={() => setKebabDropdownOpen(prev => !prev)}
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
-                    data-ouia-component-id="user_dropdown_button"
+                    ouiaId="user_dropdown_button"
                   >
                     <EllipsisVIcon />
                   </MenuToggle>
                 )}
               >
-                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                  Logout
-                </DropdownItem>
+                <DropdownList>
+                  <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                    Logout
+                  </DropdownItem>
+                </DropdownList>
               </Dropdown>
             </ToolbarItem>
           </ToolbarGroup>
@@ -180,7 +184,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   variant="plain"
                   onClick={() => setUserDropdownOpen(prev => !prev)}
                   isExpanded={userDropdownOpen}
-                  data-ouia-component-id="user_dropdown_button"
+                  ouiaId="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
                     <span className="pf-v6-c-avatar" />
@@ -189,9 +193,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                 </MenuToggle>
               )}
             >
-              <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                Logout
-              </DropdownItem>
+              <DropdownList>
+                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                  Logout
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ToolbarContent>
