@@ -131,9 +131,8 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
                       ouiaId="help_menu_toggle"
-                    >
-                      <QuestionCircleIcon />
-                    </MenuToggle>
+                      icon={<QuestionCircleIcon />}
+                    />
                   )}
                 >
                   <DropdownList>
@@ -159,9 +158,8 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
                     ouiaId="user_dropdown_button"
-                  >
-                    <EllipsisVIcon />
-                  </MenuToggle>
+                    icon={<EllipsisVIcon />}
+                  />
                 )}
               >
                 <DropdownList>

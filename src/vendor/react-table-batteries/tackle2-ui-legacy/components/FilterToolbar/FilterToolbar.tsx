@@ -163,8 +163,9 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
                   ref={toggleRef}
                   onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
                   isDisabled={isDisabled}
+                  icon={<FilterIcon />}
                 >
-                  <FilterIcon /> {currentFilterCategory?.title}
+                  {currentFilterCategory?.title}
                 </MenuToggle>
               )}
               isOpen={isCategoryDropdownOpen}
