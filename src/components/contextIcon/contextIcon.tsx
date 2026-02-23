@@ -28,12 +28,10 @@ import {
   UnknownIcon,
   UserIcon
 } from '@patternfly/react-icons';
-import {
-  t_temp_dev_tbd as gray /* CODEMODS: you should update this color token, original v5 token was global_Color_dark_100 */,
-  t_temp_dev_tbd as green /* CODEMODS: you should update this color token, original v5 token was global_success_color_100 */,
-  t_temp_dev_tbd as yellow /* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */,
-  t_temp_dev_tbd as red /* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */
-} from '@patternfly/react-tokens';
+import { t_global_icon_color_100 as gray } from '@patternfly/react-tokens';
+import { t_global_icon_color_status_success_default as green } from '@patternfly/react-tokens';
+import { t_global_icon_color_status_warning_default as yellow } from '@patternfly/react-tokens';
+import { t_global_icon_color_status_danger_default as red } from '@patternfly/react-tokens';
 
 /**
  * Context icon colors, for consistency
