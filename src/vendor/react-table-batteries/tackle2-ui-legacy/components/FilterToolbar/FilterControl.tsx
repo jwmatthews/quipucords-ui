@@ -27,7 +27,6 @@ export const FilterControl = <TItem, TFilterCategoryKey extends string>({
   if (category.type === FilterType.select) {
     return (
       <SelectFilterControl
-        isScrollable
         category={category as SelectFilterCategory<TItem, TFilterCategoryKey>}
         {...props}
       />
@@ -45,7 +44,6 @@ export const FilterControl = <TItem, TFilterCategoryKey extends string>({
   if (category.type === FilterType.multiselect) {
     return (
       <MultiselectFilterControl
-        isScrollable
         category={category as MultiselectFilterCategory<TItem, TFilterCategoryKey>}
         {...props}
       />
