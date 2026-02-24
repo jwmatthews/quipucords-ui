@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+/* eslint-disable import/named */
 import {
   Button,
   Dropdown,
@@ -9,6 +10,7 @@ import {
   PaginationProps,
   ToolbarItem
 } from '@patternfly/react-core';
+/* eslint-enable import/named */
 import AngleDownIcon from '@patternfly/react-icons/dist/esm/icons/angle-down-icon';
 import AngleRightIcon from '@patternfly/react-icons/dist/esm/icons/angle-right-icon';
 
@@ -26,7 +28,8 @@ export interface ToolbarBulkSelectorProps<T> {
 }
 
 /**
- * @deprecated this component comes from tackle2-ui legacy code and should probably be moved somewhere else like PF component groups
+ * @deprecated this component comes from tackle2-ui legacy code and should
+ * probably be moved somewhere else like PF component groups
  */
 export const ToolbarBulkSelector = <T,>({
   currentPageItems,
@@ -131,25 +134,23 @@ export const ToolbarBulkSelector = <T,>({
               ref={toggleRef}
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Bulk selection menu toggle"
-              splitButtonOptions={{
-                items: [
-                  <MenuToggleCheckbox
-                    id="bulk-selected-items-checkbox"
-                    key="bulk-select-checkbox"
-                    aria-label="Select all"
-                    onChange={() => {
-                      if (getBulkSelectState() !== false) {
-                        onSelectNone();
-                      } else if (onSelectAll) {
-                        onSelectAll(true);
-                      } else {
-                        selectPage();
-                      }
-                    }}
-                    isChecked={getBulkSelectState()}
-                  />
-                ]
-              }}
+              splitButtonItems={[
+                <MenuToggleCheckbox
+                  id="bulk-selected-items-checkbox"
+                  key="bulk-select-checkbox"
+                  aria-label="Select all"
+                  onChange={() => {
+                    if (getBulkSelectState() !== false) {
+                      onSelectNone();
+                    } else if (onSelectAll) {
+                      onSelectAll(true);
+                    } else {
+                      selectPage();
+                    }
+                  }}
+                  isChecked={getBulkSelectState()}
+                />
+              ]}
             />
           )}
         >

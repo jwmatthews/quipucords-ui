@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line import/named
 import { Button, ButtonProps } from '@patternfly/react-core';
 
 export interface ExtendedButtonProps extends ButtonProps {

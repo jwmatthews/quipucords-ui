@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { PaginationProps, ToolbarItemProps } from '@patternfly/react-core';
 import { UsePaginationEffectsArgs, usePaginationEffects } from './usePaginationEffects';
 
@@ -50,7 +51,7 @@ export const usePaginationPropHelpers = (args: UsePaginationPropHelpersExternalA
    */
   const paginationToolbarItemProps: ToolbarItemProps = {
     variant: 'pagination',
-    align: { default: 'alignRight' }
+    align: { default: 'alignEnd' }
   };
 
   return { paginationProps, paginationToolbarItemProps };

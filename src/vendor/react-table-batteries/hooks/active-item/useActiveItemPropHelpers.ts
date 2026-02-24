@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { TrProps } from '@patternfly/react-table';
 import { MergedArgs } from '../../type-utils';
 import { mergeArgs } from '../../utils';

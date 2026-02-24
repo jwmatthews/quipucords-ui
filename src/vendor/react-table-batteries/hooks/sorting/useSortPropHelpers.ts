@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { ThProps } from '@patternfly/react-table';
 import { SortState, SortStateArgs } from './useSortState';
 

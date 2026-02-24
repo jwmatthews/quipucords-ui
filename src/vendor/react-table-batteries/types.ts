@@ -1,5 +1,7 @@
 import React from 'react';
+// eslint-disable-next-line import/named
 import { PaginationProps, ToolbarItemProps, ToolbarProps } from '@patternfly/react-core';
+// eslint-disable-next-line import/named
 import { TableProps, TbodyProps, TdProps, ThProps, TheadProps, TrProps } from '@patternfly/react-table';
 import {
   TdWithBatteriesProps,
@@ -398,7 +400,8 @@ export type TableBatteries<
        * Includes default `dataLabel` (column name) and props related to compound expansion.
        * If this cell is a toggle for a compound-expandable row, pass `isCompoundExpandToggle: true`.
        *
-       * @param args - `columnKey` is always required. If `isCompoundExpandToggle` is passed, `item` and `rowIndex` are also required.
+       * @param args - `columnKey` is always required. If `isCompoundExpandToggle`
+       * is passed, `item` and `rowIndex` are also required.
        */
       getTdProps: (
         args: { columnKey: TColumnKey } & DiscriminatedArgs<'isCompoundExpandToggle', { item: TItem; rowIndex: number }>

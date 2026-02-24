@@ -1,4 +1,5 @@
 import * as React from 'react';
+// eslint-disable-next-line import/named
 import {
   Dropdown,
   DropdownItem,
@@ -8,7 +9,6 @@ import {
   ToolbarToggleGroup,
   ToolbarItem
 } from '@patternfly/react-core';
-import { SelectOptionProps } from '@patternfly/react-core/deprecated';
 import FilterIcon from '@patternfly/react-icons/dist/esm/icons/filter-icon';
 import { FilterControl } from './FilterControl';
 
@@ -21,8 +21,12 @@ export enum FilterType {
 
 export type FilterValue = string[] | undefined | null;
 
-export interface OptionPropsWithKey extends SelectOptionProps {
+export interface OptionPropsWithKey {
   key: string;
+  value: string;
+  label?: string;
+  children?: React.ReactNode;
+  isDisabled?: boolean;
 }
 
 export interface BasicFilterCategory<
@@ -82,7 +86,8 @@ export interface FilterToolbarProps<TItem, TFilterCategoryKey extends string> {
 }
 
 /**
- * @deprecated - This FilterToolbar is an old component from Konveyor that needs to be replaced with a more composable solution.
+ * @deprecated - This FilterToolbar is an old component from Konveyor
+ * that needs to be replaced with a more composable solution.
  * TODO - rewrite FilterToolbar to follow the batteries pattern
  */
 export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
@@ -147,12 +152,7 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
 
   return (
     <React.Fragment>
-      <ToolbarToggleGroup
-        variant="filter-group"
-        toggleIcon={<FilterIcon />}
-        breakpoint="2xl"
-        spaceItems={showFiltersSideBySide ? { default: 'spaceItemsMd' } : undefined}
-      >
+      <ToolbarToggleGroup variant="filter-group" toggleIcon={<FilterIcon />} breakpoint="2xl">
         {!showFiltersSideBySide && (
           <ToolbarItem>
             <Dropdown

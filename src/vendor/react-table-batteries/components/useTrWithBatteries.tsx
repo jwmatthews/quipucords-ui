@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line import/named
 import { Td, Th, Tr, TrProps } from '@patternfly/react-table';
 import { useDeepCompareMemo } from 'use-deep-compare';
 import { TableBatteries } from '../types';
