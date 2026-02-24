@@ -5,20 +5,25 @@ exports[`ViewLayout should render a basic component: basic 1`] = `
   defaultManagedSidebarIsOpen={true}
   getBreakpoint={[Function]}
   getVerticalBreakpoint={[Function]}
-  header={
+  isBreadcrumbWidthLimited={false}
+  isManagedSidebar={false}
+  isNotificationDrawerExpanded={false}
+  mainComponent="main"
+  mainContainerId="primary-app-container"
+  mainTabIndex={-1}
+  masthead={
     <Masthead>
-      <MastheadToggle>
-        <Button
-          aria-label="Global navigation"
-          onClick={[Function]}
-          ouiaId="global-navigation"
-          variant="plain"
-        >
-          <BarsIcon />
-        </Button>
-      </MastheadToggle>
       <MastheadMain>
-        <MastheadBrand>
+        <MastheadToggle>
+          <Button
+            aria-label="Global navigation"
+            icon={<BarsIcon />}
+            onClick={[Function]}
+            ouiaId="global-navigation"
+            variant="plain"
+          />
+        </MastheadToggle>
+        <MastheadLogo>
           <Brand
             alt="t([
   "view.alt-logo",
@@ -36,42 +41,30 @@ exports[`ViewLayout should render a basic component: basic 1`] = `
               srcSet="title.svg"
             />
           </Brand>
-        </MastheadBrand>
+        </MastheadLogo>
       </MastheadMain>
       <MastheadContent>
         <AppToolbar />
       </MastheadContent>
     </Masthead>
   }
-  isBreadcrumbWidthLimited={false}
-  isManagedSidebar={false}
-  isNotificationDrawerExpanded={false}
-  mainComponent="main"
-  mainContainerId="primary-app-container"
-  mainTabIndex={-1}
   onNotificationDrawerExpand={[Function]}
   sidebar={
-    <PageSidebar
-      theme="dark"
-    >
+    <PageSidebar>
       <PageSidebarBody>
         <Nav
           id="nav-primary-simple"
           onSelect={[Function]}
           onToggle={[Function]}
           ouiaSafe={true}
-          theme="dark"
         >
           <NavList
-            ariaLeftScroll="Scroll left"
-            ariaRightScroll="Scroll right"
             backScrollAriaLabel="Scroll back"
             forwardScrollAriaLabel="Scroll forward"
             id="nav-list-simple"
           >
             <NavItem
               id="Credentials-0"
-              isActive={false}
             >
               <NavLink
                 to="/credentials"
@@ -81,7 +74,6 @@ exports[`ViewLayout should render a basic component: basic 1`] = `
             </NavItem>
             <NavItem
               id="Sources-1"
-              isActive={false}
             >
               <NavLink
                 to="/sources"
@@ -91,7 +83,6 @@ exports[`ViewLayout should render a basic component: basic 1`] = `
             </NavItem>
             <NavItem
               id="Scans-2"
-              isActive={false}
             >
               <NavLink
                 to="/scans"
