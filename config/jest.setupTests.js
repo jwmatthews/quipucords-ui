@@ -4,6 +4,27 @@ import { dotenv } from 'weldable';
 import '@testing-library/jest-dom';
 
 /**
+ * Polyfill ResizeObserver for PF6 Popper/floating-ui in JSDOM
+ */
+if (typeof global.ResizeObserver === 'undefined') {
+  global.ResizeObserver = class ResizeObserver {
+    constructor(callback) {
+      this._callback = callback;
+    }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
+/**
+ * Polyfill Element.scrollTo for PF6 components
+ */
+if (typeof Element.prototype.scrollTo === 'undefined') {
+  Element.prototype.scrollTo = function () {};
+}
+
+/**
  * Set dotenv params.
  */
 dotenv.setupDotenvFilesForEnv({ env: process.env.NODE_ENV });
