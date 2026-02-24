@@ -1,5 +1,7 @@
 import * as React from 'react';
+// eslint-disable-next-line import/named
 import { PaginationProps } from '@patternfly/react-core';
+// eslint-disable-next-line import/named
 import { TdProps } from '@patternfly/react-table';
 import { ToolbarBulkSelectorProps } from '../../tackle2-ui-legacy/components/ToolbarBulkSelector';
 import { MergedArgs } from '../../type-utils';

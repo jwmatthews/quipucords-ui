@@ -1,5 +1,7 @@
 import React from 'react';
+// eslint-disable-next-line import/named
 import { Bullseye, Spinner } from '@patternfly/react-core';
+// eslint-disable-next-line import/named
 import { Tbody, Tr, Td } from '@patternfly/react-table';
 import { StateError } from './StateError';
 import { StateNoData } from './StateNoData';

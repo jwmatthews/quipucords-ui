@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line import/named
 import { ToolbarItem, ToolbarItemProps } from '@patternfly/react-core';
 import { useDeepCompareMemo } from 'use-deep-compare';
 import { TableBatteries } from '../types';

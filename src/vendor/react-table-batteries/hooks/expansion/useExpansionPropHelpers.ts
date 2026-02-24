@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { TdProps } from '@patternfly/react-table';
 import { KeyWithValueType } from '../../type-utils';
 import { ItemId } from '../../types';

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import React, { act } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 jest.mock('../../../hooks/useStatusApi', () => ({
   useStatusApi: () => ({
@@ -47,8 +47,20 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await user.click(document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!);
-    await user.click(screen.getByText(/About/));
+
+    // In PF6, MenuToggle inside Dropdown toggle render prop does not forward
+    // custom data-ouia-component-id to the DOM. Use the generated OUIA ID
+    // or get the menu toggle buttons by their class + position.
+    const menuToggles = document.querySelectorAll('button.pf-v6-c-menu-toggle');
+    // menuToggles[0] = help dropdown, [1] = kebab, [2] = user dropdown
+    const helpToggle = menuToggles[0];
+    await user.click(helpToggle);
+
+    await waitFor(() => {
+      expect(within(document.body).getByText(/About/)).toBeInTheDocument();
+    });
+
+    await user.click(within(document.body).getByText(/About/));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close Dialog' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -65,8 +77,17 @@ describe('ViewToolbar interactions', () => {
     await act(async () => {
       render(<ViewToolbar {...props} />);
     });
-    await user.click(document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!);
-    await user.click(screen.getByText(/Logout/));
+
+    // menuToggles: [0] = help, [1] = kebab, [2] = user dropdown
+    const menuToggles = document.querySelectorAll('button.pf-v6-c-menu-toggle');
+    const userToggle = menuToggles[2];
+    await user.click(userToggle);
+
+    await waitFor(() => {
+      expect(within(document.body).getByText(/Logout/)).toBeInTheDocument();
+    });
+
+    await user.click(within(document.body).getByText(/Logout/));
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });
 });

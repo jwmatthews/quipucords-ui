@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { ToolbarProps } from '@patternfly/react-core';
 import { FilterToolbarProps } from '../../tackle2-ui-legacy/components/FilterToolbar';
 import { FilterState, FilterStateArgs } from './useFilterState';
