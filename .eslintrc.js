@@ -39,7 +39,7 @@ module.exports = {
   settings: {
     'import/external-module-folders': ['public'],
     'import/resolver': {
-      node: {
+      typescript: {
         extensions: ['.js', '.jsx', '.ts', '.tsx']
       }
     },
