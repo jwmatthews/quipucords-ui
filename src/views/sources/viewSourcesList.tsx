@@ -337,7 +337,7 @@ const SourcesListView: React.FunctionComponent = () => {
   };
 
   return (
-    <PageSection variant="light">
+    <PageSection>
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>

@@ -21,6 +21,7 @@ import {
   NavItem,
   NavList,
   Page,
+  PageBreadcrumb,
   PageSidebar,
   PageSidebarBody,
   SkipToContent
@@ -79,15 +80,15 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 
   // FixMe: PF spelling bug in attr "forwardScrollAriaLabel"
   const Navigation = (
-    <Nav id="nav-primary-simple" theme="dark">
+    <Nav id="nav-primary-simple">
       <NavList id="nav-list-simple" forwardScrollAriaLabel="Scroll forward">
-        {routes.map((route, idx) => route.label && renderNavItem(route, idx))}
+        {routes.filter(route => route.label).map((route, idx) => renderNavItem(route, idx))}
       </NavList>
     </Nav>
   );
 
   const Sidebar = (
-    <PageSidebar theme="dark">
+    <PageSidebar>
       <PageSidebarBody>{Navigation}</PageSidebarBody>
     </PageSidebar>
   );
@@ -110,7 +111,8 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   );
 
   return (
-    <Page mainContainerId={pageId} header={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
+    <Page mainContainerId={pageId} masthead={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
+      <PageBreadcrumb />
       {children}
     </Page>
   );

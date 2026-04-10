@@ -193,21 +193,23 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
       data-ouia-component-id={menuToggleOuiaId}
     >
       <TextInputGroup isPlain>
-        <TextInputGroupMain
-          value={inputValue}
-          onClick={onToggleClick}
-          onChange={onTextInputChange}
-          onKeyDown={onInputKeyDown}
-          id="multi-typeahead-select-checkbox-input"
-          autoComplete="off"
-          innerRef={textInputRef}
-          placeholder={activePlaceholder}
-          {...(activeItem && { 'aria-activedescendant': activeItem })}
-          role="combobox"
-          isExpanded={isOpen}
-          aria-controls="select-multi-typeahead-checkbox-listbox"
-          data-ouia-component-id="credentials_list_input"
-        />
+        <TextInputGroupUtilities>
+          <TextInputGroupMain
+            value={inputValue}
+            onClick={onToggleClick}
+            onChange={onTextInputChange}
+            onKeyDown={onInputKeyDown}
+            id="multi-typeahead-select-checkbox-input"
+            autoComplete="off"
+            innerRef={textInputRef}
+            placeholder={activePlaceholder}
+            {...(activeItem && { 'aria-activedescendant': activeItem })}
+            role="combobox"
+            isExpanded={isOpen}
+            aria-controls="select-multi-typeahead-checkbox-listbox"
+            data-ouia-component-id="credentials_list_input"
+          />
+        </TextInputGroupUtilities>
         <TextInputGroupUtilities>
           {selectedOptions.length > 0 && (
             <Button
