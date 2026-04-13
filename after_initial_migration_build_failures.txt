@@ -1,0 +1,94 @@
+
+> quipucords-ui@2.1.0 build
+> run-s -l build:pre build:js build:post
+
+[build:pre ] 
+[build:pre ] > quipucords-ui@2.1.0 build:pre
+[build:pre ] > bash ./scripts/pre.sh
+[build:pre ] 
+[build:pre ] Cleaning build directories...
+[build:pre ] Version... VERSION=2.1.0.a5fe7fa
+[build:js  ] 
+[build:js  ] > quipucords-ui@2.1.0 build:js
+[build:js  ] > export NODE_ENV=production; weldable -l ts -x ./config/webpack.prod.js
+[build:js  ] 
+[build:js  ] [34mParsing dotenv files at: /Users/jmatthews/synced/patternfly/quipucords-ui[0m
+[build:js  ] [34mCurrent tsconfig.json found: /Users/jmatthews/synced/patternfly/quipucords-ui/tsconfig.json[0m
+[build:js  ] [34mIgnoring tsconfig.json[0m
+[build:js  ] Brand... IS_BRAND=false
+[build:js  ] App name... NAME=Quipucords
+[build:js  ] [34mProduction build starting....[0m
+[build:js  ] Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+[build:js  ]   npx update-browserslist-db@latest
+[build:js  ]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[build:js  ] Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+[build:js  ]   npx update-browserslist-db@latest
+[build:js  ]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[build:js  ] Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+[build:js  ]   npx update-browserslist-db@latest
+[build:js  ]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[build:js  ] [31mProduction compile errors...
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/components/viewLayout/viewLayoutToolbar.tsx(87,22)
+[build:js  ]       TS2322: Type '"alignRight"' is not assignable to type '"alignEnd" | "alignStart" | "alignCenter" | undefined'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/components/viewLayout/viewLayoutToolbar.tsx(88,20)
+[build:js  ]       TS2322: Type '"spacerNone"' is not assignable to type '"gapNone" | "gapXs" | "gapSm" | "gapMd" | "gapLg" | "gapXl" | "gap_2xl" | "gap_3xl" | "gap_4xl" | undefined'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/components/viewLayout/viewLayoutToolbar.tsx(88,43)
+[build:js  ]       TS2322: Type '"spacerMd"' is not assignable to type '"gapNone" | "gapXs" | "gapSm" | "gapMd" | "gapLg" | "gapXl" | "gap_2xl" | "gap_3xl" | "gap_4xl" | undefined'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/MultiselectFilterControl.tsx(4,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'Select'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/MultiselectFilterControl.tsx(5,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectOption'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/MultiselectFilterControl.tsx(6,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectOptionObject'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/MultiselectFilterControl.tsx(7,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectVariant'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/MultiselectFilterControl.tsx(8,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectProps'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/SelectFilterControl.tsx(3,10)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'Select'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/SelectFilterControl.tsx(3,18)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectOption'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/vendor/react-table-batteries/tackle2-ui-legacy/components/FilterToolbar/SelectFilterControl.tsx(3,32)
+[build:js  ]       TS2305: Module '"@patternfly/react-core/deprecated"' has no exported member 'SelectOptionObject'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/credentials/viewCredentialsList.tsx(22,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core"' has no exported member 'EmptyStateHeader'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/credentials/viewCredentialsList.tsx(23,3)
+[build:js  ]       TS2724: '"@patternfly/react-core"' has no exported member named 'EmptyStateIcon'. Did you mean 'EmptyState'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/credentials/viewCredentialsList.tsx(336,9)
+[build:js  ]       TS2322: Type '{ children: Element; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/credentials/viewCredentialsList.tsx(362,9)
+[build:js  ]       TS2322: Type '{ children: string; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/showScansModal.tsx(7,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core"' has no exported member 'EmptyStateHeader'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/showScansModal.tsx(8,3)
+[build:js  ]       TS2724: '"@patternfly/react-core"' has no exported member named 'EmptyStateIcon'. Did you mean 'EmptyState'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/viewScansList.tsx(23,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core"' has no exported member 'EmptyStateHeader'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/viewScansList.tsx(24,3)
+[build:js  ]       TS2724: '"@patternfly/react-core"' has no exported member named 'EmptyStateIcon'. Did you mean 'EmptyState'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/viewScansList.tsx(309,9)
+[build:js  ]       TS2322: Type '{ children: Element; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/scans/viewScansList.tsx(372,9)
+[build:js  ]       TS2322: Type '{ children: string; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/sources/showSourceConnectionsModal.tsx(49,7)
+[build:js  ]       TS2322: Type '{ children: Element; variant: ModalVariant.small; title: string | undefined; isOpen: boolean; onClose: () => any; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/sources/viewSourcesList.tsx(22,3)
+[build:js  ]       TS2305: Module '"@patternfly/react-core"' has no exported member 'EmptyStateHeader'.
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/sources/viewSourcesList.tsx(23,3)
+[build:js  ]       TS2724: '"@patternfly/react-core"' has no exported member named 'EmptyStateIcon'. Did you mean 'EmptyState'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/sources/viewSourcesList.tsx(428,9)
+[build:js  ]       TS2322: Type '{ children: Element; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?
+[build:js  ] [tsl] ERROR in /Users/jmatthews/synced/patternfly/quipucords-ui/src/views/sources/viewSourcesList.tsx(460,9)
+[build:js  ]       TS2322: Type '{ children: string; variant: ModalVariant.small; title: string; isOpen: boolean; onClose: () => void; actions: Element[]; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'.
+[build:js  ]   Property 'actions' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<Modal> & Pick<Readonly<ModalProps>, "children"> & InexactPartial<...> & InexactPartial<...>'. Did you mean 'action'?[0m
+[build:post] 
+[build:post] > quipucords-ui@2.1.0 build:post
+[build:post] > bash ./scripts/post.sh
+[build:post] 
+[build:post] Cleaning tsconfig resource...Completed

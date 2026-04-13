@@ -19,11 +19,11 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   List,
   ListItem,
   Modal,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   PageSection,
   ToolbarContent,
@@ -265,12 +265,11 @@ const CredentialsListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'credentials' })} />}
           noDataEmptyState={
-            <EmptyState>
-              <EmptyStateHeader
-                headingLevel="h4"
-                titleText={t('view.empty-state', { context: 'credentials_title' })}
-                icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-              />
+            <EmptyState
+              headingLevel="h4"
+              titleText={t('view.empty-state', { context: 'credentials_title' })}
+              icon={PlusCircleIcon}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'credentials_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddCredsButton()}</EmptyStateActions>
@@ -328,12 +327,17 @@ const CredentialsListView: React.FunctionComponent = () => {
         </ConditionalTableBody>
       </Table>
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
-      <Modal
-        variant={ModalVariant.small}
-        title={t('form-dialog.label', { context: 'sources' })}
-        isOpen={sourcesSelected.length > 0}
-        onClose={() => setSourcesSelected([])}
-        actions={[
+      <Modal variant={ModalVariant.small} isOpen={sourcesSelected.length > 0} onClose={() => setSourcesSelected([])}>
+        <ModalHeader title={t('form-dialog.label', { context: 'sources' })} />
+        <List isPlain isBordered>
+          {sourcesSelected
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(c => (
+              <ListItem key={c.name}>{c.name}</ListItem>
+            ))}
+        </List>
+        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        <ModalFooter>
           <Button
             key="confirm"
             variant="secondary"
@@ -343,23 +347,19 @@ const CredentialsListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        ]}
-      >
-        <List isPlain isBordered>
-          {sourcesSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalFooter>
       </Modal>
       <Modal
         variant={ModalVariant.small}
-        title={t('form-dialog.confirmation', { context: 'title_delete-credential' })}
         isOpen={pendingDeleteCredential !== undefined}
         onClose={() => setPendingDeleteCredential(undefined)}
-        actions={[
+      >
+        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-credential' })} />
+        {t('form-dialog.confirmation_heading', {
+          context: 'delete-credential',
+          name: pendingDeleteCredential?.name
+        })}
+        <ModalFooter>
           <Button
             key="confirm"
             variant="danger"
@@ -373,16 +373,11 @@ const CredentialsListView: React.FunctionComponent = () => {
             }}
           >
             {t('table.label', { context: 'delete' })}
-          </Button>,
+          </Button>
           <Button key="cancel" variant="link" onClick={() => setPendingDeleteCredential(undefined)}>
             {t('form-dialog.label', { context: 'cancel' })}
           </Button>
-        ]}
-      >
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-credential',
-          name: pendingDeleteCredential?.name
-        })}
+        </ModalFooter>
       </Modal>
       <AddCredentialModal
         isOpen={credentialBeingEdited !== undefined}

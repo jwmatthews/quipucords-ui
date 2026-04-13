@@ -11,6 +11,7 @@ import {
   FormGroup,
   FormHelperText,
   Modal,
+  ModalHeader,
   ModalVariant,
   TextArea,
   TextInput
@@ -359,12 +360,10 @@ const AddCredentialModal: React.FC<AddCredentialModalProps> = ({
   onClose = () => {},
   onSubmit = () => {}
 }) => (
-  <Modal
-    variant={ModalVariant.small}
-    title={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`}
-    isOpen={isOpen}
-    onClose={() => onClose()}
-  >
+  <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
+    <ModalHeader
+      title={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`}
+    />
     <CredentialForm credential={credential} credentialType={credentialType} onClose={onClose} onSubmit={onSubmit} />
   </Modal>
 );

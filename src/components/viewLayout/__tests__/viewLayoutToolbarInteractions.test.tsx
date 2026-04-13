@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import React, { act } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 jest.mock('../../../hooks/useStatusApi', () => ({
   useStatusApi: () => ({
@@ -47,15 +47,22 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await user.click(document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!);
-    await user.click(screen.getByText(/About/));
+    // In PF6, find the help toggle by its OUIA ID; use act + fireEvent to open dropdown via Popper portal
+    const helpToggle = document.querySelector('[data-ouia-component-id="help_menu_toggle"]');
+    expect(helpToggle).not.toBeNull();
+    await act(async () => {
+      fireEvent.click(helpToggle!);
+    });
+    const aboutItem = screen.getByText(/About/);
+    await act(async () => {
+      fireEvent.click(aboutItem);
+    });
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close Dialog' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('should log out', async () => {
-    const user = userEvent.setup();
     const mockGetUser = jest.fn().mockResolvedValue('Dolor sit');
     const mockLogout = jest.fn();
     const props = {
@@ -65,8 +72,15 @@ describe('ViewToolbar interactions', () => {
     await act(async () => {
       render(<ViewToolbar {...props} />);
     });
-    await user.click(document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!);
-    await user.click(screen.getByText(/Logout/));
+    // In PF6, find the user dropdown toggle by the visible username text
+    const userNameElement = screen.getByText('Dolor sit');
+    const userToggle = userNameElement.closest('button');
+    expect(userToggle).not.toBeNull();
+    await act(async () => {
+      fireEvent.click(userToggle!);
+    });
+    const logoutItem = screen.getByText(/Logout/);
+    fireEvent.click(logoutItem);
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });
 });
