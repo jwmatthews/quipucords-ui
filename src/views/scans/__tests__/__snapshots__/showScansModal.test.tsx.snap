@@ -10,7 +10,7 @@ exports[`ShowScansModal should call onDownload with a report id when clicked: on
 
 exports[`ShowScansModal should have the correct title: title 1`] = `
 <span
-  class="pf-v5-c-modal-box__title-text"
+  class="pf-v6-c-modal-box__title-text"
 >
   t([
   "view.label",
@@ -24,41 +24,28 @@ exports[`ShowScansModal should have the correct title: title 1`] = `
 
 exports[`ShowScansModal should render a basic component: basic 1`] = `
 <Modal
-  actions={[]}
   appendTo={[Function]}
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
-  className=""
-  hasNoBodyWrapper={false}
   isOpen={true}
   onClose={[Function]}
   ouiaSafe={true}
   position="default"
-  showClose={true}
-  title="t([
+  variant="medium"
+>
+  <ModalHeader
+    title="t([
   "view.label",
   {
     "context": "scans-names",
     "name": "Lorem ipsum"
   }
 ])"
-  titleIconVariant={null}
-  titleLabel=""
-  variant="medium"
->
+  />
   <Bullseye>
-    <EmptyState>
-      <EmptyStateHeader
-        headingLevel="h2"
-        icon={
-          <EmptyStateIcon
-            icon={[Function]}
-          />
-        }
-        titleText="Loading scans"
-      />
-    </EmptyState>
+    <EmptyState
+      headingLevel="h2"
+      icon={[Function]}
+      titleText="Loading scans"
+    />
   </Bullseye>
 </Modal>
 `;

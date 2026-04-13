@@ -14,6 +14,7 @@ import {
   FormGroup,
   HelperText,
   Modal,
+  ModalHeader,
   ModalVariant,
   NumberInput,
   TextArea,
@@ -70,7 +71,8 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
   };
 
   return (
-    <Modal variant={ModalVariant.small} title="Scan" isOpen={isOpen} onClose={() => onCloseModal()}>
+    <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onCloseModal()}>
+      <ModalHeader title="Scan" />
       <FormContextProvider
         initialValues={{
           'scan-sources': sources?.map(s => s.name).join(', ') || '',

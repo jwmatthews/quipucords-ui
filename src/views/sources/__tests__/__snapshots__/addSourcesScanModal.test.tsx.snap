@@ -22,7 +22,7 @@ exports[`AddSourceModal should call onSubmit with the correct filtered data when
 
 exports[`AddSourceModal should have the correct title: title 1`] = `
 <span
-  class="pf-v5-c-modal-box__title-text"
+  class="pf-v6-c-modal-box__title-text"
 >
   Scan
 </span>
@@ -30,23 +30,16 @@ exports[`AddSourceModal should have the correct title: title 1`] = `
 
 exports[`AddSourceModal should render a basic component: basic 1`] = `
 <Modal
-  actions={[]}
   appendTo={[Function]}
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
-  className=""
-  hasNoBodyWrapper={false}
   isOpen={true}
   onClose={[Function]}
   ouiaSafe={true}
   position="default"
-  showClose={true}
-  title="Scan"
-  titleIconVariant={null}
-  titleLabel=""
   variant="small"
 >
+  <ModalHeader
+    title="Scan"
+  />
   <FormContextProvider
     initialValues={
       {
