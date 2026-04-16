@@ -45,7 +45,7 @@ const SimpleDropdown: React.FC<SimpleDropdownProps> = ({
     <Dropdown
       isOpen={isOpen}
       onOpenChange={isOpen => setIsOpen(isOpen)}
-      onSelect={() => {
+      onSelect={(_event, _value) => {
         setIsOpen(false);
       }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (

@@ -5,10 +5,10 @@ import {
   DropdownGroup,
   DropdownList,
   MenuToggle,
+  SelectOptionProps,
   ToolbarToggleGroup,
   ToolbarItem
 } from '@patternfly/react-core';
-import { SelectOptionProps } from '@patternfly/react-core/deprecated';
 import FilterIcon from '@patternfly/react-icons/dist/esm/icons/filter-icon';
 import { FilterControl } from './FilterControl';
 
@@ -115,33 +115,39 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
 
   const renderDropdownItems = () => {
     if (filterGroups.length) {
-      return filterGroups.map(filterGroup => (
-        <DropdownGroup label={filterGroup} key={filterGroup}>
-          <DropdownList>
-            {filterCategories
-              .filter(filterCategory => filterCategory.filterGroup === filterGroup)
-              .map(filterCategory => (
-                <DropdownItem
-                  id={`filter-category-${filterCategory.key}`}
-                  key={filterCategory.key}
-                  onClick={() => onCategorySelect(filterCategory)}
-                >
-                  {filterCategory.title}
-                </DropdownItem>
-              ))}
-          </DropdownList>
-        </DropdownGroup>
-      ));
+      return (
+        <DropdownList>
+          {filterGroups.map(filterGroup => (
+            <DropdownGroup label={filterGroup} key={filterGroup}>
+              {filterCategories
+                .filter(filterCategory => filterCategory.filterGroup === filterGroup)
+                .map(filterCategory => (
+                  <DropdownItem
+                    id={`filter-category-${filterCategory.key}`}
+                    key={filterCategory.key}
+                    onClick={() => onCategorySelect(filterCategory)}
+                  >
+                    {filterCategory.title}
+                  </DropdownItem>
+                ))}
+            </DropdownGroup>
+          ))}
+        </DropdownList>
+      );
     } else {
-      return filterCategories.map(category => (
-        <DropdownItem
-          id={`filter-category-${category.key}`}
-          key={category.key}
-          onClick={() => onCategorySelect(category)}
-        >
-          {category.title}
-        </DropdownItem>
-      ));
+      return (
+        <DropdownList>
+          {filterCategories.map(category => (
+            <DropdownItem
+              id={`filter-category-${category.key}`}
+              key={category.key}
+              onClick={() => onCategorySelect(category)}
+            >
+              {category.title}
+            </DropdownItem>
+          ))}
+        </DropdownList>
+      );
     }
   };
 
@@ -151,7 +157,7 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
         variant="filter-group"
         toggleIcon={<FilterIcon />}
         breakpoint="2xl"
-        spaceItems={showFiltersSideBySide ? { default: 'spaceItemsMd' } : undefined}
+
       >
         {!showFiltersSideBySide && (
           <ToolbarItem>
