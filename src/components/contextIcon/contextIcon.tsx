@@ -29,10 +29,10 @@ import {
   UserIcon
 } from '@patternfly/react-icons';
 import {
-  t_global_text_color_regular as gray,
-  t_global_color_status_success_default as green,
-  t_global_color_status_warning_default as yellow,
-  t_global_color_status_danger_default as red
+  global_Color_100 as gray,
+  global_success_color_100 as green,
+  global_warning_color_100 as yellow,
+  global_danger_color_100 as red
 } from '@patternfly/react-tokens';
 
 /**

@@ -20,11 +20,11 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
+  EmptyStateHeader,
+  EmptyStateIcon,
   List,
   ListItem,
   Modal,
-  ModalFooter,
-  ModalHeader,
   ModalVariant,
   PageSection,
   ToolbarContent,
@@ -194,7 +194,7 @@ const ScansListView: React.FunctionComponent = () => {
   );
 
   return (
-    <PageSection variant="secondary">
+    <PageSection variant="light">
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -211,11 +211,8 @@ const ScansListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'scans' })} />}
           noDataEmptyState={
-            <EmptyState
-              headingLevel="h4"
-              titleText={t('view.empty-state', { context: 'scans_title' })}
-              icon={PlusCircleIcon}
-            >
+            <EmptyState variant="full">
+              <EmptyStateHeader titleText={t('view.empty-state', { context: 'scans_title' })} headingLevel="h4" icon={<EmptyStateIcon icon={PlusCircleIcon} />} />
               <EmptyStateBody>{t('view.empty-state', { context: 'scans_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>
@@ -304,14 +301,8 @@ const ScansListView: React.FunctionComponent = () => {
         variant={ModalVariant.small}
         isOpen={scanSelectedForSources !== undefined}
         onClose={() => setScanSelectedForSources(undefined)}
-      >
-        <ModalHeader title={t('view.label', { context: 'sources' })} />
-        <List isPlain isBordered>
-          {scanSelectedForSources?.sources
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(s => <ListItem key={s.id}>{s.name}</ListItem>)}
-        </List>
-        <ModalFooter>
+        title={t('view.label', { context: 'sources' })}
+        actions={[
           <Button
             key="confirm"
             variant="secondary"
@@ -321,7 +312,13 @@ const ScansListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        </ModalFooter>
+        ]}
+      >
+        <List isPlain isBordered>
+          {scanSelectedForSources?.sources
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(s => <ListItem key={s.id}>{s.name}</ListItem>)}
+        </List>
       </Modal>
       <ShowScansModal
         scan={scanSelected}
@@ -367,14 +364,8 @@ const ScansListView: React.FunctionComponent = () => {
         variant={ModalVariant.small}
         isOpen={pendingDeleteScan !== undefined}
         onClose={() => setPendingDeleteScan(undefined)}
-      >
-        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-scan' })} />
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-scan',
-          name: pendingDeleteScan?.name
-        })}
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
-        <ModalFooter>
+        title={t('form-dialog.confirmation', { context: 'title_delete-scan' })}
+        actions={[
           <Button
             key="confirm"
             variant="danger"
@@ -388,11 +379,17 @@ const ScansListView: React.FunctionComponent = () => {
             }}
           >
             {t('table.label', { context: 'delete' })}
-          </Button>
+          </Button>,
           <Button key="cancel" variant="link" onClick={() => setPendingDeleteScan(undefined)}>
             {t('form-dialog.label', { context: 'cancel' })}
           </Button>
-        </ModalFooter>
+        ]}
+      >
+        {t('form-dialog.confirmation_heading', {
+          context: 'delete-scan',
+          name: pendingDeleteScan?.name
+        })}
+        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
       </Modal>
       <AlertGroup isToast isLiveRegion>
         {alerts.map(({ id, variant, title }) => (

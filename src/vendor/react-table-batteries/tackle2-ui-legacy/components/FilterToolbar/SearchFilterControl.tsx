@@ -34,8 +34,8 @@ export const SearchFilterControl = <TItem, TFilterCategoryKey extends string>({
   return (
     <ToolbarContent>
       <ToolbarFilter
-        labels={filterValue || []}
-        deleteLabel={() => setFilterValue([])}
+        chips={filterValue || []}
+        deleteChip={() => setFilterValue([])}
         categoryName={category.title}
         showToolbarItem={showToolbarItem}
       >

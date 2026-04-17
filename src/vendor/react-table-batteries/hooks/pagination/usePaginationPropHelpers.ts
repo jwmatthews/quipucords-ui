@@ -50,7 +50,7 @@ export const usePaginationPropHelpers = (args: UsePaginationPropHelpersExternalA
    */
   const paginationToolbarItemProps: ToolbarItemProps = {
     variant: 'pagination',
-    align: { default: 'alignEnd' }
+    align: { default: 'alignRight' }
   };
 
   return { paginationProps, paginationToolbarItemProps };

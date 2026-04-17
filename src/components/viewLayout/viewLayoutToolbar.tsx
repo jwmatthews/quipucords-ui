@@ -50,9 +50,9 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDark) {
-        htmlElement.classList.add('pf-v6-theme-dark');
+        htmlElement.classList.add('pf-v5-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v6-theme-dark');
+        htmlElement.classList.remove('pf-v5-theme-dark');
       }
     }
   };
@@ -83,7 +83,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
           <ToolbarGroup
 
             align={{ default: 'alignRight' }}
-            gap={{ default: 'gapNone', md: 'spacerMd' }}
+            spacer={{ default: 'spacerNone', md: 'spacerMd' }}
           >
             <ToolbarGroup visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>
@@ -183,7 +183,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   data-ouia-component-id="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
-                    <span className="pf-v6-c-avatar" />
+                    <span className="pf-v5-c-avatar" />
                     {userName}
                   </div>
                 </MenuToggle>

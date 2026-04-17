@@ -131,23 +131,26 @@ export const ToolbarBulkSelector = <T,>({
               ref={toggleRef}
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Bulk selection menu toggle"
-              splitButtonItems={[
-                <MenuToggleCheckbox
-                  id="bulk-selected-items-checkbox"
-                  key="bulk-select-checkbox"
-                  aria-label="Select all"
-                  onChange={() => {
-                    if (getBulkSelectState() !== false) {
-                      onSelectNone();
-                    } else if (onSelectAll) {
-                      onSelectAll(true);
-                    } else {
-                      selectPage();
-                    }
-                  }}
-                  isChecked={getBulkSelectState()}
-                />
-              ]}
+              splitButtonOptions={{
+                variant: 'checkbox',
+                items: [
+                  <MenuToggleCheckbox
+                    id="bulk-selected-items-checkbox"
+                    key="bulk-select-checkbox"
+                    aria-label="Select all"
+                    onChange={() => {
+                      if (getBulkSelectState() !== false) {
+                        onSelectNone();
+                      } else if (onSelectAll) {
+                        onSelectAll(true);
+                      } else {
+                        selectPage();
+                      }
+                    }}
+                    isChecked={getBulkSelectState()}
+                  />
+                ]
+              }}
             />
           )}
         >

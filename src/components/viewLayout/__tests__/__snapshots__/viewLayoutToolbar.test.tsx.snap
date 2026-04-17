@@ -34,10 +34,8 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
             "md": "spacerMd",
           }
         }
-        variant="icon-button-group"
       >
         <ForwardRef
-          variant="icon-button-group"
           visibility={
             {
               "default": "hidden",

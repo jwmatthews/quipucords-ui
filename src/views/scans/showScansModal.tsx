@@ -4,10 +4,9 @@ import {
   Bullseye,
   Button,
   EmptyState,
+  EmptyStateHeader,
+  EmptyStateIcon,
   Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
   ModalVariant,
   Spinner
 } from '@patternfly/react-core';
@@ -109,9 +108,9 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={() => onClose()}
+      title={t('view.label', { context: 'scans-names', name: scan?.name })}
+      actions={actions}
     >
-      <ModalHeader title={t('view.label', { context: 'scans-names', name: scan?.name })} />
-      <ModalBody>
         {sortedScanJobs.length ? (
           <React.Fragment>
             <div>
@@ -149,11 +148,11 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
           </React.Fragment>
         ) : (
           <Bullseye>
-            <EmptyState titleText="Loading scans" headingLevel="h2" icon={Spinner} />
+            <EmptyState>
+              <EmptyStateHeader titleText="Loading scans" headingLevel="h2" icon={<EmptyStateIcon icon={Spinner} />} />
+            </EmptyState>
           </Bullseye>
         )}
-      </ModalBody>
-      {actions && <ModalFooter>{actions}</ModalFooter>}
     </Modal>
   );
 };

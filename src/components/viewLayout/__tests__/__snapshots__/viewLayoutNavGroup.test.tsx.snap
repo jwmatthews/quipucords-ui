@@ -51,9 +51,7 @@ exports[`ViewLayout should render a basic component with NavGroup: basic 1`] = `
   mainTabIndex={-1}
   onNotificationDrawerExpand={[Function]}
   sidebar={
-    <PageSidebar
-      theme="dark"
-    >
+    <PageSidebar>
       <PageSidebarBody>
         <Nav
           id="nav-primary-simple"

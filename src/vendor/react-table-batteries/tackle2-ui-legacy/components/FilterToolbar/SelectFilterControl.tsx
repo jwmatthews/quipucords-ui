@@ -52,13 +52,13 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   const chips = selections ? selections.map(getChipFromOptionValue) : [];
 
   const renderSelectOptions = (options: OptionPropsWithKey[]) =>
-    options.map(optionProps => <SelectOption {...optionProps} key={optionProps.key} />);
+    options.map(({ key, ...optionProps }) => <SelectOption {...(optionProps as any)} key={key} />);
 
   return (
     <ToolbarFilter
       id={`${id}-filter-control-${category.key}`}
-      labels={labels}
-      deleteLabel={(_, chip) => onFilterClear(chip as string)}
+      chips={chips}
+      deleteChip={(_, chip) => onFilterClear(chip as string)}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}
     >

@@ -15,7 +15,6 @@ import {
   Masthead,
   MastheadBrand,
   MastheadContent,
-  MastheadLogo,
   MastheadMain,
   MastheadToggle,
   Nav,
@@ -59,11 +58,9 @@ const AppLayout: React.FC<AppLayoutProps> = ({
       </MastheadToggle>
       <MastheadMain>
         <MastheadBrand>
-          <MastheadLogo>
             <Brand alt={t('view.alt-logo', { name: uiName })} heights={{ default: '36px' }}>
               <source srcSet={titleImg} />
             </Brand>
-          </MastheadLogo>
         </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
@@ -113,7 +110,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   );
 
   return (
-    <Page mainContainerId={pageId} masthead={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
+    <Page mainContainerId={pageId} header={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
       {children}
     </Page>
   );

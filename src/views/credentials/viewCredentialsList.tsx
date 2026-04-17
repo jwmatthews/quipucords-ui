@@ -19,12 +19,11 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
+  EmptyStateHeader,
+  EmptyStateIcon,
   List,
   ListItem,
   Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
   ModalVariant,
   PageSection,
   ToolbarContent,
@@ -247,7 +246,7 @@ const CredentialsListView: React.FunctionComponent = () => {
   );
 
   return (
-    <PageSection variant="secondary">
+    <PageSection variant="light">
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -266,11 +265,8 @@ const CredentialsListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'credentials' })} />}
           noDataEmptyState={
-            <EmptyState
-              headingLevel="h4"
-              titleText={t('view.empty-state', { context: 'credentials_title' })}
-              icon={PlusCircleIcon}
-            >
+            <EmptyState variant="full">
+              <EmptyStateHeader titleText={t('view.empty-state', { context: 'credentials_title' })} headingLevel="h4" icon={<EmptyStateIcon icon={PlusCircleIcon} />} />
               <EmptyStateBody>{t('view.empty-state', { context: 'credentials_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddCredsButton()}</EmptyStateActions>

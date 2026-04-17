@@ -5,7 +5,7 @@
  * @module connectionsModal
  */
 import React, { useCallback, useState } from 'react';
-import { Modal, ModalVariant, ModalHeader, ModalFooter, Button, Icon, List, ListItem } from '@patternfly/react-core';
+import { Modal, ModalVariant, Button, Icon, List, ListItem } from '@patternfly/react-core';
 import { ExclamationCircleIcon, ExclamationTriangleIcon, CheckCircleIcon } from '@patternfly/react-icons';
 import { Tbody, Tr, Td, Table, ExpandableRowContent } from '@patternfly/react-table';
 import { type SourceType, type Connections } from '../../types/types';
@@ -45,8 +45,20 @@ const ShowConnectionsModal: React.FC<ShowConnectionsModalProps> = ({
         setExpanded([]);
         return onClose();
       }}
+      title={source?.name}
+      actions={[
+        <Button
+          key="cancel"
+          variant="secondary"
+          onClick={() => {
+            setExpanded([]);
+            return onClose();
+          }}
+        >
+          Close
+        </Button>
+      ]}
     >
-      <ModalHeader title={source?.name} />
       <Table aria-label={'Connections lists'}>
         {[
           {
@@ -110,18 +122,6 @@ const ShowConnectionsModal: React.FC<ShowConnectionsModalProps> = ({
           );
         })}
       </Table>
-      <ModalFooter>
-        <Button
-          key="cancel"
-          variant="secondary"
-          onClick={() => {
-            setExpanded([]);
-            return onClose();
-          }}
-        >
-          Close
-        </Button>
-      </ModalFooter>
     </Modal>
   );
 };

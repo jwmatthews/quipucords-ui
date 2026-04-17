@@ -16,7 +16,6 @@ import {
   HelperText,
   HelperTextItem,
   Modal,
-  ModalHeader,
   ModalVariant,
   TextArea,
   TextInput
@@ -374,8 +373,8 @@ const AddSourceModal: React.FC<AddSourceModalProps> = ({
     variant={ModalVariant.small}
     isOpen={isOpen}
     onClose={() => onClose()}
+    title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`}
   >
-    <ModalHeader title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`} />
     <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />
   </Modal>
 );
