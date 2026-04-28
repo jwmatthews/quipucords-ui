@@ -80,46 +80,6 @@ export const ToolbarBulkSelector = <T,>({
 
   // TODO support i18n / custom text for items below
 
-  const dropdownItems = [
-    <DropdownItem
-      onClick={() => {
-        handleSelectAll(false);
-        setIsOpen(false);
-      }}
-      data-action="none"
-      key="select-none"
-      component="button"
-    >
-      Select none (0 items)
-    </DropdownItem>,
-    <DropdownItem
-      onClick={() => {
-        selectPage();
-        setIsOpen(false);
-      }}
-      data-action="page"
-      key="select-page"
-      component="button"
-    >
-      Select page ({currentPageItems.length} items)
-    </DropdownItem>,
-    ...(onSelectAll
-      ? [
-          <DropdownItem
-            onClick={() => {
-              handleSelectAll(true);
-              setIsOpen(false);
-            }}
-            data-action="all"
-            key="select-all"
-            component="button"
-          >
-            Select all ({paginationProps.itemCount})
-          </DropdownItem>
-        ]
-      : [])
-  ];
-
   return (
     <React.Fragment>
       {isExpandable && <ToolbarItem>{collapseAllBtn()}</ToolbarItem>}
@@ -131,8 +91,7 @@ export const ToolbarBulkSelector = <T,>({
               ref={toggleRef}
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Bulk selection menu toggle"
-              splitButtonOptions={{
-                items: [
+              splitButtonItems={[
                   <MenuToggleCheckbox
                     id="bulk-selected-items-checkbox"
                     key="bulk-select-checkbox"
@@ -148,12 +107,47 @@ export const ToolbarBulkSelector = <T,>({
                     }}
                     isChecked={getBulkSelectState()}
                   />
-                ]
-              }}
+              ]}
             />
           )}
         >
-          <DropdownList>{dropdownItems}</DropdownList>
+          <DropdownList>
+            <DropdownItem
+              onClick={() => {
+                handleSelectAll(false);
+                setIsOpen(false);
+              }}
+              data-action="none"
+              key="select-none"
+              component="button"
+            >
+              Select none (0 items)
+            </DropdownItem>
+            <DropdownItem
+              onClick={() => {
+                selectPage();
+                setIsOpen(false);
+              }}
+              data-action="page"
+              key="select-page"
+              component="button"
+            >
+              Select page ({currentPageItems.length} items)
+            </DropdownItem>
+            {onSelectAll && (
+              <DropdownItem
+                onClick={() => {
+                  handleSelectAll(true);
+                  setIsOpen(false);
+                }}
+                data-action="all"
+                key="select-all"
+                component="button"
+              >
+                Select all ({paginationProps.itemCount})
+              </DropdownItem>
+            )}
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </React.Fragment>

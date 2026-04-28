@@ -1,7 +1,7 @@
 .quipucords-toolbar__user-dropdown {
   align-items: center;
   display: flex;
-  gap: var(--pf-v5-global--spacer--sm);
+  gap: var(--pf-t--global--spacer--200);
 }
 .quipucords-toolbar__user-dropdown .pf-v5-c-avatar {
   width: 36px;

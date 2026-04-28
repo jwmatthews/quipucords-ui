@@ -5,7 +5,7 @@
  * @module connectionsModal
  */
 import React, { useCallback, useState } from 'react';
-import { Modal, ModalVariant, Button, Icon, List, ListItem } from '@patternfly/react-core';
+import { Modal, ModalVariant, ModalHeader, ModalBody, ModalFooter, Button, List, ListItem } from '@patternfly/react-core';
 import { ExclamationCircleIcon, ExclamationTriangleIcon, CheckCircleIcon } from '@patternfly/react-icons';
 import { Tbody, Tr, Td, Table, ExpandableRowContent } from '@patternfly/react-table';
 import { type SourceType, type Connections } from '../../types/types';
@@ -40,13 +40,73 @@ const ShowConnectionsModal: React.FC<ShowConnectionsModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={source?.name}
       isOpen={isOpen}
       onClose={() => {
         setExpanded([]);
         return onClose();
       }}
-      actions={[
+    >
+      <ModalHeader title={source?.name} />
+      <ModalBody>
+        <Table aria-label={'Connections lists'}>
+          {[
+            {
+              category: 'failed',
+              icon: (
+                <ExclamationCircleIcon color="var(--pf-t--global--icon--color--status--danger--default)" />
+              ),
+              label: 'Failed connections'
+            },
+            {
+              category: 'unreachable',
+              icon: (
+                <ExclamationTriangleIcon color="var(--pf-t--global--icon--color--status--warning--default)" />
+              ),
+              label: 'Unreachable systems'
+            },
+            {
+              category: 'successful',
+              icon: (
+                <CheckCircleIcon color="var(--pf-t--global--icon--color--status--success--default)" />
+              ),
+              label: 'Successful connections'
+            }
+          ].map((obj, rowIndex) => {
+            return (
+              <Tbody key={obj.category} isExpanded={expanded.includes(obj.category)}>
+                <Tr>
+                  <Td
+                    width={10}
+                    expand={{
+                      rowIndex,
+                      isExpanded: expanded.includes(obj.category),
+                      onToggle: () => onToggle(obj.category),
+                      expandId: `${obj.category}-expandable`
+                    }}
+                  />
+                  <Td width={10}>{obj.icon}</Td>
+                  <Td width={80}>{obj.label}</Td>
+                </Tr>
+                <Tr isExpanded={expanded.includes(obj.category)}>
+                  <Td />
+                  <Td />
+                  <Td>
+                    <ExpandableRowContent>
+                      <List isPlain>
+                        {(connections[obj.category]?.length &&
+                          connections[obj.category].map(connection => (
+                            <ListItem key={connection.name}>{connection.name}</ListItem>
+                          ))) || <ListItem>N/A</ListItem>}
+                      </List>
+                    </ExpandableRowContent>
+                  </Td>
+                </Tr>
+              </Tbody>
+            );
+          })}
+        </Table>
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="cancel"
           variant="secondary"
@@ -57,71 +117,7 @@ const ShowConnectionsModal: React.FC<ShowConnectionsModalProps> = ({
         >
           Close
         </Button>
-      ]}
-    >
-      <Table aria-label={'Connections lists'}>
-        {[
-          {
-            category: 'failed',
-            icon: (
-              <Icon status="danger">
-                <ExclamationCircleIcon />
-              </Icon>
-            ),
-            label: 'Failed connections'
-          },
-          {
-            category: 'unreachable',
-            icon: (
-              <Icon status="warning">
-                <ExclamationTriangleIcon />
-              </Icon>
-            ),
-            label: 'Unreachable systems'
-          },
-          {
-            category: 'successful',
-            icon: (
-              <Icon status="success">
-                <CheckCircleIcon />
-              </Icon>
-            ),
-            label: 'Successful connections'
-          }
-        ].map((obj, rowIndex) => {
-          return (
-            <Tbody key={obj.category} isExpanded={expanded.includes(obj.category)}>
-              <Tr>
-                <Td
-                  width={10}
-                  expand={{
-                    rowIndex,
-                    isExpanded: expanded.includes(obj.category),
-                    onToggle: () => onToggle(obj.category),
-                    expandId: `${obj.category}-expandable`
-                  }}
-                />
-                <Td width={10}>{obj.icon}</Td>
-                <Td width={80}>{obj.label}</Td>
-              </Tr>
-              <Tr isExpanded={expanded.includes(obj.category)}>
-                <Td />
-                <Td />
-                <Td>
-                  <ExpandableRowContent>
-                    <List isPlain>
-                      {(connections[obj.category]?.length &&
-                        connections[obj.category].map(connection => (
-                          <ListItem key={connection.name}>{connection.name}</ListItem>
-                        ))) || <ListItem>N/A</ListItem>}
-                    </List>
-                  </ExpandableRowContent>
-                </Td>
-              </Tr>
-            </Tbody>
-          );
-        })}
-      </Table>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -42,10 +42,10 @@ describe('SimpleDropdown', () => {
       ]
     };
 
-    const { asFragment } = render(<SimpleDropdown {...props} />);
+    const { baseElement } = render(<SimpleDropdown {...props} />);
 
     await user.click(screen.getByText(props.label));
-    expect(asFragment()).toMatchSnapshot('expanded_ouiaid');
+    expect(baseElement).toMatchSnapshot('expanded_ouiaid');
   });
 
   it('should display items and allow selecting after toggle is clicked', async () => {
@@ -58,10 +58,10 @@ describe('SimpleDropdown', () => {
       dropdownItems: [{ item: 'dolor' }, { item: 'sit' }]
     };
 
-    const { asFragment } = render(<SimpleDropdown {...props} />);
+    const { baseElement } = render(<SimpleDropdown {...props} />);
 
     await user.click(screen.getByText(props.label));
-    expect(asFragment()).toMatchSnapshot('expanded');
+    expect(baseElement).toMatchSnapshot('expanded');
 
     await user.click(screen.getByText('dolor'));
     expect(onMockSelect.mock.calls).toMatchSnapshot('select');

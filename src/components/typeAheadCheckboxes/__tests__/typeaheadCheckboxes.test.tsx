@@ -113,6 +113,6 @@ describe('TypeaheadCheckboxes', () => {
     const input = screen.getByRole('combobox');
     await userEvent.type(input, 'zzz');
 
-    expect(screen.getByText(/No results found/i)).toBeInTheDocument();
+    expect(await screen.findByText(/No results found/i)).toBeInTheDocument();
   });
 });
