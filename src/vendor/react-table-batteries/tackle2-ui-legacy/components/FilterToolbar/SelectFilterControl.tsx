@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { ToolbarFilter } from '@patternfly/react-core';
-import { Select, SelectOption, SelectOptionObject } from '@patternfly/react-core/deprecated';
+import { MenuToggle, Select, SelectOption, ToolbarFilter } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { FilterControlProps } from './FilterControl';
 import { SelectFilterCategory, OptionPropsWithKey } from './FilterToolbar';
@@ -22,10 +21,10 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
 }: React.PropsWithChildren<SelectFilterControlProps<TItem, TFilterCategoryKey>>): JSX.Element | null => {
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = React.useState(false);
 
-  const getOptionKeyFromOptionValue = (optionValue: string | SelectOptionObject) =>
+  const getOptionKeyFromOptionValue = (optionValue: string) =>
     category.selectOptions.find(optionProps => optionProps.value === optionValue)?.key;
 
-  const getChipFromOptionValue = (optionValue: string | SelectOptionObject | undefined) =>
+  const getChipFromOptionValue = (optionValue: string | undefined) =>
     optionValue ? optionValue.toString() : '';
 
   const getOptionKeyFromChip = (chip: string) =>
@@ -34,8 +33,8 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   const getOptionValueFromOptionKey = (optionKey: string) =>
     category.selectOptions.find(optionProps => optionProps.key === optionKey)?.value;
 
-  const onFilterSelect = (value: string | SelectOptionObject) => {
-    const optionKey = getOptionKeyFromOptionValue(value);
+  const onFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value?: string | number) => {
+    const optionKey = getOptionKeyFromOptionValue(String(value));
     setFilterValue(optionKey ? [optionKey] : null);
     setIsFilterDropdownOpen(false);
   };
@@ -51,29 +50,45 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
 
   const chips = selections ? selections.map(getChipFromOptionValue) : [];
 
-  const renderSelectOptions = (options: OptionPropsWithKey[]) =>
-    options.map(optionProps => <SelectOption {...optionProps} key={optionProps.key} />);
+  const currentSelection = selections && selections.length > 0 ? selections[0] : undefined;
 
   return (
     <ToolbarFilter
       id={`${id}-filter-control-${category.key}`}
-      chips={chips}
-      deleteChip={(_, chip) => onFilterClear(chip as string)}
+      labels={chips}
+      deleteLabel={(_, chip) => onFilterClear(chip as string)}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}
     >
       <Select
         className={css(isScrollable && 'isScrollable')}
         aria-label={category.title}
-        toggleId={`${id}-${category.key}-filter-value-select`}
-        onToggle={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
-        selections={selections || []}
-        onSelect={(_, value) => onFilterSelect(value)}
+        onSelect={onFilterSelect}
+        selected={currentSelection}
         isOpen={isFilterDropdownOpen}
-        placeholderText="Any"
-        isDisabled={isDisabled || category.selectOptions.length === 0}
+        onOpenChange={isOpen => setIsFilterDropdownOpen(isOpen)}
+        toggle={toggleRef => (
+          <MenuToggle
+            ref={toggleRef}
+            id={`${id}-${category.key}-filter-value-select`}
+            onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
+            isExpanded={isFilterDropdownOpen}
+            isDisabled={isDisabled || category.selectOptions.length === 0}
+            style={{ width: '100%' } as React.CSSProperties}
+          >
+            {currentSelection || 'Any'}
+          </MenuToggle>
+        )}
       >
-        {renderSelectOptions(category.selectOptions)}
+        {category.selectOptions.map(optionProps => (
+          <SelectOption
+            key={optionProps.key}
+            value={optionProps.value}
+            isSelected={currentSelection === optionProps.value}
+          >
+            {optionProps.value}
+          </SelectOption>
+        ))}
       </Select>
     </ToolbarFilter>
   );

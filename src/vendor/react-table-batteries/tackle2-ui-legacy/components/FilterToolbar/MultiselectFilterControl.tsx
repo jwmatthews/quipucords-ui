@@ -1,12 +1,5 @@
 import * as React from 'react';
-import { ToolbarFilter } from '@patternfly/react-core';
-import {
-  Select,
-  SelectOption,
-  SelectOptionObject,
-  SelectVariant,
-  SelectProps
-} from '@patternfly/react-core/deprecated'; // TODO upgrade to new PF5 Select stuff
+import { MenuToggle, Select, SelectOption, ToolbarFilter } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { FilterControlProps } from './FilterControl';
 import { MultiselectFilterCategory, OptionPropsWithKey } from './FilterToolbar';
@@ -28,10 +21,10 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
 }: React.PropsWithChildren<MultiselectFilterControlProps<TItem, TFilterCategoryKey>>): JSX.Element | null => {
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = React.useState(false);
 
-  const getOptionKeyFromOptionValue = (optionValue: string | SelectOptionObject) =>
+  const getOptionKeyFromOptionValue = (optionValue: string) =>
     category.selectOptions.find(optionProps => optionProps.value === optionValue)?.key;
 
-  const getChipFromOptionValue = (optionValue: string | SelectOptionObject | undefined) =>
+  const getChipFromOptionValue = (optionValue: string | undefined) =>
     optionValue ? optionValue.toString() : '';
 
   const getOptionKeyFromChip = (chip: string) =>
@@ -40,8 +33,8 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
   const getOptionValueFromOptionKey = (optionKey: string) =>
     category.selectOptions.find(optionProps => optionProps.key === optionKey)?.value;
 
-  const onFilterSelect = (value: string | SelectOptionObject) => {
-    const optionKey = getOptionKeyFromOptionValue(value);
+  const onFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value?: string | number) => {
+    const optionKey = getOptionKeyFromOptionValue(String(value));
     if (optionKey && filterValue?.includes(optionKey)) {
       const updatedValues = filterValue.filter((item: string) => item !== optionKey);
       setFilterValue(updatedValues);
@@ -64,50 +57,48 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
 
   const chips = selections ? selections.map(getChipFromOptionValue) : [];
 
-  const renderSelectOptions = (options: OptionPropsWithKey[]) =>
-    options.map(optionProps => <SelectOption {...optionProps} key={optionProps.key} />);
-
-  const onOptionsFilter: SelectProps['onFilter'] = (_event, textInput) =>
-    renderSelectOptions(
-      category.selectOptions.filter(optionProps => {
-        // Note: The in-dropdown filter can match the option's key or value. This may not be desirable?
-        if (!textInput) {
-          return false;
-        }
-        const optionValue = optionProps?.value?.toString();
-        return (
-          optionProps?.key?.toLowerCase().includes(textInput.toLowerCase()) ||
-          optionValue.toLowerCase().includes(textInput.toLowerCase())
-        );
-      })
-    );
-
   // TODO support i18n / custom text here?
   const placeholderText = category.placeholderText || `Filter by ${category.title}...`;
 
   return (
     <ToolbarFilter
       id={`${id}-filter-control-${category.key}`}
-      chips={chips}
-      deleteChip={(_, chip) => onFilterClear(chip as string)}
+      labels={chips}
+      deleteLabel={(_, chip) => onFilterClear(chip as string)}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}
     >
       <Select
         className={css(isScrollable && 'isScrollable')}
+        role="menu"
         aria-label={category.title}
-        toggleId={`${id}-${category.key}-filter-value-select`}
-        onToggle={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
-        selections={selections || []}
-        onSelect={(_, value) => onFilterSelect(value)}
+        onSelect={onFilterSelect}
+        selected={selections || []}
         isOpen={isFilterDropdownOpen}
-        placeholderText={placeholderText}
-        isDisabled={isDisabled || category.selectOptions.length === 0}
-        variant={SelectVariant.checkbox}
-        hasInlineFilter
-        onFilter={onOptionsFilter}
+        onOpenChange={isOpen => setIsFilterDropdownOpen(isOpen)}
+        toggle={toggleRef => (
+          <MenuToggle
+            ref={toggleRef}
+            id={`${id}-${category.key}-filter-value-select`}
+            onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
+            isExpanded={isFilterDropdownOpen}
+            isDisabled={isDisabled || category.selectOptions.length === 0}
+            style={{ width: '100%' } as React.CSSProperties}
+          >
+            {placeholderText}
+          </MenuToggle>
+        )}
       >
-        {renderSelectOptions(category.selectOptions)}
+        {category.selectOptions.map(optionProps => (
+          <SelectOption
+            key={optionProps.key}
+            value={optionProps.value}
+            hasCheckbox
+            isSelected={filterValue?.includes(optionProps.key) || false}
+          >
+            {optionProps.value}
+          </SelectOption>
+        ))}
       </Select>
     </ToolbarFilter>
   );

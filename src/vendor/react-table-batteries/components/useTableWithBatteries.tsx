@@ -18,8 +18,10 @@ export const useTableWithBatteries = <
   const { propHelpers } = batteries;
   const TableWithBatteries = useDeepCompareMemo(
     () =>
-      React.forwardRef((props: Omit<TableProps, 'ref'>, ref: React.Ref<HTMLTableElement>) => (
-        <Table {...propHelpers.tableProps} innerRef={ref as React.MutableRefObject<HTMLTableElement>} {...props} />
+      React.forwardRef(({ children, ...restProps }: Omit<TableProps, 'ref'>, ref: React.Ref<HTMLTableElement>) => (
+        <Table {...propHelpers.tableProps} innerRef={ref as React.MutableRefObject<HTMLTableElement>} {...restProps}>
+          {children}
+        </Table>
       )),
     [propHelpers.tableProps]
   );
