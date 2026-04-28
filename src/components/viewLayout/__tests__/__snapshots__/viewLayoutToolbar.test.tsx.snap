@@ -25,19 +25,19 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
       <ForwardRef
         align={
           {
-            "default": "alignRight",
+            "default": "alignEnd",
           }
         }
-        spacer={
+        gap={
           {
-            "default": "spacerNone",
-            "md": "spacerMd",
+            "default": "gapNone",
+            "md": "gapMd",
           }
         }
-        variant="icon-button-group"
+        variant="action-group-plain"
       >
         <ForwardRef
-          variant="icon-button-group"
+          variant="action-group-plain"
           visibility={
             {
               "default": "hidden",
@@ -51,25 +51,13 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
             >
               <ToggleGroupItem
                 aria-label="light theme toggle"
-                icon={
-                  <Icon
-                    size="md"
-                  >
-                    <SunIcon />
-                  </Icon>
-                }
+                icon={<SunIcon />}
                 isSelected={true}
                 onChange={[Function]}
               />
               <ToggleGroupItem
                 aria-label="dark theme toggle"
-                icon={
-                  <Icon
-                    size="md"
-                  >
-                    <MoonIcon />
-                  </Icon>
-                }
+                icon={<MoonIcon />}
                 onChange={[Function]}
               />
             </ToggleGroup>
@@ -86,12 +74,14 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
               }
               toggle={[Function]}
             >
-              <DropdownItem
-                onClick={[Function]}
-                value="about"
-              >
-                About
-              </DropdownItem>
+              <DropdownList>
+                <DropdownItem
+                  onClick={[Function]}
+                  value="about"
+                >
+                  About
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ForwardRef>
@@ -115,13 +105,15 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
             }
             toggle={[Function]}
           >
-            <DropdownItem
-              data-ouia-component-id="logout"
-              onClick={[Function]}
-              value="logout"
-            >
-              Logout
-            </DropdownItem>
+            <DropdownList>
+              <DropdownItem
+                data-ouia-component-id="logout"
+                onClick={[Function]}
+                value="logout"
+              >
+                Logout
+              </DropdownItem>
+            </DropdownList>
           </Dropdown>
         </ToolbarItem>
       </ForwardRef>
@@ -139,13 +131,15 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
           onSelect={[Function]}
           toggle={[Function]}
         >
-          <DropdownItem
-            data-ouia-component-id="logout"
-            onClick={[Function]}
-            value="logout"
-          >
-            Logout
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem
+              data-ouia-component-id="logout"
+              onClick={[Function]}
+              value="logout"
+            >
+              Logout
+            </DropdownItem>
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </ToolbarContent>

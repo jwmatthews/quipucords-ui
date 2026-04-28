@@ -2,11 +2,9 @@
 
 exports[`ErrorMessage should allow a custom title and description: custom 1`] = `
 <EmptyState
+  icon={[Function]}
   variant="full"
 >
-  <EmptyStateIcon
-    icon={[Function]}
-  />
   <Title
     headingLevel="h2"
     size="lg"
@@ -21,11 +19,9 @@ exports[`ErrorMessage should allow a custom title and description: custom 1`] = 
 
 exports[`ErrorMessage should render a basic component: basic 1`] = `
 <EmptyState
+  icon={[Function]}
   variant="full"
 >
-  <EmptyStateIcon
-    icon={[Function]}
-  />
   <Title
     headingLevel="h2"
     size="lg"

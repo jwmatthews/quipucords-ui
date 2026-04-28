@@ -90,7 +90,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                 <ToggleGroup aria-label="Dark theme toggle group">
                   <ToggleGroupItem
                     aria-label="light theme toggle"
-                    icon={<SunIcon size="md" />}
+                    icon={<SunIcon />}
                     isSelected={!isDarkTheme}
                     onChange={() => {
                       setIsDarkTheme(false);
@@ -99,7 +99,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   />
                   <ToggleGroupItem
                     aria-label="dark theme toggle"
-                    icon={<MoonIcon size="md" />}
+                    icon={<MoonIcon />}
                     isSelected={isDarkTheme}
                     onChange={() => {
                       setIsDarkTheme(true);
