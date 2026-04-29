@@ -79,10 +79,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     <React.Fragment>
       <Toolbar id="toolbar" isFullHeight isStatic>
         <ToolbarContent>
-          <ToolbarGroup
-            align={{ default: 'alignEnd' }}
-            gap={{ default: 'gapNone', md: 'gapMd' }}
-          >
+          <ToolbarGroup align={{ default: 'alignEnd' }} gap={{ default: 'gapNone', md: 'gapMd' }}>
             <ToolbarGroup visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>
                 <ToggleGroup aria-label="Dark theme toggle group">

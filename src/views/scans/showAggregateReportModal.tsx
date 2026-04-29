@@ -87,11 +87,7 @@ const ShowAggregateReportModal: React.FC<ShowAggregateReportModalProps> = ({
   const stats = formatSortFilterReportStats(report?.report);
 
   return (
-    <Modal
-      variant={ModalVariant.small}
-      isOpen={isOpen}
-      onClose={() => onClose()}
-    >
+    <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
       <ModalHeader title={t('modal.title', { context: 'scan-summary' })} />
       <ModalBody>
         <Title className="pf-v6-u-mb-lg" headingLevel="h2" size="md">

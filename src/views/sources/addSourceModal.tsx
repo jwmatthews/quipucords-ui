@@ -371,11 +371,7 @@ const AddSourceModal: React.FC<AddSourceModalProps> = ({
   onClose = () => {},
   onSubmit = () => {}
 }) => (
-  <Modal
-    variant={ModalVariant.small}
-    isOpen={isOpen}
-    onClose={() => onClose()}
-  >
+  <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
     <ModalHeader title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`} />
     <ModalBody>
       <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />

@@ -328,11 +328,7 @@ const CredentialsListView: React.FunctionComponent = () => {
         </ConditionalTableBody>
       </Table>
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
-      <Modal
-        variant={ModalVariant.small}
-        isOpen={sourcesSelected.length > 0}
-        onClose={() => setSourcesSelected([])}
-      >
+      <Modal variant={ModalVariant.small} isOpen={sourcesSelected.length > 0} onClose={() => setSourcesSelected([])}>
         <ModalHeader title={t('form-dialog.label', { context: 'sources' })} />
         <ModalBody>
           <List isPlain isBordered>
