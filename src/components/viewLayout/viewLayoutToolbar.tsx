@@ -20,7 +20,6 @@ import {
 } from '@patternfly/react-core';
 import { EllipsisVIcon, MoonIcon, QuestionCircleIcon, SunIcon } from '@patternfly/react-icons';
 import { useLogoutApi, useUserApi } from '../../hooks/useLoginApi';
-import '@patternfly/react-styles/css/components/Avatar/avatar.css';
 import './viewLayoutToolbar.css';
 import AboutModal from '../aboutModal/aboutModal';
 
@@ -83,7 +82,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
           <ToolbarGroup
             variant="icon-button-group"
             align={{ default: 'alignRight' }}
-            spacer={{ default: 'spacerNone', md: 'spacerMd' }}
+            gap={{ default: 'spacerNone', md: 'spacerMd' }}
           >
             <ToolbarGroup variant="icon-button-group" visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>
@@ -183,7 +182,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   data-ouia-component-id="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
-                    <span className="pf-v5-c-avatar" />
+                    <span className="quipucords-toolbar__avatar" />
                     {userName}
                   </div>
                 </MenuToggle>
