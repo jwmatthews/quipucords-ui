@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ToolbarFilter, InputGroup, TextInput, Button, ButtonVariant } from '@patternfly/react-core';
+import { ToolbarFilter, ToolbarContent, InputGroup, TextInput, Button, ButtonVariant } from '@patternfly/react-core';
 import SearchIcon from '@patternfly/react-icons/dist/esm/icons/search-icon';
 import { FilterControlProps } from './FilterControl';
 import { SearchFilterCategory } from './FilterToolbar';
@@ -32,39 +32,41 @@ export const SearchFilterControl = <TItem, TFilterCategoryKey extends string>({
 
   const inputId = `${id}-${category.key}-input`;
   return (
-    <ToolbarFilter
-      chips={filterValue || []}
-      deleteChip={() => setFilterValue([])}
-      categoryName={category.title}
-      showToolbarItem={showToolbarItem}
-    >
-      <InputGroup role="group">
-        <TextInput
-          name={inputId}
-          id={inputId}
-          type={isNumeric ? 'number' : 'search'}
-          onChange={(_, value) => setInputValue(value)}
-          aria-label={`${category.title} filter`}
-          value={inputValue}
-          placeholder={category.placeholderText}
-          onKeyDown={(event: React.KeyboardEvent) => {
-            if (event.key && event.key !== 'Enter') {
-              return;
-            }
-            onFilterSubmit();
-          }}
-          isDisabled={isDisabled}
-        />
-        <Button
-          variant={ButtonVariant.control}
-          id={`${id}-search-button`}
-          aria-label="search button for search input"
-          onClick={onFilterSubmit}
-          isDisabled={isDisabled}
-        >
-          <SearchIcon />
-        </Button>
-      </InputGroup>
-    </ToolbarFilter>
+    <ToolbarContent>
+      <ToolbarFilter
+        labels={filterValue || []}
+        deleteLabel={() => setFilterValue([])}
+        categoryName={category.title}
+        showToolbarItem={showToolbarItem}
+      >
+        <InputGroup role="group">
+          <TextInput
+            name={inputId}
+            id={inputId}
+            type={isNumeric ? 'number' : 'search'}
+            onChange={(_, value) => setInputValue(value)}
+            aria-label={`${category.title} filter`}
+            value={inputValue}
+            placeholder={category.placeholderText}
+            onKeyDown={(event: React.KeyboardEvent) => {
+              if (event.key && event.key !== 'Enter') {
+                return;
+              }
+              onFilterSubmit();
+            }}
+            isDisabled={isDisabled}
+          />
+          <Button
+            variant={ButtonVariant.control}
+            id={`${id}-search-button`}
+            aria-label="search button for search input"
+            onClick={onFilterSubmit}
+            isDisabled={isDisabled}
+          >
+            <SearchIcon />
+          </Button>
+        </InputGroup>
+      </ToolbarFilter>
+    </ToolbarContent>
   );
 };

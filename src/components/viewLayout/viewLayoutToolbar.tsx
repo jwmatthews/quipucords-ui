@@ -20,7 +20,6 @@ import {
 } from '@patternfly/react-core';
 import { EllipsisVIcon, MoonIcon, QuestionCircleIcon, SunIcon } from '@patternfly/react-icons';
 import { useLogoutApi, useUserApi } from '../../hooks/useLoginApi';
-import '@patternfly/react-styles/css/components/Avatar/avatar.css';
 import './viewLayoutToolbar.css';
 import AboutModal from '../aboutModal/aboutModal';
 
@@ -50,9 +49,9 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDark) {
-        htmlElement.classList.add('pf-v5-theme-dark');
+        htmlElement.classList.add('pf-v6-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v5-theme-dark');
+        htmlElement.classList.remove('pf-v6-theme-dark');
       }
     }
   };
@@ -80,12 +79,8 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     <React.Fragment>
       <Toolbar id="toolbar" isFullHeight isStatic>
         <ToolbarContent>
-          <ToolbarGroup
-            variant="icon-button-group"
-            align={{ default: 'alignRight' }}
-            spacer={{ default: 'spacerNone', md: 'spacerMd' }}
-          >
-            <ToolbarGroup variant="icon-button-group" visibility={{ default: 'hidden', lg: 'visible' }}>
+          <ToolbarGroup align={{ default: 'alignEnd' }} gap={{ default: 'gapNone', md: 'gapMd' }}>
+            <ToolbarGroup visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>
                 <ToggleGroup aria-label="Dark theme toggle group">
                   <ToggleGroupItem
@@ -129,7 +124,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       variant="plain"
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
-                      data-ouia-component-id="help_menu_toggle"
+                      ouiaId="help_menu_toggle"
                     >
                       <QuestionCircleIcon />
                     </MenuToggle>
@@ -156,7 +151,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     onClick={() => setKebabDropdownOpen(prev => !prev)}
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
-                    data-ouia-component-id="user_dropdown_button"
+                    ouiaId="user_dropdown_button"
                   >
                     <EllipsisVIcon />
                   </MenuToggle>
@@ -180,10 +175,10 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   variant="plain"
                   onClick={() => setUserDropdownOpen(prev => !prev)}
                   isExpanded={userDropdownOpen}
-                  data-ouia-component-id="user_dropdown_button"
+                  ouiaId="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
-                    <span className="pf-v5-c-avatar" />
+                    <span className="quipucords-toolbar__avatar" />
                     {userName}
                   </div>
                 </MenuToggle>

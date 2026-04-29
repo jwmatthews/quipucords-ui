@@ -8,7 +8,6 @@ import {
   ToolbarToggleGroup,
   ToolbarItem
 } from '@patternfly/react-core';
-import { SelectOptionProps } from '@patternfly/react-core/deprecated';
 import FilterIcon from '@patternfly/react-icons/dist/esm/icons/filter-icon';
 import { FilterControl } from './FilterControl';
 
@@ -21,8 +20,10 @@ export enum FilterType {
 
 export type FilterValue = string[] | undefined | null;
 
-export interface OptionPropsWithKey extends SelectOptionProps {
+export interface OptionPropsWithKey {
   key: string;
+  value: string;
+  label?: string;
 }
 
 export interface BasicFilterCategory<
@@ -151,7 +152,7 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
         variant="filter-group"
         toggleIcon={<FilterIcon />}
         breakpoint="2xl"
-        spaceItems={showFiltersSideBySide ? { default: 'spaceItemsMd' } : undefined}
+
       >
         {!showFiltersSideBySide && (
           <ToolbarItem>

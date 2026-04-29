@@ -62,7 +62,7 @@ describe('AboutModal Component', () => {
     render(<AboutModal {...props} />);
 
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('Close Dialog'));
+    await user.click(await screen.findByLabelText('Close Dialog'));
 
     expect(mockOnClose).toHaveBeenCalledTimes(1);
   });

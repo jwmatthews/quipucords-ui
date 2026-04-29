@@ -4,9 +4,10 @@ import {
   Bullseye,
   Button,
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Spinner
 } from '@patternfly/react-core';
@@ -104,55 +105,51 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
   });
 
   return (
-    <Modal
-      variant={ModalVariant.medium}
-      title={t('view.label', { context: 'scans-names', name: scan?.name })}
-      isOpen={isOpen}
-      onClose={() => onClose()}
-      {...(actions && { actions })}
-    >
-      {sortedScanJobs.length ? (
-        <React.Fragment>
-          <div>
-            {sortedScanJobs.length} scan{sortedScanJobs.length === 1 ? ' has' : 's have'} run
-          </div>
-          <br />
-          <Table aria-label="Scan jobs table" ouiaId="scan_jobs_table">
-            <Thead>
-              <Tr>
-                <Th sort={getSortParams(0)} data-ouia-component-id="header_scan_time">
-                  Scan Time
-                </Th>
-                <Th sort={getSortParams(1)} data-ouia-component-id="header_scan_result">
-                  Scan Result
-                </Th>
-                <Th screenReaderText="Download column"></Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              {sortedScanJobs.map(job => (
-                <Tr key={job.id}>
-                  <Td dataLabel="Scan Time">{helpers.formatDate(job.end_time || job.start_time)}</Td>
-                  <Td dataLabel="Scan Result">{job.status}</Td>
-                  <Td dataLabel="Download" isActionCell>
-                    {helpers.canAccessMostRecentReport(job) && (
-                      <Button onClick={() => onDownload(job.report_id)} icon={<DownloadIcon />} variant="link">
-                        Download
-                      </Button>
-                    )}
-                  </Td>
+    <Modal variant={ModalVariant.medium} isOpen={isOpen} onClose={() => onClose()}>
+      <ModalHeader title={t('view.label', { context: 'scans-names', name: scan?.name })} />
+      <ModalBody>
+        {sortedScanJobs.length ? (
+          <React.Fragment>
+            <div>
+              {sortedScanJobs.length} scan{sortedScanJobs.length === 1 ? ' has' : 's have'} run
+            </div>
+            <br />
+            <Table aria-label="Scan jobs table" ouiaId="scan_jobs_table">
+              <Thead>
+                <Tr>
+                  <Th sort={getSortParams(0)} data-ouia-component-id="header_scan_time">
+                    Scan Time
+                  </Th>
+                  <Th sort={getSortParams(1)} data-ouia-component-id="header_scan_result">
+                    Scan Result
+                  </Th>
+                  <Th screenReaderText="Download column"></Th>
                 </Tr>
-              ))}
-            </Tbody>
-          </Table>
-        </React.Fragment>
-      ) : (
-        <Bullseye>
-          <EmptyState>
-            <EmptyStateHeader titleText="Loading scans" headingLevel="h2" icon={<EmptyStateIcon icon={Spinner} />} />
-          </EmptyState>
-        </Bullseye>
-      )}
+              </Thead>
+              <Tbody>
+                {sortedScanJobs.map(job => (
+                  <Tr key={job.id}>
+                    <Td dataLabel="Scan Time">{helpers.formatDate(job.end_time || job.start_time)}</Td>
+                    <Td dataLabel="Scan Result">{job.status}</Td>
+                    <Td dataLabel="Download" isActionCell>
+                      {helpers.canAccessMostRecentReport(job) && (
+                        <Button onClick={() => onDownload(job.report_id)} icon={<DownloadIcon />} variant="link">
+                          Download
+                        </Button>
+                      )}
+                    </Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          </React.Fragment>
+        ) : (
+          <Bullseye>
+            <EmptyState titleText="Loading scans" headingLevel="h2" icon={Spinner}></EmptyState>
+          </Bullseye>
+        )}
+      </ModalBody>
+      {actions && <ModalFooter>{actions}</ModalFooter>}
     </Modal>
   );
 };

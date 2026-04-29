@@ -48,7 +48,7 @@ describe('ViewToolbar interactions', () => {
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     await user.click(document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!);
-    await user.click(screen.getByText(/About/));
+    await user.click(await screen.findByText(/About/));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close Dialog' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -66,7 +66,7 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
     await user.click(document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!);
-    await user.click(screen.getByText(/Logout/));
+    await user.click(await screen.findByText(/Logout/));
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });
 });
