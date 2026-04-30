@@ -2,15 +2,12 @@ import '@testing-library/jest-dom';
 import React, { act } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-jest.mock('../../../hooks/useStatusApi', () => ({
-  useStatusApi: () => ({
-    apiCall: jest.fn(),
-    callbackError: jest.fn(),
-    callbackSuccess: jest.fn(),
-    getStatus: jest.fn().mockResolvedValue({
-      server_version: '1.0.0',
-      platform: { machine: 'x86_64' }
-    })
+jest.mock('../../../hooks/useLoginApi', () => ({
+  useLogoutApi: () => ({
+    logout: jest.fn()
+  }),
+  useUserApi: () => ({
+    getUser: jest.fn().mockResolvedValue('Dolor sit')
   })
 }));
 import { AppToolbar as ViewToolbar } from '../viewLayoutToolbar';
@@ -47,7 +44,11 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await user.click(document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!);
+    // Find the help menu toggle (first plain menu toggle button)
+    const menuToggles = document.querySelectorAll('button.pf-v6-c-menu-toggle.pf-m-plain');
+    const helpToggle = menuToggles[0]; // First plain toggle is the help menu
+    expect(helpToggle).toBeTruthy();
+    await user.click(helpToggle!);
     await user.click(screen.getByText(/About/));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close Dialog' }));
@@ -65,7 +66,10 @@ describe('ViewToolbar interactions', () => {
     await act(async () => {
       render(<ViewToolbar {...props} />);
     });
-    await user.click(document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!);
+    // Find the user dropdown button (the one containing the username text)
+    const userDropdown = screen.getByText('Dolor sit').closest('button');
+    expect(userDropdown).toBeTruthy();
+    await user.click(userDropdown!);
     await user.click(screen.getByText(/Logout/));
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });
