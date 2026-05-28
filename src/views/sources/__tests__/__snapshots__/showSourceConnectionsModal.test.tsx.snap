@@ -2,7 +2,7 @@
 
 exports[`ShowConnectionsModal should have the correct title: title 1`] = `
 <span
-  class="pf-v5-c-modal-box__title-text"
+  class="pf-v6-c-modal-box__title-text"
 >
   Lorem ipsum
 </span>
@@ -10,32 +10,16 @@ exports[`ShowConnectionsModal should have the correct title: title 1`] = `
 
 exports[`ShowConnectionsModal should render a basic component: basic 1`] = `
 <Modal
-  actions={
-    [
-      <Button
-        onClick={[Function]}
-        variant="secondary"
-      >
-        Close
-      </Button>,
-    ]
-  }
   appendTo={[Function]}
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
-  className=""
-  hasNoBodyWrapper={false}
   isOpen={true}
   onClose={[Function]}
   ouiaSafe={true}
   position="default"
-  showClose={true}
-  title="Lorem ipsum"
-  titleIconVariant={null}
-  titleLabel=""
   variant="small"
 >
+  <ModalHeader
+    title="Lorem ipsum"
+  />
   <Table
     aria-label="Connections lists"
   >
@@ -60,7 +44,9 @@ exports[`ShowConnectionsModal should render a basic component: basic 1`] = `
           <Icon
             status="danger"
           >
-            <ExclamationCircleIcon />
+            <ExclamationCircleIcon
+              noDefaultStyle={false}
+            />
           </Icon>
         </Td>
         <Td
@@ -108,7 +94,9 @@ exports[`ShowConnectionsModal should render a basic component: basic 1`] = `
           <Icon
             status="warning"
           >
-            <ExclamationTriangleIcon />
+            <ExclamationTriangleIcon
+              noDefaultStyle={false}
+            />
           </Icon>
         </Td>
         <Td
@@ -156,7 +144,9 @@ exports[`ShowConnectionsModal should render a basic component: basic 1`] = `
           <Icon
             status="success"
           >
-            <CheckCircleIcon />
+            <CheckCircleIcon
+              noDefaultStyle={false}
+            />
           </Icon>
         </Td>
         <Td
@@ -184,5 +174,13 @@ exports[`ShowConnectionsModal should render a basic component: basic 1`] = `
       </Tr>
     </Tbody>
   </Table>
+  <ModalFooter>
+    <Button
+      onClick={[Function]}
+      variant="secondary"
+    >
+      Close
+    </Button>
+  </ModalFooter>
 </Modal>
 `;
