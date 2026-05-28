@@ -29,40 +29,40 @@ test('Passes inherited props to the returned component', () => {
 test('Renders as a primary button initially', () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  expect(screen.getByRole('button')).toHaveClass('pf-v5-c-button pf-m-primary', { exact: true });
+  expect(screen.getByRole('button')).toHaveClass('pf-v6-c-button pf-m-primary', { exact: true });
 });
 
 test('Renders as a secondary button once it has been clicked once', () => {
   render(<ExtendedButton>Test</ExtendedButton>);
-  const button = screen.getByRole('button');
-  userEvent.click(screen.getByRole('button'));
+  const button = screen.getByRole('button', { name: 'Test' });
+  userEvent.click(button);
 
   waitFor(() => {
-    expect(button).toHaveClass('pf-v5-c-button pf-m-secondary', { exact: true });
+    expect(button).toHaveClass('pf-v6-c-button pf-m-secondary', { exact: true });
   });
 });
 
 test('Renders as a tertiary button once it has been clicked twice', () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  const button = screen.getByRole('button');
+  const button = screen.getByRole('button', { name: 'Test' });
   userEvent.click(button);
   userEvent.click(button);
 
   waitFor(() => {
-    expect(button).toHaveClass('pf-v5-c-button pf-m-tertiary', { exact: true });
+    expect(button).toHaveClass('pf-v6-c-button pf-m-tertiary', { exact: true });
   });
 });
 
 test('Loops back to rendering a primary button again after being clicked three times', () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  const button = screen.getByRole('button');
+  const button = screen.getByRole('button', { name: 'Test' });
   userEvent.click(button);
   userEvent.click(button);
   userEvent.click(button);
 
-  expect(button).toHaveClass('pf-v5-c-button pf-m-primary', { exact: true });
+  expect(button).toHaveClass('pf-v6-c-button pf-m-primary', { exact: true });
 });
 
 test('Matches expected default snapshot', () => {

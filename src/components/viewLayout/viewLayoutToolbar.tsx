@@ -9,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Dropdown,
   DropdownItem,
-  Icon,
+  DropdownList,
   MenuToggle,
   ToggleGroup,
   ToggleGroupItem,
@@ -50,9 +50,9 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDark) {
-        htmlElement.classList.add('pf-v5-theme-dark');
+        htmlElement.classList.add('pf-v6-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v5-theme-dark');
+        htmlElement.classList.remove('pf-v6-theme-dark');
       }
     }
   };
@@ -81,20 +81,16 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
       <Toolbar id="toolbar" isFullHeight isStatic>
         <ToolbarContent>
           <ToolbarGroup
-            variant="icon-button-group"
-            align={{ default: 'alignRight' }}
-            spacer={{ default: 'spacerNone', md: 'spacerMd' }}
+            variant="action-group"
+            align={{ default: 'alignEnd' }}
+            gap={{ default: 'gapNone', md: 'gapMd' }}
           >
-            <ToolbarGroup variant="icon-button-group" visibility={{ default: 'hidden', lg: 'visible' }}>
+            <ToolbarGroup variant="action-group" visibility={{ default: 'hidden', lg: 'visible' }}>
               <ToolbarItem>
                 <ToggleGroup aria-label="Dark theme toggle group">
                   <ToggleGroupItem
                     aria-label="light theme toggle"
-                    icon={
-                      <Icon size="md">
-                        <SunIcon />
-                      </Icon>
-                    }
+                    icon={<SunIcon />}
                     isSelected={!isDarkTheme}
                     onChange={() => {
                       setIsDarkTheme(false);
@@ -103,11 +99,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   />
                   <ToggleGroupItem
                     aria-label="dark theme toggle"
-                    icon={
-                      <Icon size="md">
-                        <MoonIcon />
-                      </Icon>
-                    }
+                    icon={<MoonIcon />}
                     isSelected={isDarkTheme}
                     onChange={() => {
                       setIsDarkTheme(true);
@@ -129,15 +121,16 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       variant="plain"
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
-                      data-ouia-component-id="help_menu_toggle"
-                    >
-                      <QuestionCircleIcon />
-                    </MenuToggle>
+                      ouiaId="help_menu_toggle"
+                      icon={<QuestionCircleIcon />}
+                    />
                   )}
                 >
-                  <DropdownItem onClick={onAbout} value="about">
-                    About
-                  </DropdownItem>
+                  <DropdownList>
+                    <DropdownItem onClick={onAbout} value="about">
+                      About
+                    </DropdownItem>
+                  </DropdownList>
                 </Dropdown>
               </ToolbarItem>
             </ToolbarGroup>
@@ -156,15 +149,16 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     onClick={() => setKebabDropdownOpen(prev => !prev)}
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
-                    data-ouia-component-id="user_dropdown_button"
-                  >
-                    <EllipsisVIcon />
-                  </MenuToggle>
+                    ouiaId="user_dropdown_button"
+                    icon={<EllipsisVIcon />}
+                  />
                 )}
               >
-                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                  Logout
-                </DropdownItem>
+                <DropdownList>
+                  <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                    Logout
+                  </DropdownItem>
+                </DropdownList>
               </Dropdown>
             </ToolbarItem>
           </ToolbarGroup>
@@ -180,18 +174,20 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   variant="plain"
                   onClick={() => setUserDropdownOpen(prev => !prev)}
                   isExpanded={userDropdownOpen}
-                  data-ouia-component-id="user_dropdown_button"
+                  ouiaId="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
-                    <span className="pf-v5-c-avatar" />
+                    <span className="pf-v6-c-avatar" />
                     {userName}
                   </div>
                 </MenuToggle>
               )}
             >
-              <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                Logout
-              </DropdownItem>
+              <DropdownList>
+                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                  Logout
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ToolbarContent>
