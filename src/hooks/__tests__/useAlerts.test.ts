@@ -3,17 +3,17 @@ import { act, renderHook } from '@testing-library/react';
 import { useAlerts } from '../useAlerts';
 
 describe('useAlerts', () => {
-  it('should add an alert and verify it is in the alerts list', () => {
+  it('should add an alert and verify it is in the alerts list', async () => {
     const { result } = renderHook(() => useAlerts());
 
-    act(() => {
+    await act(() => {
       result.current.addAlert({ title: 'Test Alert', variant: 'success', id: 'alert-1' });
     });
 
     expect(result.current.alerts).toMatchSnapshot('single alert list');
   });
 
-  it('should add multiple alerts and verify all are present in the alerts list', () => {
+  it('should add multiple alerts and verify all are present in the alerts list', async () => {
     const { result } = renderHook(() => useAlerts());
     const alerts: AlertProps[] = [
       { id: 'lorem', title: 'ipsum', variant: 'success' },
@@ -21,14 +21,14 @@ describe('useAlerts', () => {
       { id: 'dolor', title: 'sit', variant: 'success' }
     ];
 
-    act(() => {
+    await act(() => {
       result.current.addAlert(alerts);
     });
 
     expect(result.current.alerts).toEqual(alerts);
   });
 
-  it('should allow removing alerts by any property', () => {
+  it('should allow removing alerts by any property', async () => {
     const { result } = renderHook(() => useAlerts());
 
     const alerts: AlertProps[] = [
@@ -39,11 +39,11 @@ describe('useAlerts', () => {
       { id: 'adipiscing', title: 'elit', variant: 'danger' }
     ];
 
-    act(() => {
+    await act(() => {
       result.current.addAlert(alerts);
     });
 
-    act(() => {
+    await act(() => {
       result.current.removeAlert(alerts[0].title);
       result.current.removeAlert(alerts[1].id);
       result.current.removeAlert('nonExistentValue');

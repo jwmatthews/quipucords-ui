@@ -23,7 +23,7 @@ describe('ActionMenu', () => {
       actions: [{ label: 'Lorem ipsum', onClick: onMockClick }]
     };
 
-    const { asFragment } = render(<ActionMenu {...props} />);
+    const { asFragment } = render(<ActionMenu {...props} popperProps={{ appendTo: 'inline' }} />);
 
     await user.click(screen.getByRole('button'));
     expect(asFragment()).toMatchSnapshot('expanded');
@@ -42,7 +42,7 @@ describe('ActionMenu', () => {
       actions: [{ label: 'Lorem ipsum', onClick: onMockClick, tooltipProps: tooltipProps }]
     };
 
-    render(<ActionMenu {...props} />);
+    render(<ActionMenu {...props} popperProps={{ appendTo: 'inline' }} />);
 
     await user.click(screen.getByRole('button'));
     await user.hover(screen.getByText('Lorem ipsum'));
@@ -58,7 +58,7 @@ describe('ActionMenu', () => {
       actions: [{ label: 'Lorem ipsum', onClick: onMockClick, disabled: true }]
     };
 
-    render(<ActionMenu {...props} />);
+    render(<ActionMenu {...props} popperProps={{ appendTo: 'inline' }} />);
 
     await user.click(screen.getByRole('button'));
     await user.click(screen.getByText('Lorem ipsum'));
