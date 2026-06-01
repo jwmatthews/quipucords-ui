@@ -84,14 +84,16 @@ exports[`ViewToolbar should fallback to system preference when localStorage is e
               }
               toggle={[Function]}
             >
-              <DropdownItem
-                onClick={[Function]}
-                value="about"
-              >
-                t([
+              <DropdownList>
+                <DropdownItem
+                  onClick={[Function]}
+                  value="about"
+                >
+                  t([
   "view.toolbar.about"
 ])
-              </DropdownItem>
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ForwardRef>
@@ -115,15 +117,17 @@ exports[`ViewToolbar should fallback to system preference when localStorage is e
             }
             toggle={[Function]}
           >
-            <DropdownItem
-              onClick={[MockFunction]}
-              ouiaId="logout"
-              value="logout"
-            >
-              t([
+            <DropdownList>
+              <DropdownItem
+                onClick={[MockFunction]}
+                ouiaId="logout"
+                value="logout"
+              >
+                t([
   "view.toolbar.logout"
 ])
-            </DropdownItem>
+              </DropdownItem>
+            </DropdownList>
           </Dropdown>
         </ToolbarItem>
       </ForwardRef>
@@ -146,15 +150,17 @@ exports[`ViewToolbar should fallback to system preference when localStorage is e
           }
           toggle={[Function]}
         >
-          <DropdownItem
-            onClick={[MockFunction]}
-            ouiaId="logout"
-            value="logout"
-          >
-            t([
+          <DropdownList>
+            <DropdownItem
+              onClick={[MockFunction]}
+              ouiaId="logout"
+              value="logout"
+            >
+              t([
   "view.toolbar.logout"
 ])
-          </DropdownItem>
+            </DropdownItem>
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </ToolbarContent>
@@ -290,14 +296,16 @@ exports[`ViewToolbar should initialize dark theme from localStorage using enviro
               }
               toggle={[Function]}
             >
-              <DropdownItem
-                onClick={[Function]}
-                value="about"
-              >
-                t([
+              <DropdownList>
+                <DropdownItem
+                  onClick={[Function]}
+                  value="about"
+                >
+                  t([
   "view.toolbar.about"
 ])
-              </DropdownItem>
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ForwardRef>
@@ -321,15 +329,17 @@ exports[`ViewToolbar should initialize dark theme from localStorage using enviro
             }
             toggle={[Function]}
           >
-            <DropdownItem
-              onClick={[MockFunction]}
-              ouiaId="logout"
-              value="logout"
-            >
-              t([
+            <DropdownList>
+              <DropdownItem
+                onClick={[MockFunction]}
+                ouiaId="logout"
+                value="logout"
+              >
+                t([
   "view.toolbar.logout"
 ])
-            </DropdownItem>
+              </DropdownItem>
+            </DropdownList>
           </Dropdown>
         </ToolbarItem>
       </ForwardRef>
@@ -352,15 +362,17 @@ exports[`ViewToolbar should initialize dark theme from localStorage using enviro
           }
           toggle={[Function]}
         >
-          <DropdownItem
-            onClick={[MockFunction]}
-            ouiaId="logout"
-            value="logout"
-          >
-            t([
+          <DropdownList>
+            <DropdownItem
+              onClick={[MockFunction]}
+              ouiaId="logout"
+              value="logout"
+            >
+              t([
   "view.toolbar.logout"
 ])
-          </DropdownItem>
+            </DropdownItem>
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </ToolbarContent>
@@ -496,14 +508,16 @@ exports[`ViewToolbar should initialize light theme from localStorage using envir
               }
               toggle={[Function]}
             >
-              <DropdownItem
-                onClick={[Function]}
-                value="about"
-              >
-                t([
+              <DropdownList>
+                <DropdownItem
+                  onClick={[Function]}
+                  value="about"
+                >
+                  t([
   "view.toolbar.about"
 ])
-              </DropdownItem>
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ForwardRef>
@@ -527,15 +541,17 @@ exports[`ViewToolbar should initialize light theme from localStorage using envir
             }
             toggle={[Function]}
           >
-            <DropdownItem
-              onClick={[MockFunction]}
-              ouiaId="logout"
-              value="logout"
-            >
-              t([
+            <DropdownList>
+              <DropdownItem
+                onClick={[MockFunction]}
+                ouiaId="logout"
+                value="logout"
+              >
+                t([
   "view.toolbar.logout"
 ])
-            </DropdownItem>
+              </DropdownItem>
+            </DropdownList>
           </Dropdown>
         </ToolbarItem>
       </ForwardRef>
@@ -558,15 +574,17 @@ exports[`ViewToolbar should initialize light theme from localStorage using envir
           }
           toggle={[Function]}
         >
-          <DropdownItem
-            onClick={[MockFunction]}
-            ouiaId="logout"
-            value="logout"
-          >
-            t([
+          <DropdownList>
+            <DropdownItem
+              onClick={[MockFunction]}
+              ouiaId="logout"
+              value="logout"
+            >
+              t([
   "view.toolbar.logout"
 ])
-          </DropdownItem>
+            </DropdownItem>
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </ToolbarContent>
@@ -715,14 +733,16 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
               }
               toggle={[Function]}
             >
-              <DropdownItem
-                onClick={[Function]}
-                value="about"
-              >
-                t([
+              <DropdownList>
+                <DropdownItem
+                  onClick={[Function]}
+                  value="about"
+                >
+                  t([
   "view.toolbar.about"
 ])
-              </DropdownItem>
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ForwardRef>
@@ -746,15 +766,17 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
             }
             toggle={[Function]}
           >
-            <DropdownItem
-              onClick={[Function]}
-              ouiaId="logout"
-              value="logout"
-            >
-              t([
+            <DropdownList>
+              <DropdownItem
+                onClick={[Function]}
+                ouiaId="logout"
+                value="logout"
+              >
+                t([
   "view.toolbar.logout"
 ])
-            </DropdownItem>
+              </DropdownItem>
+            </DropdownList>
           </Dropdown>
         </ToolbarItem>
       </ForwardRef>
@@ -777,15 +799,17 @@ exports[`ViewToolbar should render a basic component: basic 1`] = `
           }
           toggle={[Function]}
         >
-          <DropdownItem
-            onClick={[Function]}
-            ouiaId="logout"
-            value="logout"
-          >
-            t([
+          <DropdownList>
+            <DropdownItem
+              onClick={[Function]}
+              ouiaId="logout"
+              value="logout"
+            >
+              t([
   "view.toolbar.logout"
 ])
-          </DropdownItem>
+            </DropdownItem>
+          </DropdownList>
         </Dropdown>
       </ToolbarItem>
     </ToolbarContent>

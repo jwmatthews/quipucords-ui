@@ -13,7 +13,7 @@ import {
   DropdownList,
   MenuToggle,
   type MenuToggleElement,
-  type PopperOptions,
+  type DropdownPopperProps,
   type TooltipProps
 } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
@@ -29,7 +29,7 @@ type Action<T> = {
 interface ActionMenuProps<T = unknown> {
   item: T;
   actions: Action<T>[];
-  popperProps?: Partial<PopperOptions>;
+  popperProps?: Partial<DropdownPopperProps>;
   size?: 'default' | 'sm';
 }
 

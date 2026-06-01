@@ -10,6 +10,7 @@ exports[`TypeaheadCheckboxes should render a basic component: basic 1`] = `
   onSelect={[Function]}
   popperProps={
     {
+      "appendTo": "inline",
       "enableFlip": true,
     }
   }
