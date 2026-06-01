@@ -102,6 +102,7 @@
     "jest-watch-typeahead": "2.2.2",
     "prettier": "^3.3.3",
     "swagger-mock-api": "^1.6.0",
-    "ts-jest": "^29.2.5"
+    "ts-jest": "^29.2.5",
+    "@patternfly/react-drag-drop": "^6.0.0"
   }
 }

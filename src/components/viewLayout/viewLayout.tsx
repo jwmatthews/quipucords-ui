@@ -18,6 +18,7 @@ import {
   MastheadToggle,
   MastheadBrand,
   Nav,
+  NavExpandable,
   NavItem,
   NavList,
   Page,
@@ -49,7 +50,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
       <MastheadMain>
         <MastheadToggle>
           <PageToggleButton
-            isHamburgerButton
+            hamburgerVariant="collapse"
             aria-label="Global navigation"
             ouiaId="global-navigation"
             onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
@@ -80,13 +81,35 @@ const AppLayout: React.FC<AppLayoutProps> = ({
     );
   };
 
+  const renderNavRoute = (route: IAppRoute & { routes?: IAppRoute[] }, index: number) => {
+    const routeLabel = (route.label && t(route.label)) || '';
+    if ((route as any).routes) {
+      const subRoutes = (route as any).routes as IAppRoute[];
+      const isGroupActive = subRoutes.some(subRoute => subRoute.path === location.pathname);
+      return (
+        <NavExpandable
+          key={`${routeLabel}-${index}`}
+          id={`${routeLabel}-${index}`}
+          title={routeLabel}
+          isActive={isGroupActive}
+          isExpanded={isGroupActive}
+        >
+          {subRoutes
+            .filter(subRoute => subRoute.label)
+            .map((subRoute, subIdx) => renderNavItem(subRoute, subIdx))}
+        </NavExpandable>
+      );
+    }
+    return renderNavItem(route, index);
+  };
+
   // FixMe: PF spelling bug in attr "forwardScrollAriaLabel"
   const Navigation = (
     <Nav id="nav-primary-simple">
       <NavList id="nav-list-simple" forwardScrollAriaLabel="Scroll forward">
         {routes
           .filter(route => !(route.id === 'reports') || helpers.FEATURE_REPORTS_VIEW)
-          .map((route, idx) => route.label && renderNavItem(route, idx))}
+          .map((route, idx) => route.label && renderNavRoute(route, idx))}
       </NavList>
     </Nav>
   );

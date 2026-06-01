@@ -18,7 +18,7 @@ exports[`ViewLayout should render a basic component with NavGroup: basic 1`] = `
         <MastheadToggle>
           <PageToggleButton
             aria-label="Global navigation"
-            isHamburgerButton={true}
+            hamburgerVariant="collapse"
             onSidebarToggle={[Function]}
             ouiaId="global-navigation"
           />
@@ -79,18 +79,48 @@ exports[`ViewLayout should render a basic component with NavGroup: basic 1`] = `
 ])
               </NavLink>
             </NavItem>
-            <NavItem
+            <NavExpandable
+              className=""
+              groupId={null}
               id="t([
   "Scans"
 ])-1"
               isActive={false}
-            >
-              <NavLink>
-                t([
+              isExpanded={false}
+              srText=""
+              title="t([
   "Scans"
+])"
+            >
+              <NavItem
+                id="t([
+  "Results"
+])-0"
+                isActive={false}
+              >
+                <NavLink
+                  to="/scans-results"
+                >
+                  t([
+  "Results"
 ])
-              </NavLink>
-            </NavItem>
+                </NavLink>
+              </NavItem>
+              <NavItem
+                id="t([
+  "Running"
+])-1"
+                isActive={false}
+              >
+                <NavLink
+                  to="/scans-running"
+                >
+                  t([
+  "Running"
+])
+                </NavLink>
+              </NavItem>
+            </NavExpandable>
           </NavList>
         </Nav>
       </PageSidebarBody>

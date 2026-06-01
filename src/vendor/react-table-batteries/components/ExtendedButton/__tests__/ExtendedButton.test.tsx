@@ -23,13 +23,13 @@ test('Renders children', () => {
 test('Passes inherited props to the returned component', () => {
   render(<ExtendedButton aria-label="Test label">Test</ExtendedButton>);
 
-  expect(screen.getByRole('button')).toHaveAccessibleName('Test label');
+  expect(screen.getByRole('button', { name: 'Test label' })).toHaveAccessibleName('Test label');
 });
 
 test('Renders as a primary button initially', () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  expect(screen.getByRole('button')).toHaveClass('pf-v6-c-button pf-m-primary', {
+  expect(screen.getByRole('button', { name: 'Test' })).toHaveClass('pf-v6-c-button pf-m-primary', {
     exact: true
   });
 });
@@ -37,7 +37,7 @@ test('Renders as a primary button initially', () => {
 test('Renders as a secondary button once it has been clicked once', async () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  const button = screen.getByRole('button');
+  const button = screen.getByRole('button', { name: 'Test' });
   userEvent.click(button);
 
   await waitFor(() => {
@@ -50,7 +50,7 @@ test('Renders as a secondary button once it has been clicked once', async () => 
 test('Renders as a tertiary button once it has been clicked twice', async () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  const button = screen.getByRole('button');
+  const button = screen.getByRole('button', { name: 'Test' });
   userEvent.click(button);
   userEvent.click(button);
 
@@ -64,7 +64,7 @@ test('Renders as a tertiary button once it has been clicked twice', async () => 
 test('Loops back to rendering a primary button again after being clicked three times', async () => {
   render(<ExtendedButton>Test</ExtendedButton>);
 
-  const button = screen.getByRole('button');
+  const button = screen.getByRole('button', { name: 'Test' });
   userEvent.click(button);
   userEvent.click(button);
   userEvent.click(button);

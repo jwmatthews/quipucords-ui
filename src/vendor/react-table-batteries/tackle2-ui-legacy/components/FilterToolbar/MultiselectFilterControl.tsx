@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ToolbarFilter, Select, SelectList, SelectOption, MenuToggle } from '@patternfly/react-core';
+import { ToolbarFilter, Select, SelectList, SelectOption, MenuToggle, type SelectOptionProps } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { FilterControlProps } from './FilterControl';
 import { MultiselectFilterCategory, OptionPropsWithKey } from './FilterToolbar';
@@ -35,7 +35,7 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
 
   const onFilterSelect = (
     event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined
+    value: SelectOptionProps['value'] | undefined
   ) => {
     if (value !== undefined) {
       const optionKey = getOptionKeyFromOptionValue(value);

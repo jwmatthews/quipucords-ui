@@ -123,31 +123,33 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
     if (filterGroups.length) {
       return filterGroups.map(filterGroup => (
         <DropdownGroup label={filterGroup} key={filterGroup}>
-          <DropdownList>
-            {filterCategories
-              .filter(filterCategory => filterCategory.filterGroup === filterGroup)
-              .map(filterCategory => (
-                <DropdownItem
-                  id={`filter-category-${filterCategory.key}`}
-                  key={filterCategory.key}
-                  onClick={() => onCategorySelect(filterCategory)}
-                >
-                  {filterCategory.title}
-                </DropdownItem>
-              ))}
-          </DropdownList>
+          {filterCategories
+            .filter(filterCategory => filterCategory.filterGroup === filterGroup)
+            .map(filterCategory => (
+              <DropdownItem
+                id={`filter-category-${filterCategory.key}`}
+                key={filterCategory.key}
+                onClick={() => onCategorySelect(filterCategory)}
+              >
+                {filterCategory.title}
+              </DropdownItem>
+            ))}
         </DropdownGroup>
       ));
     } else {
-      return filterCategories.map(category => (
-        <DropdownItem
-          id={`filter-category-${category.key}`}
-          key={category.key}
-          onClick={() => onCategorySelect(category)}
-        >
-          {category.title}
-        </DropdownItem>
-      ));
+      return (
+        <DropdownList>
+          {filterCategories.map(category => (
+            <DropdownItem
+              id={`filter-category-${category.key}`}
+              key={category.key}
+              onClick={() => onCategorySelect(category)}
+            >
+              {category.title}
+            </DropdownItem>
+          ))}
+        </DropdownList>
+      );
     }
   };
 
@@ -164,11 +166,13 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
                   ref={toggleRef}
                   onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
                   isDisabled={isDisabled}
+                  icon={<FilterIcon />}
                 >
-                  <FilterIcon /> {currentFilterCategory?.title}
+                  {currentFilterCategory?.title}
                 </MenuToggle>
               )}
               isOpen={isCategoryDropdownOpen}
+              popperProps={{ appendTo: 'inline' as any }}
             >
               {renderDropdownItems()}
             </Dropdown>

@@ -21,6 +21,7 @@ import {
   EmptyStateFooter,
   List,
   ListItem,
+  ModalBody,
   PageSection,
   ToolbarContent,
   ToolbarItem,
@@ -438,8 +439,8 @@ const SourcesListView: React.FunctionComponent = () => {
   const renderConnection = (source: SourceResponse) => {
     if (!sourceHasConnection(source)) {
       return (
-        <Button variant={ButtonVariant.link} size="sm" isDisabled={true}>
-          <ContextIcon symbol="off" /> {t('table.label_status_not_started', { context: 'sources' })}
+        <Button variant={ButtonVariant.link} size="sm" isDisabled={true} icon={<ContextIcon symbol="off" />}>
+          {t('table.label_status_not_started', { context: 'sources' })}
         </Button>
       );
     }
@@ -454,6 +455,7 @@ const SourcesListView: React.FunctionComponent = () => {
       <Button
         variant={ButtonVariant.link}
         size="sm"
+        icon={<ContextIcon symbol={ContextIconVariant[source.connection.status]} />}
         onClick={() => {
           showConnections(source)
             .then(success => setConnectionsData(success))
@@ -465,7 +467,7 @@ const SourcesListView: React.FunctionComponent = () => {
           setConnectionsSelected(source);
         }}
       >
-        <ContextIcon symbol={ContextIconVariant[source.connection.status]} /> {statusString}{' '}
+        {statusString}{' '}
         {helpers.getTimeDisplayHowLongAgo(scanTime)}
       </Button>
     );
@@ -580,14 +582,16 @@ const SourcesListView: React.FunctionComponent = () => {
           </Button>
         ]}
       >
-        <List isPlain isBordered>
-          {credentialsSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        <ModalBody>
+          <List isPlain isBordered>
+            {credentialsSelected
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(c => (
+                <ListItem key={c.name}>{c.name}</ListItem>
+              ))}
+          </List>
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalBody>
       </Modal>
       <ShowConnectionsModal
         isOpen={connectionsSelected !== undefined}

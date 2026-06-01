@@ -52,9 +52,8 @@ export const ToolbarBulkSelector = <T,>({
       onClick={() => {
         areAllExpanded !== undefined && toggleCollapseAll(areAllExpanded);
       }}
-    >
-      {areAllExpanded ? <AngleDownIcon /> : <AngleRightIcon />}
-    </Button>
+      icon={areAllExpanded ? <AngleDownIcon /> : <AngleRightIcon />}
+    />
   );
 
   const getBulkSelectState = () => {

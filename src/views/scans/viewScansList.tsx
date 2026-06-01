@@ -26,9 +26,14 @@ import {
   ToolbarContent,
   ToolbarItem,
   Tooltip,
-  getUniqueId
+  getUniqueId,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant
 } from '@patternfly/react-core';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+import { Modal as ModalDeprecated, ModalVariant as ModalVariantDeprecated } from '@patternfly/react-core/deprecated';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import ActionMenu from '../../components/actionMenu/actionMenu';
 import { ContextIcon, ContextIconVariant } from '../../components/contextIcon/contextIcon';
@@ -385,10 +390,20 @@ const ScansListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        title={t('view.label', { context: 'sources' })}
         isOpen={scanSelectedForSources !== undefined}
         onClose={() => setScanSelectedForSources(undefined)}
-        actions={[
+      >
+        <ModalHeader title={t('view.label', { context: 'sources' })} />
+        <ModalBody>
+          <List isPlain isBordered>
+            {scanSelectedForSources?.sources
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(s => (
+                <ListItem key={s.id}>{s.name}</ListItem>
+              ))}
+          </List>
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="secondary"
@@ -398,15 +413,7 @@ const ScansListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        ]}
-      >
-        <List isPlain isBordered>
-          {scanSelectedForSources?.sources
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(s => (
-              <ListItem key={s.id}>{s.name}</ListItem>
-            ))}
-        </List>
+        </ModalFooter>
       </Modal>
       <ShowScansModal
         scan={scanSelected}
@@ -449,8 +456,8 @@ const ScansListView: React.FunctionComponent = () => {
           setReportIdsToMerge([]);
         }}
       />
-      <Modal
-        variant={ModalVariant.small}
+      <ModalDeprecated
+        variant={ModalVariantDeprecated.small}
         title={t('form-dialog.confirmation', { context: 'title_delete-scan' })}
         isOpen={pendingDeleteScan !== undefined}
         onClose={() => setPendingDeleteScan(undefined)}
@@ -479,7 +486,7 @@ const ScansListView: React.FunctionComponent = () => {
           name: pendingDeleteScan?.name
         })}
         {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
-      </Modal>
+      </ModalDeprecated>
       <AlertGroup isToast isLiveRegion>
         {alerts.map(({ id, variant, title }) => (
           <Alert

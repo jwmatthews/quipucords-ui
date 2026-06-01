@@ -45,7 +45,8 @@ const SimpleDropdown: React.FC<SimpleDropdownProps> = ({
   const actualAriaLabel = ariaLabel ?? t('simple-dropdown.aria-label');
 
   const popperProps = {
-    enableFlip: true
+    enableFlip: true,
+    appendTo: 'inline' as const
   };
 
   return (

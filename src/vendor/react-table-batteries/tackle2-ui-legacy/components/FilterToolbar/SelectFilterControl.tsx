@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ToolbarFilter, Select, SelectList, SelectOption, MenuToggle } from '@patternfly/react-core';
+import { ToolbarFilter, Select, SelectList, SelectOption, MenuToggle, type SelectOptionProps } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { FilterControlProps } from './FilterControl';
 import { SelectFilterCategory, OptionPropsWithKey } from './FilterToolbar';
@@ -35,7 +35,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
 
   const onFilterSelect = (
     event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined
+    value: SelectOptionProps['value']
   ) => {
     if (value !== undefined) {
       const optionKey = getOptionKeyFromOptionValue(value);
@@ -61,7 +61,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
 
   const renderSelectOptions = (options: OptionPropsWithKey[]) =>
     options.map(optionProps => (
-      <SelectOption key={optionProps.key} value={optionProps.value} isSelected={selected.includes(optionProps.value)}>
+      <SelectOption key={optionProps.key} value={optionProps.value}>
         {optionProps.label || optionProps.value.toString()}
       </SelectOption>
     ));
@@ -95,6 +95,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
         onSelect={onFilterSelect}
         onOpenChange={setIsFilterDropdownOpen}
         toggle={toggle}
+        popperProps={{ appendTo: 'inline' }}
       >
         <SelectList>{renderSelectOptions(category.selectOptions)}</SelectList>
       </Select>

@@ -219,12 +219,12 @@ describe('useGetSetAuthApi', () => {
 
     jest.spyOn(cookies, 'get').mockReturnValueOnce('RG9sb3Igc2l0');
     const mockConfig = { headers: {}, url: '//mock-url' };
-    act(() => interceptorRequestSuccess(mockConfig));
+    await act(() => interceptorRequestSuccess(mockConfig));
     expect(mockConfig).toMatchSnapshot('interceptorRequestSuccess');
 
     jest.spyOn(cookies, 'get').mockReturnValueOnce('');
     const mockConfigTokenService = { headers: {}, url: `${process.env.REACT_APP_USER_SERVICE_AUTH_TOKEN}` };
-    act(() => interceptorRequestSuccess(mockConfigTokenService));
+    await act(() => interceptorRequestSuccess(mockConfigTokenService));
     expect(mockConfigTokenService).toMatchSnapshot('interceptorRequestSuccess, token service');
   });
 

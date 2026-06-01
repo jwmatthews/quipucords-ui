@@ -41,9 +41,9 @@ main {
      */
     height: calc(
       /* Card header text */
-      (1rem * var(--pf-v5-global--LineHeight--md, 1.5) + var(--pf-t--global--spacer--md) + var(--pf-t--global--spacer--lg)) +
+      (1rem * var(--pf-t--global--font--line-height--body, 1.5) + var(--pf-t--global--spacer--md) + var(--pf-t--global--spacer--lg)) +
       /* 4 questions + 1 answer text*/
-      5 * (1rem * var(--pf-v5-global--LineHeight--md, 1.5) + var(--pf-t--global--spacer--sm) + var(--pf-t--global--spacer--sm)) +
+      5 * (1rem * var(--pf-t--global--font--line-height--body, 1.5) + var(--pf-t--global--spacer--sm) + var(--pf-t--global--spacer--sm)) +
       /* Row gap between 4 questions */
       3 * var(--pf-v6-c-accordion--RowGap, var(--pf-t--global--spacer--xs)) +
       /* Answer has bottom margin */

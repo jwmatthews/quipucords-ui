@@ -13,7 +13,7 @@ import {
   DropdownList,
   MenuToggle,
   type MenuToggleElement,
-  type PopperProps,
+  type PopperOptions,
   type TooltipProps
 } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
@@ -29,7 +29,7 @@ type Action<T> = {
 interface ActionMenuProps<T = unknown> {
   item: T;
   actions: Action<T>[];
-  popperProps?: Partial<PopperProps>;
+  popperProps?: Partial<PopperOptions>;
   size?: 'default' | 'sm';
 }
 
@@ -52,9 +52,8 @@ const ActionMenu = <T,>({ item, actions, popperProps, size = 'default' }: Action
           onClick={() => setIsOpen(prev => !prev)}
           isExpanded={isOpen}
           ouiaId="action_menu_toggle"
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       shouldFocusToggleOnSelect
     >

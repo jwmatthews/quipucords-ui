@@ -14,9 +14,12 @@ import {
   TextArea,
   TextInput,
   HelperText,
-  HelperTextItem
+  HelperTextItem,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalVariant
 } from '@patternfly/react-core';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { ExclamationCircleIcon } from '@patternfly/react-icons';
 import { SecretInput } from '../../components/secretInput/secretInput';
 import { SimpleDropdown } from '../../components/simpleDropdown/simpleDropdown';
@@ -606,21 +609,25 @@ const AddCredentialModal: React.FC<AddCredentialModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={
-        (credential && t('view.credentials.modal-title.edit', { name: credential.name || '' })) ||
-        t('view.credentials.modal-title.add', { type: credentialType || '' })
-      }
       isOpen={isOpen}
       onClose={() => onClose()}
     >
-      <CredentialForm
-        credential={credential}
-        credentialType={credentialType}
-        errors={errors}
-        onClose={onClose}
-        onSubmit={onSubmit}
-        onClearErrors={onClearErrors}
+      <ModalHeader
+        title={
+          (credential && t('view.credentials.modal-title.edit', { name: credential.name || '' })) ||
+          t('view.credentials.modal-title.add', { type: credentialType || '' })
+        }
       />
+      <ModalBody>
+        <CredentialForm
+          credential={credential}
+          credentialType={credentialType}
+          errors={errors}
+          onClose={onClose}
+          onSubmit={onSubmit}
+          onClearErrors={onClearErrors}
+        />
+      </ModalBody>
     </Modal>
   );
 };

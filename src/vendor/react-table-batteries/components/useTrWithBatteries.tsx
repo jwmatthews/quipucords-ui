@@ -1,5 +1,5 @@
 import React from 'react';
-import { Td, Th, Tr, TrProps } from '@patternfly/react-table';
+import { ExpandableRowContent, Td, Th, Tr, TrProps } from '@patternfly/react-table';
 import { useDeepCompareMemo } from 'use-deep-compare';
 import { TableBatteries } from '../types';
 

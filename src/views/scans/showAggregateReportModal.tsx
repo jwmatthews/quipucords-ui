@@ -5,9 +5,13 @@ import {
   DescriptionListTerm,
   DescriptionListDescription,
   DescriptionListGroup,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
   Title
 } from '@patternfly/react-core';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { helpers } from '../../helpers';
 import { type ReportAggregateDiagnosticsType, type ReportAggregateResultsType } from '../../types/types';
 
@@ -86,24 +90,26 @@ const ShowAggregateReportModal: React.FC<ShowAggregateReportModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={t('modal.title', { context: 'scan-summary' })}
       isOpen={isOpen}
       onClose={() => onClose()}
-      {...(actions && { actions })}
     >
-      <Title className="pf-v6-u-mb-lg" headingLevel="h2" size="md">
-        {t('modal.subtitle', { context: 'scan-id', value: report?.id })}
-      </Title>
-      <DescriptionList isHorizontal isFluid isCompact>
-        {stats.map(([key, value]) => {
-          return (
-            <DescriptionListGroup data-ouia-component-id={key} key={key}>
-              <DescriptionListTerm>{t('modal.label', { context: key })}</DescriptionListTerm>
-              <DescriptionListDescription>{value}</DescriptionListDescription>
-            </DescriptionListGroup>
-          );
-        })}
-      </DescriptionList>
+      <ModalHeader title={t('modal.title', { context: 'scan-summary' })} />
+      <ModalBody>
+        <Title className="pf-v6-u-mb-lg" headingLevel="h2" size="md">
+          {t('modal.subtitle', { context: 'scan-id', value: report?.id })}
+        </Title>
+        <DescriptionList isHorizontal isFluid isCompact>
+          {stats.map(([key, value]) => {
+            return (
+              <DescriptionListGroup data-ouia-component-id={key} key={key}>
+                <DescriptionListTerm>{t('modal.label', { context: key })}</DescriptionListTerm>
+                <DescriptionListDescription>{value}</DescriptionListDescription>
+              </DescriptionListGroup>
+            );
+          })}
+        </DescriptionList>
+      </ModalBody>
+      {actions && <ModalFooter>{actions}</ModalFooter>}
     </Modal>
   );
 };

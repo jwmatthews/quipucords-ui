@@ -112,11 +112,11 @@ describe('useCredentialForm', () => {
     }).toMatchSnapshot('username and password');
   });
 
-  it('should update and filter formData when handleInputChange is called', () => {
+  it('should update and filter formData when handleInputChange is called', async () => {
     const { result } = renderHook(() => useCredentialForm({ credentialType: 'network' }));
     const mockValue = 'Lorem ipsum';
 
-    act(() => result.current.handleInputChange('name', mockValue));
+    await act(() => result.current.handleInputChange('name', mockValue));
     expect(result.current.formData.name).toBe(mockValue);
 
     const filteredData = result.current.filterFormData();
@@ -158,15 +158,15 @@ describe('useCredentialForm', () => {
   it('should allow caller to mark field as touched', async () => {
     const fieldName = 'field1';
     const { result } = renderHook(() => useCredentialForm());
-    act(() => result.current.ensureFieldWasTouched(fieldName));
+    await act(() => result.current.ensureFieldWasTouched(fieldName));
     expect(result.current.touchedFields).toContain(fieldName);
   });
 
   it('should allow caller to mark field as not touched', async () => {
     const fieldName = 'field1';
     const { result } = renderHook(() => useCredentialForm());
-    act(() => result.current.ensureFieldWasTouched(fieldName));
-    act(() => result.current.ensureFieldWasNotTouched(fieldName));
+    await act(() => result.current.ensureFieldWasTouched(fieldName));
+    await act(() => result.current.ensureFieldWasNotTouched(fieldName));
     expect(result.current.touchedFields).not.toContain(fieldName);
   });
 });

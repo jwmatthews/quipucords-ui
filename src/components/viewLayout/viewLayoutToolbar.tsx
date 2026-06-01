@@ -11,6 +11,7 @@ import {
   Avatar,
   Dropdown,
   DropdownItem,
+  DropdownList,
   Icon,
   MenuToggle,
   ToggleGroup,
@@ -20,6 +21,7 @@ import {
   ToolbarGroup,
   ToolbarItem
 } from '@patternfly/react-core';
+import type { DropdownItemProps } from '@patternfly/react-core';
 import { EllipsisVIcon, MoonIcon, InfoCircleIcon, SunIcon } from '@patternfly/react-icons';
 import { useLogoutApi, useUserApi } from '../../hooks/useLoginApi';
 import '@patternfly/react-styles/css/components/Avatar/avatar.css';
@@ -73,14 +75,14 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
 
   const onHelpSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    _value: string | number | undefined
+    _value: DropdownItemProps['value']
   ) => {
     setHelpOpen(false);
   };
 
   const onUserDropdownSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    _value: string | number | undefined
+    _value: DropdownItemProps['value']
   ) => {
     setUserDropdownOpen(false);
   };
@@ -138,14 +140,15 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
                       ouiaId="help_menu_toggle"
-                    >
-                      <InfoCircleIcon />
-                    </MenuToggle>
+                      icon={<InfoCircleIcon />}
+                    />
                   )}
                 >
-                  <DropdownItem onClick={onAbout} value="about">
-                    {t('view.toolbar.about')}
-                  </DropdownItem>
+                  <DropdownList>
+                    <DropdownItem onClick={onAbout} value="about">
+                      {t('view.toolbar.about')}
+                    </DropdownItem>
+                  </DropdownList>
                 </Dropdown>
               </ToolbarItem>
             </ToolbarGroup>
@@ -165,14 +168,15 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
                     ouiaId="user_dropdown_button"
-                  >
-                    <EllipsisVIcon />
-                  </MenuToggle>
+                    icon={<EllipsisVIcon />}
+                  />
                 )}
               >
-                <DropdownItem value="logout" onClick={onLogout} ouiaId="logout">
-                  {t('view.toolbar.logout')}
-                </DropdownItem>
+                <DropdownList>
+                  <DropdownItem value="logout" onClick={onLogout} ouiaId="logout">
+                    {t('view.toolbar.logout')}
+                  </DropdownItem>
+                </DropdownList>
               </Dropdown>
             </ToolbarItem>
           </ToolbarGroup>
@@ -195,9 +199,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                 </MenuToggle>
               )}
             >
-              <DropdownItem value="logout" onClick={onLogout} ouiaId="logout">
-                {t('view.toolbar.logout')}
-              </DropdownItem>
+              <DropdownList>
+                <DropdownItem value="logout" onClick={onLogout} ouiaId="logout">
+                  {t('view.toolbar.logout')}
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ToolbarContent>

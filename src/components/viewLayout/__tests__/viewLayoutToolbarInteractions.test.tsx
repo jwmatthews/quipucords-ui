@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import React, { act } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 jest.mock('../../../hooks/useStatusApi', () => ({
   useStatusApi: () => ({
@@ -48,11 +48,11 @@ describe('ViewToolbar interactions', () => {
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    // Find the help button by looking through toggle buttons
-    const allToggleButtons = screen.getAllByRole('button', { name: /Toggle/i });
-    const helpButton = allToggleButtons[2];
+    // Find the help button by its OUIA component ID, since MenuToggle buttons
+    // can no longer be reliably found by index with getAllByRole('button')
+    const helpButton = document.querySelector('[data-ouia-component-id="help_menu_toggle"]') as HTMLElement;
     expect(helpButton).toBeInTheDocument();
-    await user.click(helpButton!);
+    await user.click(helpButton);
 
     // Wait for the dropdown to open and then click on the About item
     await waitFor(() => {
@@ -62,8 +62,9 @@ describe('ViewToolbar interactions', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    // Find and click the close button - PatternFly AboutModal uses aria-label for close button
-    const closeButton = screen.getByRole('button', { name: /close/i });
+    // Find and click the close button scoped within the dialog to avoid matching other buttons
+    const dialog = screen.getByRole('dialog');
+    const closeButton = within(dialog).getByRole('button', { name: /close/i });
     await user.click(closeButton);
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -81,12 +82,12 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
 
-    // Find the user dropdown button by looking for the button that contains the user name text
-    // The button has aria-label="Toggle" but contains the username in its text content
-    const userButtons = screen.getAllByRole('button', { name: /Toggle/i });
-    const userButton = userButtons.find(button => button.textContent?.includes('Dolor sit'));
+    // Find the user dropdown button by its OUIA component ID and text content,
+    // since MenuToggle buttons can no longer be reliably found by index with getAllByRole('button')
+    const userDropdownButtons = document.querySelectorAll('[data-ouia-component-id="user_dropdown_button"]');
+    const userButton = Array.from(userDropdownButtons).find(button => button.textContent?.includes('Dolor sit')) as HTMLElement;
     expect(userButton).toBeInTheDocument();
-    await user.click(userButton!);
+    await user.click(userButton);
 
     // Wait for the dropdown to open and then click on the Logout item
     await waitFor(() => {

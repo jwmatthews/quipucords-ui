@@ -422,7 +422,8 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
   );
 
   const popperProps = {
-    enableFlip: true
+    enableFlip: true,
+    appendTo: 'inline' as const
   };
 
   return (
