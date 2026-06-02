@@ -26,5 +26,9 @@
     "**/*.jsx",
     "**/*.js",
     "**/*.json"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.test.tsx"
   ]
 }

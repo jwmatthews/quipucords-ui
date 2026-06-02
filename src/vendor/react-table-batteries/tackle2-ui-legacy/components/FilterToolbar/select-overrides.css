@@ -1,4 +1,3 @@
-.pf-v5-c-select.isScrollable .pf-v5-c-select__menu {
-  max-height: 60vh;
-  overflow-y: auto;
-}
+/* PatternFly v6: pf-v5-c-select and pf-v5-c-select__menu were removed.
+   The Select component was rebuilt — scrollable behavior should be handled
+   via component props (e.g. MenuContainer maxMenuHeight) instead of CSS overrides. */

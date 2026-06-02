@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { shallowComponent } from '../../../../config/jest.setupTests';
 import { AboutModal } from '../aboutModal';
@@ -62,7 +62,8 @@ describe('AboutModal Component', () => {
     render(<AboutModal {...props} />);
 
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('Close Dialog'));
+    const closeButton = await waitFor(() => screen.getByLabelText('Close Dialog'));
+    await user.click(closeButton);
 
     expect(mockOnClose).toHaveBeenCalledTimes(1);
   });

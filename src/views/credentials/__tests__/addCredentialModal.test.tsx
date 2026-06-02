@@ -100,11 +100,11 @@ describe('useCredentialForm', () => {
     }).toMatchSnapshot('username and password');
   });
 
-  it('should update and filter formData when handleInputChange is called', () => {
+  it('should update and filter formData when handleInputChange is called', async () => {
     const { result } = renderHook(() => useCredentialForm({ credentialType: 'network' }));
     const mockValue = 'Lorem ipsum';
 
-    act(() => result.current.handleInputChange('name', mockValue));
+    await act(() => result.current.handleInputChange('name', mockValue));
     expect(result.current.formData.name).toBe(mockValue);
 
     const filteredData = result.current.filterFormData();

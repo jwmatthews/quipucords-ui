@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatternFly 5→6 Migration Comparison Report</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2129;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --orange: #d29922;
+  --purple: #bc8cff;
+  --teal: #39d2c0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+.container { max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; color: var(--purple); }
+h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: var(--teal); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin-bottom: 0.75rem; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.card-green { border-color: var(--green); }
+.card-red { border-color: var(--red); }
+.card-orange { border-color: var(--orange); }
+
+/* Verdict banner */
+.verdict-banner {
+  border: 2px solid var(--green);
+  background: linear-gradient(135deg, #0d1117 0%, #0b1a0b 100%);
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+.verdict-banner h1 { color: var(--green); }
+.verdict-banner .subtitle { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+/* Score cards grid */
+.score-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.score-card {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px solid var(--border);
+}
+.score-card.winner { border-color: var(--green); }
+.score-card.loser { border-color: var(--red); }
+.score-card .score-value { font-size: 3rem; font-weight: 700; }
+.score-card .score-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem; }
+.score-card .branch-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; word-break: break-all; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-green { background: rgba(63,185,80,0.2); color: var(--green); border: 1px solid var(--green); }
+.badge-red { background: rgba(248,81,73,0.2); color: var(--red); border: 1px solid var(--red); }
+.badge-orange { background: rgba(210,153,34,0.2); color: var(--orange); border: 1px solid var(--orange); }
+.badge-purple { background: rgba(188,140,255,0.2); color: var(--purple); border: 1px solid var(--purple); }
+.badge-teal { background: rgba(57,210,192,0.2); color: var(--teal); border: 1px solid var(--teal); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: 0.75rem 1rem; text-align: left; border: 1px solid var(--border); }
+th { background: var(--surface2); color: var(--accent); font-weight: 600; }
+td { background: var(--surface); }
+tr:hover td { background: var(--surface2); }
+.bold-row td { font-weight: 700; background: var(--surface2); }
+
+/* Bar charts */
+.bar-chart { margin: 1rem 0; }
+.bar-row { display: flex; align-items: center; margin: 0.5rem 0; gap: 0.75rem; }
+.bar-label { min-width: 220px; font-size: 0.9rem; text-align: right; word-break: break-all; }
+.bar-track { flex: 1; background: var(--surface2); border-radius: 4px; height: 28px; position: relative; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; font-weight: 600; transition: width 0.3s; min-width: fit-content; }
+.bar-fill.green { background: rgba(63,185,80,0.35); color: var(--green); }
+.bar-fill.red { background: rgba(248,81,73,0.35); color: var(--red); }
+.bar-fill.orange { background: rgba(210,153,34,0.35); color: var(--orange); }
+
+/* Progress bars */
+.progress-bar { background: var(--surface2); border-radius: 6px; height: 24px; overflow: hidden; display: flex; margin: 0.5rem 0; }
+.progress-segment { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; }
+.progress-segment.green { background: rgba(63,185,80,0.4); color: var(--green); }
+.progress-segment.red { background: rgba(248,81,73,0.4); color: var(--red); }
+.progress-segment.orange { background: rgba(210,153,34,0.4); color: var(--orange); }
+
+/* Card grids */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1rem; margin: 1rem 0; }
+
+/* Details/collapsible */
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 0.75rem 0; }
+details[open] { border-color: var(--accent); }
+summary { padding: 1rem 1.5rem; cursor: pointer; font-weight: 600; color: var(--text); list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+summary::before { content: '▶'; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+summary:hover { color: var(--accent); }
+.details-content { padding: 0 1.5rem 1.5rem; }
+
+/* Code blocks */
+pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.85rem; margin: 0.75rem 0; }
+code { font-family: 'SF Mono', 'Fira Code', monospace; }
+.code-green { color: var(--green); }
+.code-red { color: var(--red); }
+
+/* TOC */
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+.toc ol { padding-left: 1.5rem; }
+.toc li { margin: 0.4rem 0; }
+
+/* Metric row */
+.metric { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+.metric:last-child { border-bottom: none; }
+.metric-label { color: var(--text-muted); }
+.metric-value { font-weight: 600; }
+
+/* Key reasons list */
+.key-reasons { margin-top: 1rem; }
+.key-reasons li { margin: 0.4rem 0; padding-left: 0.5rem; }
+
+/* Footer */
+.footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+.footer a { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .card-grid, .score-cards { grid-template-columns: 1fr; }
+  .bar-row { flex-direction: column; align-items: stretch; }
+  .bar-label { text-align: left; min-width: auto; }
+  table { font-size: 0.85rem; }
+  th, td { padding: 0.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 1. VERDICT BANNER -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="verdict">
+<div class="verdict-banner">
+  <h1>🏆 Winner: semver/goose/060126-1459</h1>
+  <p class="subtitle">PatternFly 5 → 6 Code-Level Migration Comparison · quipucords-ui · Generated 2026-06-02</p>
+
+  <div class="score-cards">
+    <div class="score-card winner">
+      <div class="branch-name">semver/goose/060126-1459</div>
+      <div class="score-value" style="color:var(--green);">82</div>
+      <div class="score-label">/ 100 points</div>
+      <span class="badge badge-green">WINNER</span>
+    </div>
+    <div class="score-card loser">
+      <div class="branch-name">pf-codemods-060226-1310</div>
+      <div class="score-value" style="color:var(--red);">6</div>
+      <div class="score-label">/ 100 points</div>
+      <span class="badge badge-red">LOSER</span>
+    </div>
+  </div>
+
+  <ul class="key-reasons">
+    <li>🟢 <strong>Goose branch migrated 7 of 10 deprecated Modals</strong> to PF6 composable Modal API; codemods branch migrated <strong>zero</strong>.</li>
+    <li>🟢 <strong>Goose branch fixed 3 EmptyState components</strong> (unwrapped Title from titleText prop); codemods left all 3 untouched.</li>
+    <li>🟢 <strong>Goose branch migrated MenuToggle icon props</strong>, DropdownList wrapping, Button icon props, and CSS tokens; codemods did none.</li>
+    <li>🟢 <strong>Goose branch: 39/39 test suites pass, 357/357 tests pass</strong>. Codemods branch: 2 test suites fail due to broken JSX.</li>
+    <li>🔴 Codemods branch's <strong>only source code change</strong> introduced <strong>broken JSX</strong> with doubled MastheadBrand/MastheadLogo nesting and leftover <code>data-codemods</code> markers.</li>
+    <li>🟡 Goose branch has minor scope issues: added NavExpandable support for sub-routes that don't exist, and one unnecessary import.</li>
+  </ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 2. TABLE OF CONTENTS -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="toc">
+<div class="toc">
+  <h2 style="margin-top:0; border:none; padding:0;">📋 Table of Contents</h2>
+  <ol>
+    <li><a href="#verdict">Verdict &amp; Scores</a></li>
+    <li><a href="#overview">Branch Overview</a></li>
+    <li><a href="#build-errors">Build &amp; Test Error Comparison</a></li>
+    <li><a href="#scoring">Scoring Tables</a></li>
+    <li><a href="#detailed">Detailed Analysis</a>
+      <ol>
+        <li><a href="#pkg-upgrades">Package Upgrades</a></li>
+        <li><a href="#modal-migration">Modal Migration</a></li>
+        <li><a href="#emptystate">EmptyState Migration</a></li>
+        <li><a href="#button-icon">Button &amp; MenuToggle Icon Props</a></li>
+        <li><a href="#dropdown-select">Dropdown &amp; Select Changes</a></li>
+        <li><a href="#css-tokens">CSS Class &amp; Token Migration</a></li>
+        <li><a href="#masthead">Masthead / Page Layout</a></li>
+        <li><a href="#toolbar">Toolbar &amp; FilterToolbar</a></li>
+        <li><a href="#test-updates">Test &amp; Snapshot Updates</a></li>
+        <li><a href="#scope">Scope Discipline</a></li>
+      </ol>
+    </li>
+    <li><a href="#build-results">Build Results</a></li>
+    <li><a href="#risk">Risk &amp; Maintainability</a></li>
+    <li><a href="#final">Final Totals &amp; Recommendation</a></li>
+    <li><a href="#footer-section">Resources &amp; Footer</a></li>
+  </ol>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 3. BRANCH OVERVIEW -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="overview">
+<h2>📊 Branch Overview</h2>
+<p>The base branch (<code>main</code>) already has PatternFly 6 packages installed (v6.3.1–6.4.0) and builds cleanly with zero TS errors. Both migration branches attempt code-level migration work on top of the existing package upgrade. The difference in scope is dramatic.</p>
+
+<div class="card-grid">
+  <!-- Codemods branch -->
+  <div class="card card-red">
+    <h3 style="color:var(--red); margin-top:0;">pf-codemods-060226-1310</h3>
+    <div class="metric"><span class="metric-label">Commits</span><span class="metric-value">1</span></div>
+    <div class="metric"><span class="metric-label">Source files changed</span><span class="metric-value" style="color:var(--red);">1</span></div>
+    <div class="metric"><span class="metric-label">Non-source files added</span><span class="metric-value" style="color:var(--orange);">4 (reports, cache)</span></div>
+    <div class="metric"><span class="metric-label">Insertions / Deletions</span><span class="metric-value">+3,155 / −4</span></div>
+    <div class="metric"><span class="metric-label">package.json updated?</span><span class="metric-value" style="color:var(--red);">No</span></div>
+    <div class="metric"><span class="metric-label">CSS tokens updated?</span><span class="metric-value" style="color:var(--red);">No</span></div>
+    <div class="metric"><span class="metric-label">Build result</span><span class="metric-value" style="color:var(--green);">✅ Pass</span></div>
+    <div class="metric"><span class="metric-label">Test result</span><span class="metric-value" style="color:var(--red);">❌ 2 failed / 357</span></div>
+    <div class="metric"><span class="metric-label">Deprecated Modal imports</span><span class="metric-value" style="color:var(--red);">10 (unchanged)</span></div>
+    <div class="metric"><span class="metric-label">Remaining pf-v5 refs</span><span class="metric-value" style="color:var(--red);">2 (unchanged)</span></div>
+    <div class="metric"><span class="metric-label">data-codemods markers</span><span class="metric-value" style="color:var(--red);">2 (introduced)</span></div>
+    <div class="metric"><span class="metric-label">Broken JSX?</span><span class="metric-value" style="color:var(--red);">Yes</span></div>
+  </div>
+
+  <!-- Goose branch -->
+  <div class="card card-green">
+    <h3 style="color:var(--green); margin-top:0;">semver/goose/060126-1459</h3>
+    <div class="metric"><span class="metric-label">Commits</span><span class="metric-value">2</span></div>
+    <div class="metric"><span class="metric-label">Source files changed</span><span class="metric-value" style="color:var(--green);">47</span></div>
+    <div class="metric"><span class="metric-label">Non-source files added</span><span class="metric-value" style="color:var(--orange);">1 (report)</span></div>
+    <div class="metric"><span class="metric-label">Insertions / Deletions</span><span class="metric-value">+2,126 / −628</span></div>
+    <div class="metric"><span class="metric-label">package.json updated?</span><span class="metric-value" style="color:var(--green);">Yes (+react-drag-drop)</span></div>
+    <div class="metric"><span class="metric-label">CSS tokens updated?</span><span class="metric-value" style="color:var(--green);">Yes (pf-v5→pf-t)</span></div>
+    <div class="metric"><span class="metric-label">Build result</span><span class="metric-value" style="color:var(--green);">✅ Pass</span></div>
+    <div class="metric"><span class="metric-label">Test result</span><span class="metric-value" style="color:var(--green);">✅ 357/357 pass</span></div>
+    <div class="metric"><span class="metric-label">Deprecated Modal imports</span><span class="metric-value" style="color:var(--orange);">3 (reduced from 10)</span></div>
+    <div class="metric"><span class="metric-label">Remaining pf-v5 refs</span><span class="metric-value" style="color:var(--green);">0 (fixed)</span></div>
+    <div class="metric"><span class="metric-label">data-codemods markers</span><span class="metric-value" style="color:var(--green);">0</span></div>
+    <div class="metric"><span class="metric-label">Broken JSX?</span><span class="metric-value" style="color:var(--green);">No</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 4. BUILD & TEST ERROR COMPARISON -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="build-errors">
+<h2>🔧 Build &amp; Test Error Comparison</h2>
+
+<h3>TypeScript Errors</h3>
+<div class="bar-chart">
+  <div class="bar-row">
+    <span class="bar-label">pf-codemods-060226-1310</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 100%;">0 errors ✅</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">semver/goose/060126-1459</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 100%;">0 errors ✅</div></div>
+  </div>
+</div>
+
+<h3>Build Errors</h3>
+<div class="bar-chart">
+  <div class="bar-row">
+    <span class="bar-label">pf-codemods-060226-1310</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 100%;">0 errors (2 warnings) ✅</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">semver/goose/060126-1459</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 100%;">0 errors (2 warnings) ✅</div></div>
+  </div>
+</div>
+
+<h3>Test Failures</h3>
+<div class="bar-chart">
+  <div class="bar-row">
+    <span class="bar-label">pf-codemods-060226-1310</span>
+    <div class="bar-track"><div class="bar-fill red" style="width: 40%;">2 failed (snapshot) — broken JSX in viewLayout.tsx</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">semver/goose/060126-1459</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 100%;">0 failures — all 357 tests pass ✅</div></div>
+  </div>
+</div>
+
+<h3>Remaining Deprecated Imports</h3>
+<div class="bar-chart">
+  <div class="bar-row">
+    <span class="bar-label">main (baseline)</span>
+    <div class="bar-track"><div class="bar-fill orange" style="width: 100%;">10 deprecated Modal imports</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">pf-codemods-060226-1310</span>
+    <div class="bar-track"><div class="bar-fill red" style="width: 100%;">10 deprecated Modal imports (no change)</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">semver/goose/060126-1459</span>
+    <div class="bar-track"><div class="bar-fill orange" style="width: 30%;">3 deprecated Modal imports (7 migrated)</div></div>
+  </div>
+</div>
+
+<h3>Remaining pf-v5 CSS References</h3>
+<div class="bar-chart">
+  <div class="bar-row">
+    <span class="bar-label">main (baseline)</span>
+    <div class="bar-track"><div class="bar-fill orange" style="width: 50%;">2 pf-v5 CSS variable refs</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">pf-codemods-060226-1310</span>
+    <div class="bar-track"><div class="bar-fill red" style="width: 50%;">2 pf-v5 CSS variable refs (no change)</div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">semver/goose/060126-1459</span>
+    <div class="bar-track"><div class="bar-fill green" style="width: 5%;">0 pf-v5 refs ✅</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 5. SCORING TABLES -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="scoring">
+<h2>📊 Scoring Tables</h2>
+
+<h3>Summary Scores</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Max Points</th>
+      <th>pf-codemods</th>
+      <th>goose</th>
+      <th>Winner</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Migration Completeness</td>
+      <td>30</td>
+      <td style="color:var(--red);">1</td>
+      <td style="color:var(--green);">24</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr>
+      <td>2. Functional Preservation</td>
+      <td>15</td>
+      <td style="color:var(--red);">3</td>
+      <td style="color:var(--green);">12</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr>
+      <td>3. Scope Discipline</td>
+      <td>15</td>
+      <td style="color:var(--orange);">2</td>
+      <td style="color:var(--green);">11</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr>
+      <td>4. PF6 Correctness</td>
+      <td>20</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">17</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr>
+      <td>5. Build / Test</td>
+      <td>10</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">10</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr>
+      <td>6. Risk / Maintainability</td>
+      <td>10</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">8</td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+    <tr class="bold-row">
+      <td><strong>TOTAL</strong></td>
+      <td><strong>100</strong></td>
+      <td style="color:var(--red);"><strong>6</strong></td>
+      <td style="color:var(--green);"><strong>82</strong></td>
+      <td><span class="badge badge-green">goose</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Detailed Scoring Breakdown</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Sub-Area</th>
+      <th>Max</th>
+      <th>pf-codemods</th>
+      <th>goose</th>
+      <th>Evidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Migration Completeness -->
+    <tr>
+      <td rowspan="7"><strong>1. Migration Completeness</strong></td>
+      <td>Modal → composable API</td>
+      <td>8</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">6</td>
+      <td>Goose migrated 7/10 modals; codemods migrated 0</td>
+    </tr>
+    <tr>
+      <td>EmptyState titleText/headingLevel</td>
+      <td>5</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">5</td>
+      <td>Goose fixed all 3 EmptyState components; codemods fixed 0</td>
+    </tr>
+    <tr>
+      <td>Button/MenuToggle icon prop</td>
+      <td>5</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">5</td>
+      <td>Goose moved icons from children→icon prop in 5+ components</td>
+    </tr>
+    <tr>
+      <td>CSS token migration</td>
+      <td>4</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Goose updated pf-v5-global→pf-t tokens in viewOverview.css</td>
+    </tr>
+    <tr>
+      <td>DropdownList wrapping</td>
+      <td>3</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">3</td>
+      <td>Goose added DropdownList in viewLayoutToolbar.tsx</td>
+    </tr>
+    <tr>
+      <td>Masthead/PageToggleButton</td>
+      <td>3</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">1</td>
+      <td>Goose changed isHamburgerButton→hamburgerVariant (valid but unnecessary since both work)</td>
+    </tr>
+    <tr>
+      <td>Package alignment</td>
+      <td>2</td>
+      <td style="color:var(--orange);">1</td>
+      <td style="color:var(--green);">0</td>
+      <td>Codemods didn't touch packages (already PF6); goose added react-drag-drop (not needed by app)</td>
+    </tr>
+
+    <!-- Functional Preservation -->
+    <tr>
+      <td rowspan="3"><strong>2. Functional Preservation</strong></td>
+      <td>Same UI behavior</td>
+      <td>6</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Codemods broke MastheadBrand nesting (visual breakage); goose preserves but adds NavExpandable</td>
+    </tr>
+    <tr>
+      <td>Same modal behavior</td>
+      <td>5</td>
+      <td style="color:var(--orange);">3</td>
+      <td style="color:var(--green);">4</td>
+      <td>Codemods left modals unchanged (same behavior); goose's composable modals are functionally equivalent</td>
+    </tr>
+    <tr>
+      <td>Same form/validation</td>
+      <td>4</td>
+      <td style="color:var(--green);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Neither branch altered form/validation logic; goose preserved credential/source form behavior</td>
+    </tr>
+
+    <!-- Scope Discipline -->
+    <tr>
+      <td rowspan="3"><strong>3. Scope Discipline</strong></td>
+      <td>No unnecessary additions</td>
+      <td>6</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--orange);">4</td>
+      <td>Codemods added cache file + reports; goose added NavExpandable (unused), react-drag-drop (unused), report</td>
+    </tr>
+    <tr>
+      <td>Focused migration-only diffs</td>
+      <td>5</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Codemods' only code change was broken; goose diffs are almost all PF6 migration work</td>
+    </tr>
+    <tr>
+      <td>Clean commits</td>
+      <td>4</td>
+      <td style="color:var(--orange);">2</td>
+      <td style="color:var(--green);">3</td>
+      <td>Codemods committed eslint cache + report artifacts; goose committed 1 report artifact</td>
+    </tr>
+
+    <!-- PF6 Correctness -->
+    <tr>
+      <td rowspan="4"><strong>4. PF6 Correctness</strong></td>
+      <td>Correct component API usage</td>
+      <td>8</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">7</td>
+      <td>Goose correctly uses ModalHeader/ModalBody/ModalFooter, EmptyState headingLevel, icon prop</td>
+    </tr>
+    <tr>
+      <td>No leftover PF5 patterns</td>
+      <td>5</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--orange);">4</td>
+      <td>Goose has 3 remaining deprecated imports; codemods has 10 + data-codemods markers</td>
+    </tr>
+    <tr>
+      <td>Correct CSS/token updates</td>
+      <td>4</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Goose updated --pf-v5-global→--pf-t tokens correctly; codemods made no CSS changes</td>
+    </tr>
+    <tr>
+      <td>Import path correctness</td>
+      <td>3</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">2</td>
+      <td>Goose moved Modal imports from /deprecated to /react-core; used DropdownPopperProps type</td>
+    </tr>
+
+    <!-- Build / Test -->
+    <tr>
+      <td rowspan="2"><strong>5. Build / Test</strong></td>
+      <td>Build success</td>
+      <td>4</td>
+      <td style="color:var(--green);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Both build (but codemods' build succeeds only because broken JSX is still valid React)</td>
+    </tr>
+    <tr>
+      <td>Test suite passes</td>
+      <td>6</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">6</td>
+      <td>Goose: 357/357 pass; codemods: 355/357 (2 snapshot failures from broken nesting)</td>
+    </tr>
+
+    <!-- Risk -->
+    <tr>
+      <td rowspan="3"><strong>6. Risk / Maintainability</strong></td>
+      <td>No broken code shipped</td>
+      <td>4</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">4</td>
+      <td>Codemods ships broken MastheadBrand nesting; goose has no broken code</td>
+    </tr>
+    <tr>
+      <td>Low remaining migration debt</td>
+      <td>3</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--orange);">2</td>
+      <td>Goose reduced deprecated imports from 10→3; codemods left all 10</td>
+    </tr>
+    <tr>
+      <td>Follows PF6 upgrade path</td>
+      <td>3</td>
+      <td style="color:var(--red);">0</td>
+      <td style="color:var(--green);">2</td>
+      <td>Goose follows composable Modal pattern, correct EmptyState API; codemods deviates</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 6. DETAILED ANALYSIS -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="detailed">
+<h2>🔍 Detailed Analysis</h2>
+
+<!-- 6.1 Package Upgrades -->
+<details id="pkg-upgrades">
+  <summary>📦 Package Upgrades</summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>PatternFly 6 requires upgrading all <code>@patternfly/*</code> packages to v6. The base branch (<code>main</code>) already has all PF packages on v6 (6.3.1–6.4.0). Additionally, <code>@patternfly/react-drag-drop</code> is a new package for drag-and-drop functionality (replacing the deprecated DragDrop component).</p>
+
+    <h4>Branch Comparison</h4>
+    <table>
+      <thead><tr><th>Aspect</th><th>pf-codemods</th><th>goose</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>package.json changes</td>
+          <td style="color:var(--text-muted);">None</td>
+          <td>Added <code>@patternfly/react-drag-drop: ^6.0.0</code> to devDependencies</td>
+        </tr>
+        <tr>
+          <td>package-lock.json changes</td>
+          <td style="color:var(--text-muted);">None</td>
+          <td>Updated peer dependency markers for @dnd-kit packages</td>
+        </tr>
+        <tr>
+          <td>PF versions correct?</td>
+          <td>✅ (inherited from main)</td>
+          <td>✅ (inherited from main)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Analysis:</strong> The <code>main</code> branch already has all PF6 packages. The goose branch adds <code>@patternfly/react-drag-drop</code>, which is a PF6 package but isn't actually used by the application — this is an unnecessary addition. The codemods branch makes no package changes, which is fine since packages are already correct.</p>
+
+    <p><span class="badge badge-orange">Tie (with caveats)</span> — Neither branch needed to change packages. Goose loses a minor point for adding an unused dependency.</p>
+  </div>
+</details>
+
+<!-- 6.2 Modal Migration -->
+<details id="modal-migration" open>
+  <summary>🪟 Modal Migration (deprecated → composable) <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>The old props-based Modal (<code>title</code>, <code>actions</code>, etc.) was deprecated and moved to <code>@patternfly/react-core/deprecated</code>. PF6 promotes the new composable Modal API using <code>ModalHeader</code>, <code>ModalBody</code>, and <code>ModalFooter</code> children. Per the official <a href="https://www.patternfly.org/get-started/upgrade/">PF upgrade guide</a>, apps should migrate away from the deprecated Modal to the new composable pattern.</p>
+
+    <h4>Before (main branch — all 10 files):</h4>
+    <pre><code class="code-red">import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+...
+&lt;Modal
+  variant={ModalVariant.medium}
+  title={title}
+  isOpen={isOpen}
+  onClose={onClose}
+  actions={[&lt;Button ...&gt;...&lt;/Button&gt;]}
+&gt;
+  {content}
+&lt;/Modal&gt;</code></pre>
+
+    <h4>After (goose branch — 7 of 10 files):</h4>
+    <pre><code class="code-green">import { Modal, ModalBody, ModalFooter, ModalHeader, ModalVariant } from '@patternfly/react-core';
+...
+&lt;Modal
+  variant={ModalVariant.medium}
+  isOpen={isOpen}
+  onClose={onClose}
+&gt;
+  &lt;ModalHeader title={title} /&gt;
+  &lt;ModalBody&gt;{content}&lt;/ModalBody&gt;
+  &lt;ModalFooter&gt;{actions}&lt;/ModalFooter&gt;
+&lt;/Modal&gt;</code></pre>
+
+    <h4>Files migrated by goose branch:</h4>
+    <table>
+      <thead><tr><th>File</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>addCredentialModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody</td></tr>
+        <tr><td>viewCredentialsList.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>2 modals → ModalHeader + ModalBody + ModalFooter</td></tr>
+        <tr><td>mergeReportsModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody</td></tr>
+        <tr><td>showAggregateReportModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody + conditional ModalFooter</td></tr>
+        <tr><td>showScansModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody + conditional ModalFooter</td></tr>
+        <tr><td>viewScansList.tsx</td><td><span class="badge badge-orange">Partial</span></td><td>Sources modal migrated; delete modal kept as ModalDeprecated</td></tr>
+        <tr><td>addSourceModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody</td></tr>
+        <tr><td>addSourcesScanModal.tsx</td><td><span class="badge badge-green">Migrated</span></td><td>ModalHeader + ModalBody</td></tr>
+        <tr><td>viewSourcesList.tsx</td><td><span class="badge badge-orange">Partial</span></td><td>Added ModalBody wrapper; deprecated import remains</td></tr>
+        <tr><td>showSourceConnectionsModal.tsx</td><td><span class="badge badge-red">Not migrated</span></td><td>Still uses deprecated Modal import</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Codemods branch: <span class="badge badge-red">0/10 migrated</span></h4>
+    <p>The codemods branch made <strong>zero changes</strong> to any modal file. All 10 deprecated Modal imports remain exactly as in the base branch.</p>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — 7 full + 2 partial migrations vs. 0.</p>
+  </div>
+</details>
+
+<!-- 6.3 EmptyState Migration -->
+<details id="emptystate">
+  <summary>📭 EmptyState Migration <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>In PF6, <code>EmptyState</code>'s <code>titleText</code> prop should receive a plain string instead of a <code>&lt;Title&gt;</code> component. The heading level is set via a separate <code>headingLevel</code> prop on EmptyState itself. <code>EmptyStateHeader</code> and <code>EmptyStateIcon</code> were removed as separate exports. Per the official upgrade guide, this requires manual review as codemods don't fully handle it.</p>
+
+    <h4>Before (main):</h4>
+    <pre><code class="code-red">import { EmptyState, EmptyStateBody, EmptyStateVariant, Title } from '@patternfly/react-core';
+
+&lt;EmptyState
+  titleText={&lt;Title headingLevel="h2" size="lg"&gt;{title}&lt;/Title&gt;}
+  icon={ExclamationCircleIcon}
+  variant={EmptyStateVariant.full}
+&gt;</code></pre>
+
+    <h4>After (goose):</h4>
+    <pre><code class="code-green">import { EmptyState, EmptyStateBody, EmptyStateVariant } from '@patternfly/react-core';
+
+&lt;EmptyState
+  headingLevel="h2"
+  titleText={title}
+  icon={ExclamationCircleIcon}
+  variant={EmptyStateVariant.full}
+&gt;</code></pre>
+
+    <table>
+      <thead><tr><th>File</th><th>pf-codemods</th><th>goose</th></tr></thead>
+      <tbody>
+        <tr><td>errorMessage.tsx</td><td><span class="badge badge-red">Not migrated</span></td><td><span class="badge badge-green">Migrated</span></td></tr>
+        <tr><td>NoDataEmptyState.tsx</td><td><span class="badge badge-red">Not migrated</span></td><td><span class="badge badge-green">Migrated</span></td></tr>
+        <tr><td>StateError.tsx</td><td><span class="badge badge-red">Not migrated</span></td><td><span class="badge badge-green">Migrated</span></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Note:</strong> While wrapping <code>titleText</code> in a <code>&lt;Title&gt;</code> component still works in PF6 (it accepts ReactNode), the official PF6 pattern is to pass a plain string and use <code>headingLevel</code>. The goose branch correctly follows the new pattern and removes the unused <code>Title</code> import.</p>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — 3/3 vs 0/3.</p>
+  </div>
+</details>
+
+<!-- 6.4 Button & MenuToggle Icon Props -->
+<details id="button-icon">
+  <summary>🔘 Button &amp; MenuToggle Icon Props <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>In PF6, icons should be passed via the <code>icon</code> prop on <code>Button</code> and <code>MenuToggle</code> rather than as children. For icon-only buttons/toggles, this means using <code>&lt;Button icon={&lt;SomeIcon /&gt;} /&gt;</code> (self-closing) instead of <code>&lt;Button&gt;&lt;SomeIcon /&gt;&lt;/Button&gt;</code>. Button now wraps text content in a <code>&lt;span class="pf-v6-c-button__text"&gt;</code> element.</p>
+
+    <h4>Components updated by goose:</h4>
+    <table>
+      <thead><tr><th>Component</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>actionMenu.tsx MenuToggle</td><td><code>&lt;MenuToggle&gt;&lt;EllipsisVIcon /&gt;&lt;/MenuToggle&gt;</code> → <code>&lt;MenuToggle icon={&lt;EllipsisVIcon /&gt;} /&gt;</code></td></tr>
+        <tr><td>viewLayoutToolbar.tsx help toggle</td><td><code>&lt;MenuToggle&gt;&lt;InfoCircleIcon /&gt;&lt;/MenuToggle&gt;</code> → <code>&lt;MenuToggle icon={&lt;InfoCircleIcon /&gt;} /&gt;</code></td></tr>
+        <tr><td>viewLayoutToolbar.tsx kebab toggle</td><td><code>&lt;MenuToggle&gt;&lt;EllipsisVIcon /&gt;&lt;/MenuToggle&gt;</code> → <code>&lt;MenuToggle icon={&lt;EllipsisVIcon /&gt;} /&gt;</code></td></tr>
+        <tr><td>ToolbarBulkSelector.tsx collapse button</td><td>Icon moved from children to <code>icon</code> prop</td></tr>
+        <tr><td>FilterToolbar.tsx category toggle</td><td><code>&lt;FilterIcon /&gt; {title}</code> → <code>icon={&lt;FilterIcon /&gt;}</code></td></tr>
+        <tr><td>SearchFilterControl.tsx search button</td><td>Already had icon prop; made self-closing</td></tr>
+        <tr><td>viewSourcesList.tsx connection button</td><td>Icon moved to <code>icon</code> prop</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Codemods branch:</strong> <span class="badge badge-red">0 changes</span> — all icon-as-children patterns left as-is.</p>
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span></p>
+  </div>
+</details>
+
+<!-- 6.5 Dropdown & Select -->
+<details id="dropdown-select">
+  <summary>📋 Dropdown &amp; Select Changes <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>In PF6, <code>DropdownItem</code> elements must be wrapped in a <code>DropdownList</code>. The old deprecated Dropdown/Select were fully removed. The <code>PopperProps</code> type for Dropdown was renamed to <code>DropdownPopperProps</code>. Select menu options may need <code>appendTo: 'inline'</code> or <code>{hidden: true}</code> in tests for RTL queries.</p>
+
+    <h4>Goose branch changes:</h4>
+    <ul>
+      <li>Added <code>DropdownList</code> wrapping in <code>viewLayoutToolbar.tsx</code> (3 dropdown menus)</li>
+      <li>Changed <code>PopperProps</code> → <code>DropdownPopperProps</code> type in <code>actionMenu.tsx</code></li>
+      <li>Added <code>appendTo: 'inline'</code> to popperProps in <code>simpleDropdown.tsx</code>, <code>typeaheadCheckboxes.tsx</code>, <code>FilterToolbar.tsx</code>, <code>SelectFilterControl.tsx</code></li>
+      <li>Updated <code>onSelect</code> parameter types to <code>DropdownItemProps['value']</code></li>
+      <li>Restructured <code>FilterToolbar.tsx</code> DropdownList placement for grouped vs ungrouped items</li>
+      <li>Replaced stale CSS in <code>select-overrides.css</code> with explanatory comment</li>
+      <li>Updated test queries to use <code>popperProps={{ appendTo: 'inline' }}</code></li>
+    </ul>
+
+    <p><strong>Codemods branch:</strong> <span class="badge badge-red">0 changes</span></p>
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span></p>
+  </div>
+</details>
+
+<!-- 6.6 CSS Tokens -->
+<details id="css-tokens">
+  <summary>🎨 CSS Class &amp; Token Migration <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>CSS variable tokens changed format: <code>--pf-v5-global--PropertyName</code> → <code>--pf-t--global--property--name</code>. CSS class prefixes changed from <code>pf-v5-*</code> → <code>pf-v6-*</code>. The main branch already has <code>pf-v6</code> class prefixes but retains 2 stale <code>pf-v5</code> CSS variable references in <code>viewOverview.css</code>.</p>
+
+    <h4>Before (main — viewOverview.css):</h4>
+    <pre><code class="code-red">(1rem * var(--pf-v5-global--LineHeight--md, 1.5) + ...)</code></pre>
+
+    <h4>After (goose):</h4>
+    <pre><code class="code-green">(1rem * var(--pf-t--global--font--line-height--body, 1.5) + ...)</code></pre>
+
+    <table>
+      <thead><tr><th>CSS Issue</th><th>pf-codemods</th><th>goose</th></tr></thead>
+      <tbody>
+        <tr><td>pf-v5 → pf-t token in viewOverview.css</td><td><span class="badge badge-red">Not fixed</span></td><td><span class="badge badge-green">Fixed</span></td></tr>
+        <tr><td>select-overrides.css stale rules</td><td><span class="badge badge-red">Not addressed</span></td><td><span class="badge badge-green">Replaced with comment</span></td></tr>
+        <tr><td>Remaining pf-v5 CSS refs</td><td style="color:var(--red);">2</td><td style="color:var(--green);">0</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — Eliminated all pf-v5 CSS variable references.</p>
+  </div>
+</details>
+
+<!-- 6.7 Masthead/PageLayout -->
+<details id="masthead">
+  <summary>🏗️ Masthead / Page Layout <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>In PF6, <code>MastheadBrand</code> was renamed to <code>MastheadLogo</code>, and a new <code>MastheadBrand</code> was introduced as a wrapper. The structure is: <code>MastheadBrand &gt; MastheadLogo &gt; Brand</code>. <code>PageToggleButton</code> supports <code>hamburgerVariant</code> as an enhancement alongside <code>isHamburgerButton</code>.</p>
+
+    <h4>Codemods branch (viewLayout.tsx) — BROKEN:</h4>
+    <pre><code class="code-red">&lt;MastheadBrand data-codemods&gt;&lt;MastheadLogo data-codemods&gt;
+  &lt;MastheadBrand data-codemods&gt;&lt;MastheadLogo&gt;
+    &lt;Brand alt={...} heights={{ default: '36px' }}&gt;
+      &lt;source srcSet={titleImg} /&gt;
+    &lt;/Brand&gt;
+  &lt;/MastheadLogo&gt;&lt;/MastheadBrand&gt;
+&lt;/MastheadLogo&gt;&lt;/MastheadBrand&gt;</code></pre>
+    <p style="color:var(--red);">⚠️ <strong>This is broken JSX.</strong> The codemod doubled the MastheadBrand/MastheadLogo nesting, producing a 4-level structure (MastheadBrand → MastheadLogo → MastheadBrand → MastheadLogo → Brand) instead of the correct 2-level structure. It also left <code>data-codemods</code> marker attributes (should be cleaned up with <code>--only data-codemods-cleanup</code>).</p>
+
+    <h4>Goose branch (viewLayout.tsx) — Correct:</h4>
+    <pre><code class="code-green">&lt;MastheadBrand&gt;
+  &lt;MastheadLogo&gt;
+    &lt;Brand alt={...} heights={{ default: '36px' }}&gt;
+      &lt;source srcSet={titleImg} /&gt;
+    &lt;/Brand&gt;
+  &lt;/MastheadLogo&gt;
+&lt;/MastheadBrand&gt;</code></pre>
+    <p>The goose branch preserves the correct MastheadBrand → MastheadLogo → Brand nesting (same as main, which was already correct for PF6).</p>
+
+    <h4>PageToggleButton</h4>
+    <table>
+      <thead><tr><th>Prop</th><th>main</th><th>pf-codemods</th><th>goose</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>hamburger button</td>
+          <td><code>isHamburgerButton</code></td>
+          <td><code>isHamburgerButton</code> (unchanged)</td>
+          <td><code>hamburgerVariant="collapse"</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Note:</strong> Both <code>isHamburgerButton</code> and <code>hamburgerVariant</code> are valid in PF6. The goose branch's change is correct but not required — <code>isHamburgerButton</code> still works. However, <code>hamburgerVariant="collapse"</code> adds animation semantics.</p>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — Codemods introduced broken nesting.</p>
+  </div>
+</details>
+
+<!-- 6.8 Toolbar & FilterToolbar -->
+<details id="toolbar">
+  <summary>🛠️ Toolbar &amp; FilterToolbar <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed in PF6</h4>
+    <p>PF6 renamed several Toolbar variants: <code>"button-group"</code> → <code>"action-group"</code>, <code>"icon-button-group"</code> → <code>"action-group-plain"</code>. <code>spacer</code> was replaced with <code>gap</code>/<code>columnGap</code>/<code>rowGap</code>. <code>InputGroup</code> children should be wrapped in <code>InputGroupItem</code>.</p>
+
+    <h4>Goose branch changes:</h4>
+    <ul>
+      <li><code>viewLayoutToolbar.tsx</code>: Added <code>DropdownList</code> wrapping for all dropdown items, changed <code>onSelect</code> parameter types</li>
+      <li><code>FilterToolbar.tsx</code>: Restructured DropdownList for grouped/ungrouped items, added <code>icon</code> prop to MenuToggle, added <code>popperProps</code></li>
+      <li><code>SearchFilterControl.tsx</code>: Wrapped TextInput and Button in <code>InputGroupItem</code>, made search Button self-closing with <code>icon</code> prop</li>
+      <li><code>MultiselectFilterControl.tsx</code>: Updated <code>SelectOptionProps</code> type import</li>
+      <li><code>SelectFilterControl.tsx</code>: Updated type, removed <code>isSelected</code> prop, added <code>popperProps</code></li>
+    </ul>
+
+    <p><strong>Note:</strong> The main branch already uses <code>variant="action-group-plain"</code> and <code>gap</code> props — these were already PF6 patterns. The goose branch's toolbar changes focus on DropdownList wrapping, icon props, and type updates.</p>
+
+    <p><strong>Codemods branch:</strong> <span class="badge badge-red">0 toolbar/filter changes</span></p>
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span></p>
+  </div>
+</details>
+
+<!-- 6.9 Test & Snapshot Updates -->
+<details id="test-updates">
+  <summary>🧪 Test &amp; Snapshot Updates <span class="badge badge-green">goose wins</span></summary>
+  <div class="details-content">
+    <h4>What changed</h4>
+    <p>PF6 migration changes component output, which requires snapshot updates. Button now wraps text in <code>&lt;span&gt;</code>, which means <code>getByRole('button')</code> needs <code>{ name: '...' }</code> for specificity. React 18+ prefers <code>await act()</code> over synchronous <code>act()</code>.</p>
+
+    <h4>Goose branch test changes:</h4>
+    <table>
+      <thead><tr><th>Test Change</th><th>Files</th></tr></thead>
+      <tbody>
+        <tr><td>Snapshot updates for Modal/EmptyState/Dropdown changes</td><td>10 snapshot files updated</td></tr>
+        <tr><td><code>getByRole('button')</code> → <code>getByRole('button', { name: '...' })</code></td><td>ExtendedButton.test.tsx (5 instances)</td></tr>
+        <tr><td><code>act()</code> → <code>await act(async () =&gt; ...)</code></td><td>useAlerts.test.ts, useLoginApi.test.ts, addCredentialModal.test.tsx</td></tr>
+        <tr><td>Test scoping with <code>within(dialog)</code></td><td>viewLayoutToolbarInteractions.test.tsx</td></tr>
+        <tr><td>OUIA selectors for dropdown buttons</td><td>viewLayoutToolbarInteractions.test.tsx</td></tr>
+        <tr><td><code>popperProps={{ appendTo: 'inline' }}</code> in tests</td><td>actionMenu.test.tsx</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Codemods branch:</strong> <span class="badge badge-red">0 test updates, 2 snapshot failures</span></p>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — All 357 tests pass with updated snapshots.</p>
+  </div>
+</details>
+
+<!-- 6.10 Scope Discipline -->
+<details id="scope">
+  <summary>🎯 Scope Discipline <span class="badge badge-green">goose wins (with caveats)</span></summary>
+  <div class="details-content">
+    <h4>Evaluation criteria</h4>
+    <p>The ideal migration branch changes only what is necessary for the PatternFly upgrade. Unrelated refactors, feature additions, and unnecessary changes are penalized.</p>
+
+    <h4>Codemods branch scope issues:</h4>
+    <table>
+      <thead><tr><th>Issue</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td>Committed <code>.cache_howjw5</code> (eslint cache artifact)</td><td><span class="badge badge-red">Should not be committed</span></td></tr>
+        <tr><td>Added 2 HTML comparison reports (2,502 lines)</td><td><span class="badge badge-orange">Not migration code</span></td></tr>
+        <tr><td>Added 648-line migration checklist MD</td><td><span class="badge badge-orange">Documentation, not migration</span></td></tr>
+        <tr><td>Only 1 actual source code change — and it's broken</td><td><span class="badge badge-red">Net negative value</span></td></tr>
+      </tbody>
+    </table>
+
+    <h4>Goose branch scope issues:</h4>
+    <table>
+      <thead><tr><th>Issue</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td>Added <code>NavExpandable</code> + <code>renderNavRoute</code> function for sub-route navigation</td><td><span class="badge badge-orange">Feature addition</span> — routes don't have sub-routes</td></tr>
+        <tr><td>Added <code>@patternfly/react-drag-drop</code> package (not used)</td><td><span class="badge badge-orange">Unnecessary dependency</span></td></tr>
+        <tr><td>Added 1 HTML comparison report (1,238 lines)</td><td><span class="badge badge-orange">Not migration code</span></td></tr>
+        <tr><td>Added <code>ExpandableRowContent</code> import (not used in diff)</td><td><span class="badge badge-orange">Minor — unused import</span></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Analysis:</strong> The goose branch has ~95% migration-relevant changes and ~5% scope creep (NavExpandable, unused package, report artifact). The codemods branch has ~0.1% migration-relevant changes (broken), ~99.9% artifacts, docs, and reports.</p>
+
+    <p><strong>Winner:</strong> <span class="badge badge-green">goose</span> — Vastly more focused on actual migration work despite minor scope issues.</p>
+  </div>
+</details>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 7. BUILD RESULTS -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="build-results">
+<h2>🏗️ Build Results</h2>
+
+<div class="card-grid">
+  <!-- Codemods -->
+  <div class="card card-orange">
+    <h3 style="margin-top:0;">pf-codemods-060226-1310 <span class="badge badge-orange">Partial</span></h3>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>npm install</td><td style="color:var(--green);">✅ Up to date</td></tr>
+        <tr><td>TypeScript (tsc --noEmit)</td><td style="color:var(--green);">✅ 0 errors</td></tr>
+        <tr><td>Webpack build</td><td style="color:var(--green);">✅ Success (2 asset-size warnings)</td></tr>
+        <tr><td>Jest tests</td><td style="color:var(--red);">❌ 2 failed / 357 total</td></tr>
+      </tbody>
+    </table>
+    <h4>Build Summary</h4>
+    <div class="progress-bar">
+      <div class="progress-segment green" style="width:75%;">Build ✅</div>
+      <div class="progress-segment red" style="width:25%;">Tests ❌</div>
+    </div>
+    <h4>Error Details</h4>
+    <table>
+      <thead><tr><th>Type</th><th>Count</th><th>Root Cause</th></tr></thead>
+      <tbody>
+        <tr><td>Snapshot failures</td><td>2</td><td>Broken MastheadBrand/MastheadLogo doubled nesting in viewLayout.tsx</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Assessment:</strong> The build succeeds because doubled MastheadBrand/MastheadLogo elements are still valid JSX (PF components render whatever children they receive). However, the broken nesting produces <strong>incorrect visual output</strong> and causes snapshot test failures. This is a migration-caused defect.</p>
+  </div>
+
+  <!-- Goose -->
+  <div class="card card-green">
+    <h3 style="margin-top:0;">semver/goose/060126-1459 <span class="badge badge-green">Pass</span></h3>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>npm install</td><td style="color:var(--green);">✅ Up to date</td></tr>
+        <tr><td>TypeScript (tsc --noEmit)</td><td style="color:var(--green);">✅ 0 errors</td></tr>
+        <tr><td>Webpack build</td><td style="color:var(--green);">✅ Success (2 asset-size warnings)</td></tr>
+        <tr><td>Jest tests</td><td style="color:var(--green);">✅ 357/357 pass, 260 snapshots pass</td></tr>
+      </tbody>
+    </table>
+    <h4>Build Summary</h4>
+    <div class="progress-bar">
+      <div class="progress-segment green" style="width:100%;">All Pass ✅</div>
+    </div>
+    <p><strong>Assessment:</strong> Clean build and test run. All migration changes compile and test correctly. Snapshot updates are consistent with component API changes.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 8. RISK & MAINTAINABILITY -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="risk">
+<h2>⚠️ Risk &amp; Maintainability</h2>
+
+<div class="card-grid">
+  <!-- Codemods -->
+  <div class="card card-red">
+    <h3 style="margin-top:0; color:var(--red);">pf-codemods-060226-1310</h3>
+    <div class="metric"><span class="metric-label">Broken code shipped</span><span class="metric-value" style="color:var(--red);">YES — doubled MastheadBrand nesting</span></div>
+    <div class="metric"><span class="metric-label">data-codemods markers</span><span class="metric-value" style="color:var(--red);">2 (not cleaned up)</span></div>
+    <div class="metric"><span class="metric-label">Stale pf-v5 CSS vars</span><span class="metric-value" style="color:var(--red);">2 (not addressed)</span></div>
+    <div class="metric"><span class="metric-label">Deprecated imports remaining</span><span class="metric-value" style="color:var(--red);">10 of 10</span></div>
+    <div class="metric"><span class="metric-label">EmptyState migration debt</span><span class="metric-value" style="color:var(--red);">3 components</span></div>
+    <div class="metric"><span class="metric-label">Package alignment</span><span class="metric-value" style="color:var(--green);">OK (PF6 already)</span></div>
+    <div class="metric"><span class="metric-label">Runtime risk</span><span class="metric-value" style="color:var(--red);">HIGH — visual breakage in masthead</span></div>
+    <div class="metric"><span class="metric-label">Remaining work estimate</span><span class="metric-value" style="color:var(--red);">~95% of migration still needed</span></div>
+  </div>
+
+  <!-- Goose -->
+  <div class="card card-green">
+    <h3 style="margin-top:0; color:var(--green);">semver/goose/060126-1459</h3>
+    <div class="metric"><span class="metric-label">Broken code shipped</span><span class="metric-value" style="color:var(--green);">NO</span></div>
+    <div class="metric"><span class="metric-label">data-codemods markers</span><span class="metric-value" style="color:var(--green);">0</span></div>
+    <div class="metric"><span class="metric-label">Stale pf-v5 CSS vars</span><span class="metric-value" style="color:var(--green);">0 (all migrated)</span></div>
+    <div class="metric"><span class="metric-label">Deprecated imports remaining</span><span class="metric-value" style="color:var(--orange);">3 of 10</span></div>
+    <div class="metric"><span class="metric-label">EmptyState migration debt</span><span class="metric-value" style="color:var(--green);">0 components</span></div>
+    <div class="metric"><span class="metric-label">Package alignment</span><span class="metric-value" style="color:var(--orange);">OK (+unused react-drag-drop)</span></div>
+    <div class="metric"><span class="metric-label">Runtime risk</span><span class="metric-value" style="color:var(--green);">LOW</span></div>
+    <div class="metric"><span class="metric-label">Remaining work estimate</span><span class="metric-value" style="color:var(--orange);">~15% — 3 deprecated modals + minor cleanup</span></div>
+  </div>
+</div>
+
+<h3>Remaining Migration Work per Branch</h3>
+<table>
+  <thead><tr><th>Item</th><th>pf-codemods</th><th>goose</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Migrate deprecated Modals to composable API</td>
+      <td style="color:var(--red);">10 modals</td>
+      <td style="color:var(--orange);">3 modals (showSourceConnectionsModal, viewSourcesList, viewScansList partial)</td>
+    </tr>
+    <tr>
+      <td>Fix EmptyState titleText/headingLevel</td>
+      <td style="color:var(--red);">3 components</td>
+      <td style="color:var(--green);">Done</td>
+    </tr>
+    <tr>
+      <td>Fix Button/MenuToggle icon props</td>
+      <td style="color:var(--red);">5+ components</td>
+      <td style="color:var(--green);">Done</td>
+    </tr>
+    <tr>
+      <td>Fix pf-v5 CSS tokens</td>
+      <td style="color:var(--red);">2 references</td>
+      <td style="color:var(--green);">Done</td>
+    </tr>
+    <tr>
+      <td>Fix broken MastheadBrand nesting</td>
+      <td style="color:var(--red);">Must fix</td>
+      <td style="color:var(--green);">N/A (correct)</td>
+    </tr>
+    <tr>
+      <td>Remove data-codemods markers</td>
+      <td style="color:var(--red);">2 markers</td>
+      <td style="color:var(--green);">N/A</td>
+    </tr>
+    <tr>
+      <td>Add DropdownList wrapping</td>
+      <td style="color:var(--red);">3 dropdown menus</td>
+      <td style="color:var(--green);">Done</td>
+    </tr>
+    <tr>
+      <td>Update test snapshots</td>
+      <td style="color:var(--red);">2 broken + likely more after fixes</td>
+      <td style="color:var(--green);">Done</td>
+    </tr>
+    <tr>
+      <td>Remove unused NavExpandable code</td>
+      <td style="color:var(--green);">N/A</td>
+      <td style="color:var(--orange);">Should remove</td>
+    </tr>
+    <tr>
+      <td>Remove unused react-drag-drop dep</td>
+      <td style="color:var(--green);">N/A</td>
+      <td style="color:var(--orange);">Should remove</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 9. FINAL TOTALS & RECOMMENDATION -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="final">
+<h2>🏁 Final Totals &amp; Recommendation</h2>
+
+<div class="verdict-banner" style="border-color: var(--green);">
+  <h3 style="color:var(--green); margin-bottom: 1rem;">Final Verdict: Merge semver/goose/060126-1459</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Max</th>
+        <th>pf-codemods-060226-1310</th>
+        <th>semver/goose/060126-1459</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Migration Completeness</td><td>30</td><td style="color:var(--red);">1</td><td style="color:var(--green);">24</td></tr>
+      <tr><td>Functional Preservation</td><td>15</td><td style="color:var(--red);">3</td><td style="color:var(--green);">12</td></tr>
+      <tr><td>Scope Discipline</td><td>15</td><td style="color:var(--red);">2</td><td style="color:var(--green);">11</td></tr>
+      <tr><td>PF6 Correctness</td><td>20</td><td style="color:var(--red);">0</td><td style="color:var(--green);">17</td></tr>
+      <tr><td>Build / Test</td><td>10</td><td style="color:var(--red);">0</td><td style="color:var(--green);">10</td></tr>
+      <tr><td>Risk / Maintainability</td><td>10</td><td style="color:var(--red);">0</td><td style="color:var(--green);">8</td></tr>
+      <tr class="bold-row">
+        <td><strong>TOTAL</strong></td>
+        <td><strong>100</strong></td>
+        <td style="color:var(--red);"><strong>6 / 100</strong></td>
+        <td style="color:var(--green);"><strong>82 / 100</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 style="margin-top: 1.5rem;">Merge Recommendation</h4>
+  <table>
+    <thead><tr><th>Branch</th><th>Recommendation</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--green);">semver/goose/060126-1459</td>
+        <td><span class="badge badge-green">MERGE</span> (with minor cleanup)</td>
+        <td>Completes ~85% of remaining PF6 code migration. Builds and tests pass. Minor cleanup needed: remove unused NavExpandable code, remove unused react-drag-drop dependency, migrate 3 remaining deprecated modals.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--red);">pf-codemods-060226-1310</td>
+        <td><span class="badge badge-red">DO NOT MERGE</span></td>
+        <td>Only source code change introduces broken JSX. No meaningful migration work completed. All artifacts (checklist, reports, cache) have no migration value. Branch provides negative value — it creates new bugs while fixing nothing.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 style="margin-top: 1.5rem;">Remaining Work After Merging Goose Branch</h4>
+  <ol>
+    <li>Migrate 3 remaining deprecated Modals: <code>showSourceConnectionsModal.tsx</code>, <code>viewSourcesList.tsx</code> (credentials modal), <code>viewScansList.tsx</code> (delete modal)</li>
+    <li>Remove unused <code>NavExpandable</code> / <code>renderNavRoute</code> code from <code>viewLayout.tsx</code></li>
+    <li>Remove <code>@patternfly/react-drag-drop</code> from devDependencies (not used by app)</li>
+    <li>Remove <code>pf-migration-comparison-report.html</code> artifact from repository</li>
+    <li>Optional: Remove unused <code>ExpandableRowContent</code> import from <code>useTrWithBatteries.tsx</code></li>
+  </ol>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 10. FOOTER -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<section id="footer-section">
+<div class="footer">
+  <h2 style="border:none; margin-top:0;">📚 Resources</h2>
+  <ul>
+    <li><a href="https://www.patternfly.org/get-started/upgrade/" target="_blank">PatternFly Upgrade Guide</a></li>
+    <li><a href="https://www.patternfly.org/tokens/all-patternfly-tokens" target="_blank">PatternFly Tokens Documentation</a></li>
+    <li><a href="https://github.com/patternfly/pf-codemods" target="_blank">pf-codemods Repository</a></li>
+    <li><a href="https://www.patternfly.org/get-started/release-notes/" target="_blank">PatternFly Release Notes</a></li>
+  </ul>
+  <p style="margin-top: 1rem;">Report generated 2026-06-02. Analysis based on code diffs, build outputs, test results, and official PatternFly 6 documentation.</p>
+  <p>Base branch: <code>main</code> (commit dc58c07) · Evaluated branches: <code>pf-codemods-060226-1310</code> (d787a91), <code>semver/goose/060126-1459</code> (4698674)</p>
+</div>
+</section>
+
+</div>
+
+<section id="migration-stats" style="margin-top: 2rem;">
+<h2 style="color: var(--accent, #58a6ff); border-bottom: 2px solid var(--accent, #58a6ff); padding-bottom: 0.5rem;">Migration Stats</h2>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+  <div style="background: var(--surface, #161b22); border: 1px solid var(--border, #30363d); border-radius: 8px; padding: 1rem;">
+    <h3 style="color: var(--teal, #39d2c0); margin: 0 0 0.5rem 0; font-size: 1rem;">Timing</h3>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--border, #30363d);">
+      <span style="color: var(--text-muted, #8b949e);">Fix Engine fixes</span>
+      <span>25m 9s</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--border, #30363d);">
+      <span style="color: var(--text-muted, #8b949e);">Agent fixes</span>
+      <span>5m 47s</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; font-weight: bold;">
+      <span>Total</span>
+      <span>30m 57s</span>
+    </div>
+  </div>
+  <div style="background: var(--surface, #161b22); border: 1px solid var(--border, #30363d); border-radius: 8px; padding: 1rem;">
+    <h3 style="color: var(--teal, #39d2c0); margin: 0 0 0.5rem 0; font-size: 1rem;">Migration</h3>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--border, #30363d);">
+      <span style="color: var(--text-muted, #8b949e);">Branch</span>
+      <span><code>semver/goose/060126-1459</code></span>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--border, #30363d);">
+      <span style="color: var(--text-muted, #8b949e);">Base</span>
+      <span><code>main</code></span>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+      <span style="color: var(--text-muted, #8b949e);">Timestamp</span>
+      <span>2026-06-01T15:30:47Z</span>
+    </div>
+  </div>
+  <div style="background: var(--surface, #161b22); border: 1px solid var(--border, #30363d); border-radius: 8px; padding: 1rem;">
+    <h3 style="color: var(--teal, #39d2c0); margin: 0 0 0.5rem 0; font-size: 1rem;">Token Usage</h3>
+    <pre style="background: var(--surface2, #1c2129); padding: 0.5rem; border-radius: 4px; font-size: 0.8rem; overflow-x: auto;">{
+  "groupBy": "client,model",
+  "entries": [
+    {
+      "client": "goose",
+      "mergedClients": null,
+      "model": "claude-opus-4-6",
+      "provider": "gcp_vertex_ai",
+      "input": 11407358,
+      "output": 150367,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "messageCount": 67,
+      "cost": 60.795964999999995,
+      "performance": {
+        "msPer1KTokens": null,
+        "totalDurationMs": 0,
+        "timedTokens": 0,
+        "sampleCount": 0,
+        "tokenCoverage": 0.0
+      }
+    }
+  ],
+  "totalInput": 11407358,
+  "totalOutput": 150367,
+  "totalCacheRead": 0,
+  "totalCacheWrite": 0,
+  "totalMessages": 67,
+  "totalCost": 60.795964999999995,
+  "processingTimeMs": 1442
+}</pre>
+  </div>
+</div>
+</section>
+</body>
+</html>
