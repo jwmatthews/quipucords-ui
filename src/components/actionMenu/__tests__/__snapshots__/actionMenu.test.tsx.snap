@@ -15,28 +15,46 @@ exports[`ActionMenu should display items and allow click after toggle is clicked
   <button
     aria-expanded="true"
     aria-label="Action Menu Toggle"
-    class="pf-v5-c-menu-toggle pf-m-expanded pf-m-plain"
+    class="pf-v6-c-menu-toggle pf-m-expanded pf-m-plain"
     data-ouia-component-id="action_menu_toggle"
+    data-ouia-component-type="PF6/MenuToggle"
+    data-ouia-safe="true"
     type="button"
   >
-    <svg
-      aria-hidden="true"
-      class="pf-v5-svg"
-      fill="currentColor"
-      height="1em"
-      role="img"
-      viewBox="0 0 192 512"
-      width="1em"
+    <span
+      class="pf-v6-c-menu-toggle__icon"
     >
-      <path
-        d="M96 184c39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72 32.2-72 72-72zM24 80c0 39.8 32.2 72 72 72s72-32.2 72-72S135.8 8 96 8 24 40.2 24 80zm0 352c0 39.8 32.2 72 72 72s72-32.2 72-72-32.2-72-72-72-72 32.2-72 72z"
-      />
-    </svg>
+      <svg
+        aria-hidden="true"
+        class="pf-v6-svg"
+        fill="currentColor"
+        height="1em"
+        role="img"
+        width="1em"
+      >
+        <svg
+          class="pf-v6-icon-default"
+          viewBox="0 0 192 512"
+        >
+          <path
+            d="M96 184c39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72 32.2-72 72-72zM24 80c0 39.8 32.2 72 72 72s72-32.2 72-72S135.8 8 96 8 24 40.2 24 80zm0 352c0 39.8 32.2 72 72 72s72-32.2 72-72-32.2-72-72-72-72 32.2-72 72z"
+          />
+        </svg>
+        <svg
+          class="pf-v6-icon-rh-ui"
+          viewBox="0 0 32 32"
+        >
+          <path
+            d="M16 9c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4Zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2Zm0 9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4Zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2Zm0 5c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4Zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2Z"
+          />
+        </svg>
+      </svg>
+    </span>
   </button>
   <div
-    class="pf-v5-c-menu"
-    data-ouia-component-id="OUIA-Generated-Dropdown-1"
-    data-ouia-component-type="PF5/Dropdown"
+    class="pf-v6-c-menu"
+    data-ouia-component-id="OUIA-Generated-Dropdown-:r0:"
+    data-ouia-component-type="PF6/Dropdown"
     data-ouia-safe="true"
     data-popper-escaped="true"
     data-popper-placement="bottom-start"
@@ -44,30 +62,30 @@ exports[`ActionMenu should display items and allow click after toggle is clicked
     style="position: absolute; left: 0px; top: 0px; z-index: 9999; opacity: 1; transition: opacity 0ms cubic-bezier(.54, 1.5, .38, 1.11); min-width: 0px; transform: translate(0px, 0px);"
   >
     <div
-      class="pf-v5-c-menu__content"
+      class="pf-v6-c-menu__content"
     >
       <ul
-        class="pf-v5-c-menu__list"
+        class="pf-v6-c-menu__list"
         role="menu"
       >
         <li
-          class="pf-v5-c-menu__list-item"
-          data-ouia-component-id="OUIA-Generated-DropdownItem-1"
-          data-ouia-component-type="PF5/DropdownItem"
+          class="pf-v6-c-menu__list-item"
+          data-ouia-component-id="OUIA-Generated-DropdownItem-:r6:"
+          data-ouia-component-type="PF6/DropdownItem"
           data-ouia-safe="true"
           role="none"
         >
           <button
-            class="pf-v5-c-menu__item"
+            class="pf-v6-c-menu__item"
             role="menuitem"
             tabindex="0"
             type="button"
           >
             <span
-              class="pf-v5-c-menu__item-main"
+              class="pf-v6-c-menu__item-main"
             >
               <span
-                class="pf-v5-c-menu__item-text"
+                class="pf-v6-c-menu__item-text"
               >
                 Lorem ipsum
               </span>
@@ -86,28 +104,46 @@ exports[`ActionMenu should display tooltip: hover 1`] = `
     <button
       aria-expanded="true"
       aria-label="Action Menu Toggle"
-      class="pf-v5-c-menu-toggle pf-m-expanded pf-m-plain"
+      class="pf-v6-c-menu-toggle pf-m-expanded pf-m-plain"
       data-ouia-component-id="action_menu_toggle"
+      data-ouia-component-type="PF6/MenuToggle"
+      data-ouia-safe="true"
       type="button"
     >
-      <svg
-        aria-hidden="true"
-        class="pf-v5-svg"
-        fill="currentColor"
-        height="1em"
-        role="img"
-        viewBox="0 0 192 512"
-        width="1em"
+      <span
+        class="pf-v6-c-menu-toggle__icon"
       >
-        <path
-          d="M96 184c39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72 32.2-72 72-72zM24 80c0 39.8 32.2 72 72 72s72-32.2 72-72S135.8 8 96 8 24 40.2 24 80zm0 352c0 39.8 32.2 72 72 72s72-32.2 72-72-32.2-72-72-72-72 32.2-72 72z"
-        />
-      </svg>
+        <svg
+          aria-hidden="true"
+          class="pf-v6-svg"
+          fill="currentColor"
+          height="1em"
+          role="img"
+          width="1em"
+        >
+          <svg
+            class="pf-v6-icon-default"
+            viewBox="0 0 192 512"
+          >
+            <path
+              d="M96 184c39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72 32.2-72 72-72zM24 80c0 39.8 32.2 72 72 72s72-32.2 72-72S135.8 8 96 8 24 40.2 24 80zm0 352c0 39.8 32.2 72 72 72s72-32.2 72-72-32.2-72-72-72-72 32.2-72 72z"
+            />
+          </svg>
+          <svg
+            class="pf-v6-icon-rh-ui"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M16 9c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4Zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2Zm0 9c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4Zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2Zm0 5c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4Zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2Z"
+            />
+          </svg>
+        </svg>
+      </span>
     </button>
     <div
-      class="pf-v5-c-menu"
-      data-ouia-component-id="OUIA-Generated-Dropdown-2"
-      data-ouia-component-type="PF5/Dropdown"
+      class="pf-v6-c-menu"
+      data-ouia-component-id="OUIA-Generated-Dropdown-:r8:"
+      data-ouia-component-type="PF6/Dropdown"
       data-ouia-safe="true"
       data-popper-escaped="true"
       data-popper-placement="bottom-start"
@@ -115,59 +151,56 @@ exports[`ActionMenu should display tooltip: hover 1`] = `
       style="position: absolute; left: 0px; top: 0px; z-index: 9999; opacity: 1; transition: opacity 0ms cubic-bezier(.54, 1.5, .38, 1.11); min-width: 0px; transform: translate(0px, 0px);"
     >
       <div
-        class="pf-v5-c-menu__content"
+        class="pf-v6-c-menu__content"
       >
         <ul
-          class="pf-v5-c-menu__list"
+          class="pf-v6-c-menu__list"
           role="menu"
         >
           <li
-            class="pf-v5-c-menu__list-item"
-            data-ouia-component-id="OUIA-Generated-DropdownItem-2"
-            data-ouia-component-type="PF5/DropdownItem"
+            class="pf-v6-c-menu__list-item"
+            data-ouia-component-id="OUIA-Generated-DropdownItem-:re:"
+            data-ouia-component-type="PF6/DropdownItem"
             data-ouia-safe="true"
             role="none"
           >
-            <div
-              style="display: contents;"
+            <button
+              aria-describedby="pf-tooltip-:rg:"
+              class="pf-v6-c-menu__item"
+              role="menuitem"
+              tabindex="0"
+              type="button"
             >
-              <button
-                class="pf-v5-c-menu__item"
-                role="menuitem"
-                tabindex="0"
-                type="button"
+              <span
+                class="pf-v6-c-menu__item-main"
               >
                 <span
-                  class="pf-v5-c-menu__item-main"
+                  class="pf-v6-c-menu__item-text"
                 >
-                  <span
-                    class="pf-v5-c-menu__item-text"
-                  >
-                    Lorem ipsum
-                  </span>
+                  Lorem ipsum
                 </span>
-              </button>
-            </div>
+              </span>
+            </button>
           </li>
         </ul>
       </div>
     </div>
   </div>
   <div
-    aria-live="off"
-    class="pf-v5-c-tooltip pf-m-top"
+    aria-live="polite"
+    class="pf-v6-c-tooltip pf-m-top"
     data-popper-escaped="true"
     data-popper-placement="top"
     data-popper-reference-hidden="true"
-    id="pf-tooltip-6"
+    id="pf-tooltip-:rg:"
     role="tooltip"
     style="position: absolute; left: 0px; top: 0px; z-index: 9999; opacity: 0; transition: opacity 300ms cubic-bezier(.54, 1.5, .38, 1.11); min-width: revert; bottom: 0px; transform: translate(0px, -15px);"
   >
     <div
-      class="pf-v5-c-tooltip__arrow"
+      class="pf-v6-c-tooltip__arrow"
     />
     <div
-      class="pf-v5-c-tooltip__content"
+      class="pf-v6-c-tooltip__content"
     >
       dolor sit
     </div>
@@ -180,6 +213,11 @@ exports[`ActionMenu should render a basic component: basic 1`] = `
   isOpen={false}
   onOpenChange={[Function]}
   onSelect={[Function]}
+  popperProps={
+    {
+      "appendTo": "inline",
+    }
+  }
   shouldFocusToggleOnSelect={true}
   toggle={[Function]}
 >

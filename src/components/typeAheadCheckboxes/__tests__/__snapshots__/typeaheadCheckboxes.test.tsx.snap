@@ -6,6 +6,11 @@ exports[`TypeaheadCheckboxes should render a basic component: basic 1`] = `
   isOpen={false}
   onOpenChange={[Function]}
   onSelect={[Function]}
+  popperProps={
+    {
+      "appendTo": "inline",
+    }
+  }
   role="menu"
   selected={[]}
   toggle={[Function]}

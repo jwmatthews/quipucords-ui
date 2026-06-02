@@ -2,17 +2,11 @@
 
 exports[`ErrorMessage should allow a custom title and description: custom 1`] = `
 <EmptyState
+  headingLevel="h2"
+  icon={[Function]}
+  titleText="Lorem ipsum"
   variant="full"
 >
-  <EmptyStateIcon
-    icon={[Function]}
-  />
-  <Title
-    headingLevel="h2"
-    size="lg"
-  >
-    Lorem ipsum
-  </Title>
   <EmptyStateBody>
     Dolor sit
   </EmptyStateBody>
@@ -21,23 +15,17 @@ exports[`ErrorMessage should allow a custom title and description: custom 1`] = 
 
 exports[`ErrorMessage should render a basic component: basic 1`] = `
 <EmptyState
-  variant="full"
->
-  <EmptyStateIcon
-    icon={[Function]}
-  />
-  <Title
-    headingLevel="h2"
-    size="lg"
-  >
-    t([
+  headingLevel="h2"
+  icon={[Function]}
+  titleText="t([
   "view.error",
   {
     "context": "title",
     "appName": "Quipucords"
   }
-])
-  </Title>
+])"
+  variant="full"
+>
   <EmptyStateBody>
     t([
   "view.error",
