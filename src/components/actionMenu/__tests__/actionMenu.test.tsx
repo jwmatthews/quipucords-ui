@@ -8,7 +8,8 @@ describe('ActionMenu', () => {
   it('should render a basic component', async () => {
     const props = {
       item: { foo: 'bar' },
-      actions: [{ label: 'Lorem ipsum', onClick: item => jest.fn(item) }]
+      actions: [{ label: 'Lorem ipsum', onClick: item => jest.fn(item) }],
+      popperProps: { appendTo: 'inline' as const }
     };
     const component = await shallowComponent(<ActionMenu {...props} />);
     expect(component).toMatchSnapshot('basic');
@@ -20,7 +21,8 @@ describe('ActionMenu', () => {
 
     const props = {
       item: { foo: 'bar' },
-      actions: [{ label: 'Lorem ipsum', onClick: onMockClick }]
+      actions: [{ label: 'Lorem ipsum', onClick: onMockClick }],
+      popperProps: { appendTo: 'inline' as const }
     };
 
     const { asFragment } = render(<ActionMenu {...props} />);
@@ -39,7 +41,8 @@ describe('ActionMenu', () => {
 
     const props = {
       item: { foo: 'bar' },
-      actions: [{ label: 'Lorem ipsum', onClick: onMockClick, tooltipProps: tooltipProps }]
+      actions: [{ label: 'Lorem ipsum', onClick: onMockClick, tooltipProps: tooltipProps }],
+      popperProps: { appendTo: 'inline' as const }
     };
 
     render(<ActionMenu {...props} />);
@@ -55,7 +58,8 @@ describe('ActionMenu', () => {
 
     const props = {
       item: { foo: 'bar' },
-      actions: [{ label: 'Lorem ipsum', onClick: onMockClick, disabled: true }]
+      actions: [{ label: 'Lorem ipsum', onClick: onMockClick, disabled: true }],
+      popperProps: { appendTo: 'inline' as const }
     };
 
     render(<ActionMenu {...props} />);

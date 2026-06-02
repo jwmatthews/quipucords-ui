@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { shallowComponent } from '../../../../config/jest.setupTests';
 import { SimpleDropdown } from '../simpleDropdown';
@@ -42,10 +42,12 @@ describe('SimpleDropdown', () => {
       ]
     };
 
-    const { asFragment } = render(<SimpleDropdown {...props} />);
+    render(<SimpleDropdown {...props} />);
 
     await user.click(screen.getByText(props.label));
-    expect(asFragment()).toMatchSnapshot('expanded_ouiaid');
+    await waitFor(() => {
+      expect(screen.getByRole('menu')).toMatchSnapshot('expanded_ouiaid');
+    });
   });
 
   it('should display items and allow selecting after toggle is clicked', async () => {
@@ -58,10 +60,12 @@ describe('SimpleDropdown', () => {
       dropdownItems: [{ item: 'dolor' }, { item: 'sit' }]
     };
 
-    const { asFragment } = render(<SimpleDropdown {...props} />);
+    render(<SimpleDropdown {...props} />);
 
     await user.click(screen.getByText(props.label));
-    expect(asFragment()).toMatchSnapshot('expanded');
+    await waitFor(() => {
+      expect(screen.getByRole('menu')).toMatchSnapshot('expanded');
+    });
 
     await user.click(screen.getByText('dolor'));
     expect(onMockSelect.mock.calls).toMatchSnapshot('select');

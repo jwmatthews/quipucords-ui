@@ -19,11 +19,12 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   List,
   ListItem,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   PageSection,
   ToolbarContent,
@@ -304,8 +305,8 @@ const SourcesListView: React.FunctionComponent = () => {
   const renderConnection = (source: SourceType) => {
     if (!sourceHasConnection(source)) {
       return (
-        <Button variant={ButtonVariant.link} isDisabled={true}>
-          <ContextIcon symbol="off" /> {t('table.label_status_not_started', { context: 'sources' })}
+        <Button variant={ButtonVariant.link} isDisabled={true} icon={<ContextIcon symbol="off" />}>
+          {t('table.label_status_not_started', { context: 'sources' })}
         </Button>
       );
     }
@@ -329,15 +330,16 @@ const SourcesListView: React.FunctionComponent = () => {
             });
           setConnectionsSelected(source);
         }}
+        icon={<ContextIcon symbol={ContextIconVariant[source.connection.status]} />}
       >
-        <ContextIcon symbol={ContextIconVariant[source.connection.status]} /> {statusString}{' '}
+        {statusString}{' '}
         {helpers.getTimeDisplayHowLongAgo(scanTime)}
       </Button>
     );
   };
 
   return (
-    <PageSection variant="light">
+    <PageSection variant="default">
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -356,12 +358,11 @@ const SourcesListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'sources' })} />}
           noDataEmptyState={
-            <EmptyState>
-              <EmptyStateHeader
-                headingLevel="h4"
-                titleText={t('view.empty-state', { context: 'sources_title' })}
-                icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-              />
+            <EmptyState
+              headingLevel="h4"
+              titleText={t('view.empty-state', { context: 'sources_title' })}
+              icon={PlusCircleIcon}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'sources_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddSourceButton()}</EmptyStateActions>
@@ -422,10 +423,21 @@ const SourcesListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        title={t('view.label', { context: 'credentials' })}
         isOpen={credentialsSelected.length > 0}
         onClose={() => setCredentialsSelected([])}
-        actions={[
+      >
+        <ModalHeader title={t('view.label', { context: 'credentials' })} />
+        <ModalBody>
+          <List isPlain isBordered>
+            {credentialsSelected
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(c => (
+                <ListItem key={c.name}>{c.name}</ListItem>
+              ))}
+          </List>
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="secondary"
@@ -435,16 +447,7 @@ const SourcesListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        ]}
-      >
-        <List isPlain isBordered>
-          {credentialsSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalFooter>
       </Modal>
       <ShowConnectionsModal
         isOpen={connectionsSelected !== undefined}
@@ -454,10 +457,17 @@ const SourcesListView: React.FunctionComponent = () => {
       />
       <Modal
         variant={ModalVariant.small}
-        title={t('form-dialog.confirmation', { context: 'title_delete-source' })}
         isOpen={pendingDeleteSource !== undefined}
         onClose={() => setPendingDeleteSource(undefined)}
-        actions={[
+      >
+        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-source' })} />
+        <ModalBody>
+          {t('form-dialog.confirmation_heading', {
+            context: 'delete-source',
+            name: pendingDeleteSource?.name
+          })}
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="danger"
@@ -471,16 +481,11 @@ const SourcesListView: React.FunctionComponent = () => {
             }}
           >
             {t('table.label', { context: 'delete' })}
-          </Button>,
+          </Button>
           <Button key="cancel" variant="link" onClick={() => setPendingDeleteSource(undefined)}>
             {t('form-dialog.label', { context: 'cancel' })}
           </Button>
-        ]}
-      >
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-source',
-          name: pendingDeleteSource?.name
-        })}
+        </ModalFooter>
       </Modal>
       {/* TODO: Simplify add/edit sources functionality * check PR #380 for details */}
       <AddSourceModal
